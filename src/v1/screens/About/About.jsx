@@ -191,7 +191,7 @@ function About() {
 
         <div className="mobile-about-btn-grp1">
           <a
-            href="https://drive.google.com/file/d/1EZizpa3drJaEfgDvpqUNJt_oJ49KowZI/view?usp=drive_link"
+            href="https://drive.google.com/file/d/1PvchcbK36TICD5mPDzyRulxORw7Ox2MQ/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >

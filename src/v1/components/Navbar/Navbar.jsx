@@ -188,7 +188,7 @@ const MobileNavbar = () => {
             });
         };
     }, []);
-    const resumeLink = 'https://drive.google.com/file/d/1EZizpa3drJaEfgDvpqUNJt_oJ49KowZI/view?usp=drive_link';
+    const resumeLink = 'https://drive.google.com/file/d/1PvchcbK36TICD5mPDzyRulxORw7Ox2MQ/view?usp=sharing';
     return (
         <nav className={`navbar ${isDarkMode ? 'navbar-dark' : 'navbar-light'}`}>
             <div className="navbar-logo">
@@ -284,7 +284,7 @@ const MobileNavbar = () => {
                             </svg>
                         </abbr>
                     </a>
-                    <a href="https://drive.google.com/file/d/1EZizpa3drJaEfgDvpqUNJt_oJ49KowZI/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className={`navbar-link-linkedin  download-resume ${isDarkMode ? 'link-dark' : 'link-light'}`}>
+                    <a href="https://drive.google.com/file/d/1PvchcbK36TICD5mPDzyRulxORw7Ox2MQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" className={`navbar-link-linkedin  download-resume ${isDarkMode ? 'link-dark' : 'link-light'}`}>
                         <abbr title="Download Resume">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
