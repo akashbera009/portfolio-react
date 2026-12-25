@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"Stop\",\"additionalContext\":\"Reminder: update /Users/admin/Downloads/portfolio-react/state.md if you completed any tasks listed there this turn — check off boxes, update the '\\''Last updated'\\'' date, and note any new open questions or blockers.\"}}'"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ \"$(jq -r '.stop_hook_active // false')\" = true ] && exit 0; [ -n \"$(find src -type f -newer state.md -print -quit)\" ] || exit 0; jq -n '{hookSpecificOutput:{hookEventName:\"Stop\",additionalContext:\"Reminder: files in src/ changed since state.md was last updated. If you completed any tasks listed there, check them off, update the Last updated date, and note any open questions or blockers.\"}}'"
           }
         ]
       }
