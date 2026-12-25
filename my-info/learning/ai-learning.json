@@ -1,0 +1,338 @@
+{
+  "slug": "ai-learning",
+  "name": "AI engineering, self-taught",
+  "kind": "learning",
+  "asOf": "2026-12-25",
+  "summary": "A self-directed move from React Native and Django into LLM application work: async Python, FastAPI, raw model APIs, retrieval, and a first production-style chat API. Mostly small, runnable programs, one folder per topic.",
+  "repo": {
+    "url": "https://github.com/akashbera009/meridian",
+    "branch": "dev",
+    "commits": 37,
+    "period": {
+      "firstCommit": "2026-09-02",
+      "lastCommit": "2026-12-14"
+    },
+    "note": "Non-merge commits by Akash on all branches, including the study tracker itself. Work dated after 14 Dec 2026 is on disk but not committed yet, so its dates are file dates."
+  },
+  "topics": [
+    {
+      "name": "Tool-calling loop",
+      "whatWasBuilt": "A command-line agent that lets a model call three small tools, feeds the results back and repeats until it has an answer.",
+      "conceptsShown": [
+        "tool schemas",
+        "tool registry",
+        "hand-written agent loop",
+        "turn limit",
+        "tool errors returned to the model",
+        "local models with Ollama"
+      ],
+      "level": "working code",
+      "evidence": {
+        "path": "01example/basic_agent.py",
+        "firstDate": "2026-09-03",
+        "lastDate": "2026-09-04",
+        "committed": true
+      },
+      "authorshipNote": "The tools return sample data."
+    },
+    {
+      "name": "Async Python",
+      "whatWasBuilt": "Short programs for locks, semaphores and task groups, with notes on how each handles a failing task.",
+      "conceptsShown": [
+        "asyncio.gather and TaskGroup",
+        "Lock",
+        "Semaphore",
+        "structured concurrency"
+      ],
+      "level": "exercise",
+      "evidence": {
+        "path": "02python_async/",
+        "firstDate": "2026-09-04",
+        "lastDate": "2026-09-04",
+        "committed": true
+      },
+      "authorshipNote": null
+    },
+    {
+      "name": "Async HTTP and a concurrency benchmark",
+      "whatWasBuilt": "50 model calls run one at a time and then five at a time, with retry on rate limits and p50/p95 timing. Also a small chat server that re-streams model output to a browser.",
+      "conceptsShown": [
+        "httpx.AsyncClient",
+        "streaming responses",
+        "exponential backoff",
+        "latency percentiles",
+        "event-loop blocking"
+      ],
+      "level": "working code",
+      "evidence": {
+        "path": "03httpx/assignment.py, 03httpx/04chat_server.py",
+        "firstDate": "2026-09-06",
+        "lastDate": "2026-09-06",
+        "committed": true
+      },
+      "authorshipNote": "assignment.py was a skeleton with the logic left to fill in; the filled-in logic is what counts here."
+    },
+    {
+      "name": "FastAPI",
+      "whatWasBuilt": "Ten small apps covering the framework, ending in a streaming endpoint that retries before the first token, reports errors to the page and stops when the browser disconnects.",
+      "conceptsShown": [
+        "dependency injection",
+        "lifespan",
+        "server-sent events",
+        "background tasks",
+        "middleware",
+        "CORS",
+        "thread safety"
+      ],
+      "level": "working code",
+      "evidence": {
+        "path": "04fast_api/",
+        "firstDate": "2026-09-20",
+        "lastDate": "2026-09-20",
+        "committed": true
+      },
+      "authorshipNote": "The early files follow the FastAPI docs. The streaming server and the threading demo are more polished in style; the history does not show how much was AI-assisted."
+    },
+    {
+      "name": "Raw LLM APIs",
+      "whatWasBuilt": "One module that talks to Gemini, Groq, OpenRouter or Ollama by changing one argument, with streaming and validated structured output. Also a tool set checked by 12 hand-written cases plus generated ones.",
+      "conceptsShown": [
+        "provider abstraction",
+        "SSE parsing",
+        "Pydantic validation",
+        "retry with the validation error fed back",
+        "token counting",
+        "tool checks"
+      ],
+      "level": "working code",
+      "evidence": {
+        "path": "05raw_LLM/llm.py, 05raw_LLM/tools.py",
+        "firstDate": "2026-09-21",
+        "lastDate": "2026-12-03",
+        "committed": true
+      },
+      "authorshipNote": "The file header marks which steps were given and which were left for Akash to write. Streaming and structured output were the parts left open."
+    },
+    {
+      "name": "Embeddings and chunking",
+      "whatWasBuilt": "A script that ranks sentences by meaning against a question, plus notes on chunking, metadata, vector databases and cosine similarity.",
+      "conceptsShown": [
+        "sentence-transformers",
+        "cosine similarity",
+        "chunking",
+        "metadata"
+      ],
+      "level": "exercise",
+      "evidence": {
+        "path": "06embedding_chunking/",
+        "firstDate": "2026-12-03",
+        "lastDate": "2026-12-03",
+        "committed": true
+      },
+      "authorshipNote": "One script; the rest is notes and diagrams."
+    },
+    {
+      "name": "RAG with LangChain",
+      "whatWasBuilt": "A series of retrieval programs over PDFs and sample text: loading, splitting, embedding, storing in Chroma and answering from the retrieved context.",
+      "conceptsShown": [
+        "LangChain chains",
+        "Chroma",
+        "keyword plus vector (hybrid) search",
+        "semantic chunking",
+        "parent-document retrieval",
+        "contextual compression",
+        "multi-query retrieval",
+        "answers with sources"
+      ],
+      "level": "exercise",
+      "evidence": {
+        "path": "07rag_langchain/src/07rag_langchain/utils/, 07rag_langchain/src/07rag_langchain/upgrade/",
+        "firstDate": "2026-12-14",
+        "lastDate": "2026-12-14",
+        "committed": true
+      },
+      "authorshipNote": "Follows a video course. The corpora are small samples."
+    },
+    {
+      "name": "RAG on Postgres",
+      "whatWasBuilt": "A retrieval service class on hosted Postgres with pgvector: add documents, search with metadata filters, and answer with sources.",
+      "conceptsShown": [
+        "pgvector",
+        "Supabase",
+        "metadata filtering",
+        "lazy initialisation",
+        "source attribution"
+      ],
+      "level": "working code",
+      "evidence": {
+        "path": "07rag_langchain/src/07rag_langchain/prod/supabase/",
+        "firstDate": "2026-12-15",
+        "lastDate": "2026-12-16",
+        "committed": false
+      },
+      "authorshipNote": "Output from a real run is saved with the file. Ten sample documents."
+    },
+    {
+      "name": "Vector index tuning, caching and monitoring",
+      "whatWasBuilt": "A script that compares five vector index settings against exact search, exact and meaning-based answer caches, and a model wrapper that records latency, tokens and errors.",
+      "conceptsShown": [
+        "HNSW parameters",
+        "recall@k against brute force",
+        "semantic cache",
+        "structured JSON logs",
+        "LangSmith tracing"
+      ],
+      "level": "exercise",
+      "evidence": {
+        "path": "07rag_langchain/src/07rag_langchain/prod/scaling/, 07rag_langchain/src/07rag_langchain/prod/logging/",
+        "firstDate": "2026-12-14",
+        "lastDate": "2026-12-17",
+        "committed": false
+      },
+      "authorshipNote": "The index comparison uses synthetic vectors and is commented as a concept study."
+    },
+    {
+      "name": "Contextual retrieval",
+      "whatWasBuilt": "A splitter that asks a model to add a line of context to each chunk before indexing, compared with plain chunks on six questions over two sample reports.",
+      "conceptsShown": [
+        "contextual retrieval",
+        "disk cache keyed by content hash",
+        "fallback when the model fails",
+        "before/after comparison"
+      ],
+      "level": "exercise",
+      "evidence": {
+        "path": "07rag_langchain/src/07rag_langchain/prod/contextual_retrival/",
+        "firstDate": "2026-12-24",
+        "lastDate": "2026-12-24",
+        "committed": false
+      },
+      "authorshipNote": "The score from the comparison is not recorded in the repo. Authorship split unclear."
+    },
+    {
+      "name": "Production-style chat API",
+      "whatWasBuilt": "A FastAPI service around a LangGraph flow that falls back to a second model, then to a polite error. Adds input and output checks, personal-data masking, caching, rate limits, health and metrics endpoints, and a Docker setup.",
+      "conceptsShown": [
+        "LangGraph state graph",
+        "model fallback",
+        "input and output guardrails",
+        "PII masking",
+        "TTL cache",
+        "rate limiting",
+        "multi-stage Docker build",
+        "health checks"
+      ],
+      "level": "working code",
+      "evidence": {
+        "path": "08_production_api/",
+        "firstDate": "2026-12-19",
+        "lastDate": "2026-12-22",
+        "committed": false
+      },
+      "authorshipNote": "Appears to follow a course project; the code style matches Akash's other hand-typed files. One live test file so far, and no public deployment."
+    }
+  ],
+  "measuredResult": {
+    "title": "50 local model calls: one at a time versus five at a time",
+    "sequentialSeconds": 10.7,
+    "concurrentSeconds": 9.84,
+    "speedup": "1.09x",
+    "finding": "Concurrency gained almost nothing, because a single local model server was handling requests one after another. The bottleneck was the server, not the client.",
+    "evidence": "docs/data/chapters/m1.json on main, commit 1f6a369, 2026-09-06"
+  },
+  "roadmap": {
+    "plannedWeeks": 17,
+    "weeksRecordedFinished": 4,
+    "finished": [
+      "W00 Setup and first tool loop",
+      "W01 Async Python",
+      "W02 FastAPI",
+      "W03 Raw LLM APIs"
+    ],
+    "recordedOn": "2026-11-22",
+    "plannedEnd": "2027-02-21",
+    "startedSince": [
+      "W04 Tool calling",
+      "W05 Embeddings and vector search",
+      "W07 Query techniques and contextual retrieval",
+      "W11 LangGraph",
+      "W12 Guardrails",
+      "W13 Docker"
+    ],
+    "note": "The repo records W00-W03 as finished. Later weeks have code but no recorded completion; weekly check-offs are stored privately and were not read. The plan began as 31 weeks and was cut to 17."
+  },
+  "canBuildNow": [
+    {
+      "project": "A document question-answering service that shows its sources",
+      "evidence": [
+        "07rag_langchain/.../prod/supabase/02_rag_with_cloud_storage.py",
+        "07rag_langchain/.../utils/07_04_00_hybrid_search.py"
+      ]
+    },
+    {
+      "project": "A streaming chat backend for a web or mobile app",
+      "evidence": [
+        "04fast_api/05streaming_llm.py",
+        "05raw_LLM/llm.py"
+      ]
+    },
+    {
+      "project": "A feature that turns free text into validated structured data",
+      "evidence": [
+        "05raw_LLM/llm.py",
+        "05raw_LLM/04instructor_extractor.py"
+      ]
+    },
+    {
+      "project": "An assistant that calls a few well-defined tools",
+      "evidence": [
+        "01example/basic_agent.py",
+        "05raw_LLM/tools.py"
+      ]
+    },
+    {
+      "project": "A containerised LLM API with caching, rate limits and model fallback",
+      "evidence": [
+        "08_production_api/app/",
+        "08_production_api/Dockerfile"
+      ]
+    }
+  ],
+  "notYetShown": [
+    "Retrieval quality measured on a real document set; only small comparisons so far",
+    "A deployed AI service from this learning track with real users",
+    "Agents that carry out multi-step work on real data; current tools use sample data and the LangGraph flow handles fallback rather than tool use",
+    "Reranking, MCP servers and fine-tuning",
+    "Broad automated tests; the production API has one test file with content",
+    "Conversation memory; the production API accepts a thread id but does not keep history"
+  ],
+  "projectIdeas": [
+    {
+      "title": "Ask my work",
+      "livesInPortfolio": true,
+      "what": "A small box in the portfolio that answers questions about Akash's projects from the JSON files in this folder and highlights the project card each answer came from.",
+      "whyItFits": "Uses the retrieval, streaming and rate-limit work already written, on a small corpus Akash knows well enough to check by hand.",
+      "firstVersion": "30 test questions with expected source files, hybrid search, streamed answers with sources, and a clear \"not in my notes\" reply.",
+      "newSkill": "Evaluation on real data, and a public deployment"
+    },
+    {
+      "title": "Noto 2: ask across your notes",
+      "livesInPortfolio": false,
+      "what": "Extend the existing Noto app from summarising one note to answering questions across all notes, streamed to the phone with links back to the source note.",
+      "whyItFits": "Joins Akash's React Native and FastAPI experience with the new retrieval work, on an app that already exists.",
+      "firstVersion": "Index notes on save, per-user search in pgvector, one streaming chat screen.",
+      "newSkill": "Keeping an index up to date, and streaming on mobile"
+    },
+    {
+      "title": "Stock assistant for the inventory system",
+      "livesInPortfolio": false,
+      "what": "An assistant for the existing inventory project that answers questions such as \"what will run out first?\" and drafts stock changes for a person to approve.",
+      "whyItFits": "The Django backend already has roles, orders and audit logs, so the tools would act on a real data model.",
+      "firstVersion": "Three read-only tools and one write tool that needs confirmation, plus 20 questions checking that the right tool is chosen.",
+      "newSkill": "Agents with real tools, permissions and tool-choice tests"
+    }
+  ],
+  "authorship": {
+    "note": "Commit messages on many of these commits credit an AI assistant as co-author, but that does not show who wrote which lines. Where a file or its style makes the split clearer, the topic says so."
+  }
+}

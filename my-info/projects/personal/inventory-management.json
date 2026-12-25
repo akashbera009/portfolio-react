@@ -1,0 +1,120 @@
+{
+  "slug": "inventory-management",
+  "name": "Inventory Management System",
+  "kind": "personal",
+  "tagline": "A stock, warehouse and order system with a staff dashboard and a shop for buyers.",
+  "domain": "Operations / inventory",
+  "status": "archived",
+  "role": "Sole committer, backend and frontend",
+  "period": {
+    "firstCommit": "2026-05-18",
+    "lastCommit": "2026-07-16"
+  },
+  "evidence": {
+    "commits": 10,
+    "byRepo": {
+      "backend + frontend": 10
+    },
+    "note": "11 commits, 10 without the merge. The first backend version arrived in one commit from a separate repository, so its earlier history is not visible here."
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Redis",
+    "Celery",
+    "React",
+    "TypeScript",
+    "TanStack Query",
+    "Zustand",
+    "Tailwind CSS",
+    "Recharts",
+    "Leaflet",
+    "Docker Compose"
+  ],
+  "contributions": [
+    {
+      "title": "Available and reserved stock",
+      "what": "Placing an order moves stock from available to reserved; confirming releases the reservation and cancelling puts the stock back.",
+      "howItWorks": "Order creation and status changes run inside database transactions, and only allowed status steps are accepted.",
+      "skills": [
+        "Django ORM",
+        "transactions",
+        "domain modelling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Four roles",
+      "what": "Admin, manager, staff and buyer each see and do different things.",
+      "howItWorks": "Permission classes on the server, with matching routes, layouts and colour themes in the frontend.",
+      "skills": [
+        "access control",
+        "DRF",
+        "React"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Buyer shop",
+      "what": "Buyers browse products, fill a cart and place orders with a simulated payment step.",
+      "howItWorks": "Infinite scrolling list and a cart that survives a page reload.",
+      "skills": [
+        "React",
+        "Zustand",
+        "TypeScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Background jobs",
+      "what": "Bulk product import from CSV with progress, and an hourly low-stock check.",
+      "howItWorks": "Celery workers process rows, collect errors per row and update a job record; alerts are not repeated within 24 hours.",
+      "skills": [
+        "Celery",
+        "Redis",
+        "background processing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Status history and notifications",
+      "what": "Every order status change is recorded and the customer is told.",
+      "howItWorks": "Django signals compare the old and new status and write both records.",
+      "skills": [
+        "Django signals",
+        "audit logging"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Dashboard and warehouse map",
+      "what": "Order and stock summaries, with warehouses on a map.",
+      "howItWorks": "Charts from summary endpoints and map markers that fit the view.",
+      "skills": [
+        "Recharts",
+        "Leaflet",
+        "API design"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "A pending order should hold stock without counting it as sold.",
+      "approach": "Kept separate available and reserved quantities and tied every change to an order status step inside a transaction.",
+      "result": null
+    },
+    {
+      "problem": "Loading a list of orders with customers and products triggers many small database queries.",
+      "approach": "Loaded the related records up front and logged the query count while testing.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": "https://github.com/akashbera009/inventory_management_system"
+  },
+  "portfolioAngle": "One order moving through the system. Scroll idea: the visitor scrolls an order from pending to confirmed while two bars, available and reserved, trade blocks; scrolling back cancels the order and the blocks return."
+}

@@ -167,6 +167,15 @@ Pointed the three outdated v1 links (mobile navbar x2, mobile About button) at t
 
 ---
 
+### my-info + work review ✅ (2026-12-25)
+
+- New `my-info/`: JSON content source (profile, experience, projects, learning, skills), built from Akash's own git history. See `my-info/README.md`.
+- Repo is public, so `my-info/_private/` is git-ignored. TotalGhar confirmed OK to show (2026-12-25); its file is in `my-info/projects/work/`.
+- Scroll-driven redesign: Akash chose the **laptop** idea (starts half open on the right, moves to centre, shows mobile > web > backend > AI, text on both sides). Throwaway prototype made outside the repo; waiting for feedback. No site code changed yet. Next: design doc, then plan.
+- v2 bugs seen: horizontal overflow (desktop + mobile), unreadable project card text, FoodieRoute image unavailable, title typos.
+
+---
+
 ## Decisions log (per PLAN_V2.md "Decisions to confirm")
 
 | # | Decision | Status |

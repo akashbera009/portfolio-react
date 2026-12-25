@@ -1,0 +1,311 @@
+[
+  {
+    "slug": "cloud-media",
+    "name": "Cloud Media",
+    "kind": "personal",
+    "tagline": "A web app for uploading and viewing personal images, videos and music.",
+    "status": "archived",
+    "period": {
+      "firstCommit": "2024-11-04",
+      "lastCommit": "2025-08-11"
+    },
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Multer",
+      "Cloudinary"
+    ],
+    "file": "projects/personal/cloud-media.json"
+  },
+  {
+    "slug": "dwwp",
+    "name": "Domestic Water Wastage Prevention System",
+    "kind": "personal",
+    "tagline": "A water meter and valve controller that tracks household use and shuts the supply at a set limit, with web and mobile apps.",
+    "status": "shipped",
+    "period": {
+      "firstCommit": "2024-09-26",
+      "lastCommit": "2026-03-23"
+    },
+    "stack": [
+      "ESP32",
+      "Arduino C++",
+      "React",
+      "Firebase Firestore",
+      "Firebase Authentication",
+      "Razorpay",
+      "Chart.js",
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit"
+    ],
+    "file": "projects/personal/dwwp.json"
+  },
+  {
+    "slug": "inventory-management",
+    "name": "Inventory Management System",
+    "kind": "personal",
+    "tagline": "A stock, warehouse and order system with a staff dashboard and a shop for buyers.",
+    "status": "archived",
+    "period": {
+      "firstCommit": "2026-05-18",
+      "lastCommit": "2026-07-16"
+    },
+    "stack": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "Zustand",
+      "Tailwind CSS",
+      "Recharts",
+      "Leaflet",
+      "Docker Compose"
+    ],
+    "file": "projects/personal/inventory-management.json"
+  },
+  {
+    "slug": "meridian",
+    "name": "MERIDIAN",
+    "kind": "personal",
+    "tagline": "A self-hosted study tracker that turns a 17-week learning plan into a list for tonight.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-09-02",
+      "lastCommit": "2026-11-22"
+    },
+    "stack": [
+      "JavaScript (no framework)",
+      "HTML",
+      "CSS",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "GitHub Pages"
+    ],
+    "file": "projects/personal/meridian.json"
+  },
+  {
+    "slug": "noto",
+    "name": "Noto",
+    "kind": "personal",
+    "tagline": "A note-taking app that summarises and explains your notes using models run on its own server.",
+    "status": "shipped",
+    "period": {
+      "firstCommit": "2026-04-22",
+      "lastCommit": "2026-05-21"
+    },
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Python",
+      "FastAPI",
+      "SQLAlchemy (async)",
+      "SQLite",
+      "Alembic",
+      "Hugging Face Transformers"
+    ],
+    "file": "projects/personal/noto.json"
+  },
+  {
+    "slug": "ytpocket",
+    "name": "YTPocket",
+    "kind": "personal",
+    "tagline": "A personal Android app that keeps web video playing in a small floating window or with the screen off.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-09-21",
+      "lastCommit": "2026-11-19"
+    },
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Kotlin",
+      "Android WebView",
+      "patch-package"
+    ],
+    "file": "projects/personal/ytpocket.json"
+  },
+  {
+    "slug": "yuktiverse",
+    "name": "YuktiVerse",
+    "kind": "personal",
+    "tagline": "A study platform that combines AI notes, PDF summaries and quizzes, resume feedback and coding practice.",
+    "status": "shipped",
+    "period": {
+      "firstCommit": "2025-07-15",
+      "lastCommit": "2026-05-21"
+    },
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Gemini API",
+      "Cloudinary",
+      "JWT",
+      "Vercel"
+    ],
+    "file": "projects/personal/yuktiverse.json"
+  },
+  {
+    "slug": "divya-santan",
+    "name": "Divya Santan",
+    "kind": "work",
+    "tagline": "A healthcare application focused on pregnancy care, currently in pre-release development.",
+    "status": "pre-release",
+    "period": {
+      "firstCommit": "2026-11-24",
+      "lastCommit": "2026-12-22"
+    },
+    "stack": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Celery",
+      "pytest"
+    ],
+    "file": "projects/work/divya-santan.json"
+  },
+  {
+    "slug": "loveya",
+    "name": "Loveya",
+    "kind": "work",
+    "tagline": "A food delivery platform with customer, restaurant and admin applications.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-08-06",
+      "lastCommit": "2026-09-18"
+    },
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Reanimated",
+      "Redux Toolkit",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Lexical",
+      "Django",
+      "Django REST Framework"
+    ],
+    "file": "projects/work/loveya.json"
+  },
+  {
+    "slug": "thousand-greens",
+    "name": "Thousand Greens",
+    "kind": "work",
+    "tagline": "A golf club networking and game-booking platform.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-12-21",
+      "lastCommit": "2026-12-21"
+    },
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Swift",
+      "Kotlin",
+      "Node.js",
+      "PostgreSQL",
+      "Jest"
+    ],
+    "file": "projects/work/thousand-greens.json"
+  },
+  {
+    "slug": "totalghar",
+    "name": "TotalGhar",
+    "kind": "work",
+    "tagline": "An online store that delivers building materials to homes and construction sites, with mobile apps, a website and an admin panel.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-06-02",
+      "lastCommit": "2026-12-22"
+    },
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Reanimated",
+      "MMKV",
+      "Swift (iOS app lifecycle)",
+      "Next.js",
+      "React",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Firebase"
+    ],
+    "file": "projects/work/totalghar.json"
+  },
+  {
+    "slug": "wanderobe",
+    "name": "Wanderobe",
+    "kind": "work",
+    "tagline": "A fashion delivery app for hotel guests: pick clothes for a trip and have them delivered to the hotel.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-02-03",
+      "lastCommit": "2026-12-21"
+    },
+    "stack": [
+      "React Native",
+      "React 19",
+      "TypeScript",
+      "Redux Toolkit",
+      "Reanimated",
+      "React Navigation",
+      "Objective-C++ (iOS app lifecycle)",
+      "Gradle / Android config",
+      "CocoaPods",
+      "Firebase Analytics",
+      "Stripe",
+      "Rollbar"
+    ],
+    "file": "projects/work/wanderobe.json"
+  },
+  {
+    "slug": "zuumm",
+    "name": "Zuumm",
+    "kind": "work",
+    "tagline": "A travel platform where people plan and book flights, stays and custom trips through an AI chat assistant or regular search.",
+    "status": "active",
+    "period": {
+      "firstCommit": "2026-11-04",
+      "lastCommit": "2026-12-24"
+    },
+    "stack": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Celery",
+      "FastAPI",
+      "Pydantic",
+      "LangGraph",
+      "Gemini API",
+      "AWS S3",
+      "Razorpay",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Material UI",
+      "Redux Toolkit"
+    ],
+    "file": "projects/work/zuumm.json"
+  }
+]

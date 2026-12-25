@@ -1,0 +1,79 @@
+{
+  "slug": "thousand-greens",
+  "name": "Thousand Greens",
+  "kind": "work",
+  "tagline": "A golf club networking and game-booking platform.",
+  "domain": "Sports / private member network",
+  "status": "active",
+  "role": "Works on the React Native app and the Node.js backend.",
+  "period": {
+    "firstCommit": "2026-12-21",
+    "lastCommit": "2026-12-21"
+  },
+  "evidence": {
+    "commits": 37,
+    "byRepo": {
+      "mobile": 17,
+      "backend": 20
+    },
+    "note": "Non-merge commits under Akash's own identities, stashes excluded, rebased copies counted once. Dates cover those commits only; the resume gives July 2026 as the start. Feature-level detail is deliberately left out."
+  },
+  "stack": [
+    "React Native",
+    "TypeScript",
+    "Swift",
+    "Kotlin",
+    "Node.js",
+    "PostgreSQL",
+    "Jest"
+  ],
+  "contributions": [
+    {
+      "title": "Paired native modules for iOS and Android",
+      "what": "Wrote a custom native module in Swift and a matching one in Kotlin for a device capability React Native does not provide.",
+      "howItWorks": "Both sides expose the same calls and error codes through one typed JavaScript wrapper, handle permissions and clean-up, and report when a device does not support the capability so the interface can hide the control.",
+      "skills": [
+        "Swift",
+        "Kotlin",
+        "React Native native modules",
+        "TypeScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Backend rules with tests",
+      "what": "Added server-side business rules, data access and API support for the mobile work.",
+      "howItWorks": "Rules sit in small modules covered by Jest tests, with separate tests that run against PostgreSQL.",
+      "skills": [
+        "Node.js",
+        "PostgreSQL",
+        "API design",
+        "Automated testing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Mobile screens on a large shared codebase",
+      "what": "Built new React Native screens and components and connected them to existing navigation and request flows.",
+      "howItWorks": "Reuses the app's existing entry points and ships component tests alongside the screens.",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Component testing"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "A native module on iOS could leave shared system state changed if it failed partway through starting.",
+      "approach": "Sent every failure path through the same clean-up step and saved the original state only once, so a retry cannot overwrite it.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "One feature written three times over: Swift, Kotlin and the TypeScript that joins them. Interaction idea: a golf ball's flight follows the scroll, passing from an iOS lane to an Android lane and landing on one shared green."
+}

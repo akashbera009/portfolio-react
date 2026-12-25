@@ -1,0 +1,161 @@
+{
+  "slug": "totalghar",
+  "name": "TotalGhar",
+  "kind": "work",
+  "tagline": "An online store that delivers building materials to homes and construction sites, with mobile apps, a website and an admin panel.",
+  "domain": "E-commerce / construction materials",
+  "status": "active",
+  "role": "Sole developer of the mobile app, the website with its admin panel, and the backend. The backend started from a boilerplate.",
+  "period": {
+    "firstCommit": "2026-06-02",
+    "lastCommit": "2026-12-22"
+  },
+  "evidence": {
+    "commits": 549,
+    "byRepo": {
+      "web": 174,
+      "mobile": 232,
+      "backend": 143
+    },
+    "note": "Non-merge commits under Akash's own identities, all branches, stashes excluded. No other author has non-merge commits in these repos."
+  },
+  "stack": [
+    "React Native",
+    "TypeScript",
+    "Redux Toolkit",
+    "Reanimated",
+    "MMKV",
+    "Swift (iOS app lifecycle)",
+    "Next.js",
+    "React",
+    "TanStack Query",
+    "Tailwind CSS",
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+    "Firebase"
+  ],
+  "contributions": [
+    {
+      "title": "Mobile app for Android and iOS",
+      "what": "Built the full shopping app: sign-in, browse, search, cart, checkout, order tracking, returns, reviews and notifications.",
+      "howItWorks": "React Native on the New Architecture, with cached product data shown immediately and refreshed in the background.",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Redux Toolkit",
+        "Mobile architecture"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Storefront website and admin panel",
+      "what": "Built the customer website and the admin panel used to run the store.",
+      "howItWorks": "The admin covers products, orders, homepage sections, coupons, campaigns and reports. The storefront adds city, brand and blog pages for search engines.",
+      "skills": [
+        "Next.js",
+        "TanStack Query",
+        "Tailwind CSS",
+        "SEO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Store backend",
+      "what": "Built the backend behind both clients: catalogue, cart, orders, payments, returns, coupons and notifications.",
+      "howItWorks": "Payments are confirmed on the server rather than trusted from the client. The repo contains about 440 test functions.",
+      "skills": [
+        "Django REST Framework",
+        "PostgreSQL",
+        "Payments",
+        "Automated testing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Product options and bulk quantities",
+      "what": "Designed one product model for everything from a single basin to bricks bought by the hundred.",
+      "howItWorks": "Options such as size and colour generate the sellable combinations, and each product sets its own quantity range and either a stepper or a draggable slider.",
+      "skills": [
+        "Data modelling",
+        "React Native gestures",
+        "Admin tooling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Live order alerts",
+      "what": "New orders appear in the admin panel as they are placed, with a sound.",
+      "howItWorks": "The server pushes events over a long-lived connection, sent only after the order is saved. Redis passes them between server processes.",
+      "skills": [
+        "Server-sent events",
+        "Redis",
+        "Django"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Voice search",
+      "what": "Added spoken product search on mobile, using an existing speech library.",
+      "howItWorks": "iOS does not signal the end of speech in this setup, so the app detects silence itself with timers and commits the result exactly once. Android keeps its built-in behaviour.",
+      "skills": [
+        "Speech input",
+        "Cross-platform behaviour",
+        "React Native"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Motion and feedback",
+      "what": "Built the app's custom motion: a pulsing order tracker, a particle burst with sound on order success, a swipeable sheet and a draggable quantity slider.",
+      "howItWorks": "Written with Reanimated and gesture handlers rather than prebuilt animation files.",
+      "skills": [
+        "Reanimated",
+        "Gesture handling",
+        "Interaction design"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Catalogue caching",
+      "what": "Cached catalogue reads so product pages do not recompute on each request.",
+      "howItWorks": "Changes to a product clear only the affected entries, and only after the database change is saved.",
+      "skills": [
+        "Redis",
+        "Cache invalidation",
+        "Django"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "On some Android phones the home screen looked normal but ignored every tap, even after a restart.",
+      "approach": "Narrowed it down by switching off one home section remotely, which freed the affected phone at once. The cause was an invisible layer left by a third-party bottom sheet. Replaced it with an in-house sheet that renders nothing when closed.",
+      "result": "The affected device recovered when the section was switched off, and all four sheets were moved to the new component."
+    },
+    {
+      "problem": "On iOS the map address picker requested the same address over and over.",
+      "approach": "Found that resizing the map counts as moving it on iOS, and each result resized the map. The app now ignores updates whose centre has not changed.",
+      "result": null
+    },
+    {
+      "problem": "Newer iOS versions closed the app at launch unless it used the scene-based lifecycle.",
+      "approach": "Rewrote the launch code in Swift with a scene delegate and rebuilt cold-start links so deep links still open the right page.",
+      "result": null
+    },
+    {
+      "problem": "Cart prices were saved when an item was added, so they could differ from the product page after a price change.",
+      "approach": "Moved the decision into one pricing module used by the cart, checkout, tax and order lines, so they all agree.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "The strongest proof of building a whole product alone: app, website, admin and backend. Interaction idea: a wall that lays itself brick by brick as the visitor scrolls, with the app's own 50-to-1,000 brick slider to drag, and each course of bricks labelled with a layer of the system."
+}

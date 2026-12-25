@@ -1,0 +1,123 @@
+{
+  "slug": "loveya",
+  "name": "Loveya",
+  "kind": "work",
+  "tagline": "A food delivery platform with customer, restaurant and admin applications.",
+  "domain": "Food delivery",
+  "status": "active",
+  "role": "Team member working across the customer app, customer website, admin panel and Django backend, with small fixes in the restaurant app and website.",
+  "period": {
+    "firstCommit": "2026-08-06",
+    "lastCommit": "2026-09-18"
+  },
+  "evidence": {
+    "commits": 50,
+    "byRepo": {
+      "customer app": 16,
+      "customer web": 13,
+      "restaurant app": 4,
+      "restaurant web": 2,
+      "admin web": 7,
+      "backend": 8
+    },
+    "note": "Non-merge commits under Akash's own identities, all branches. Commits repeated across branches with the same message are counted once."
+  },
+  "stack": [
+    "React Native",
+    "TypeScript",
+    "Reanimated",
+    "Redux Toolkit",
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Lexical",
+    "Django",
+    "Django REST Framework"
+  ],
+  "contributions": [
+    {
+      "title": "Stories, end to end",
+      "what": "Built a stories feature across four codebases: the backend, the admin editor, the mobile app and the website.",
+      "howItWorks": "Admins write, preview, publish, feature and archive stories. Customers get a listing, a home carousel, a detail page, related stories and share links.",
+      "skills": [
+        "Django REST Framework",
+        "React",
+        "React Native",
+        "Next.js"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Collapsing story header",
+      "what": "Built the mobile story page, where a full-bleed photo collapses into a pinned header as you scroll.",
+      "howItWorks": "One scroll progress value drives the photo's drift, scale and fade, the title hand-over, icon colours, sheet corners and status bar style, all on the UI thread.",
+      "skills": [
+        "Reanimated",
+        "Scroll-driven animation",
+        "Mobile UI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Rich-text editor with inline video",
+      "what": "Built the admin story editor and toolbar, including video that can sit anywhere in the text.",
+      "howItWorks": "A custom editor node holds the video, normalises pasted links to an embeddable form, and survives saving and reopening.",
+      "skills": [
+        "Lexical",
+        "React",
+        "TypeScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Rebrand across app and website",
+      "what": "Applied a new brand palette to the customer app and website.",
+      "howItWorks": "Introduced shared colour tokens, then worked through screens, icons, buttons and launch screens in phases.",
+      "skills": [
+        "Design tokens",
+        "Tailwind CSS",
+        "React Native styling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Restaurant suggestions",
+      "what": "Built the flow for customers to suggest restaurants, from the landing page form to the admin list.",
+      "howItWorks": "Backend endpoints with city lookup, a rebuilt landing section, and an admin screen to review suggestions.",
+      "skills": [
+        "Django REST Framework",
+        "Next.js",
+        "React"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Order status and input fixes",
+      "what": "Fixed how unsuccessful orders are shown, a guest location timeout, and restaurant sign-in input handling.",
+      "howItWorks": "Added a clear banner and labels for failed orders, switched guest location to the faster network provider, and accepted local phone number formats.",
+      "skills": [
+        "React Native",
+        "Form validation",
+        "Debugging"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "The story page changes the status bar and safe-area colours, which are shared by the whole app and could leak into the next screen.",
+      "approach": "Tied setup and restore to screen focus and kept loading state out of that effect, so finishing a load does not reset the colours.",
+      "result": null
+    },
+    {
+      "problem": "React Native text cannot paint a gradient, and the design needed one line of gradient text.",
+      "approach": "Drew the line with the SVG library already in the app instead of adding a native dependency, and sized the box to leave room for descenders.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "One feature owned from the database to the phone screen. Interaction idea: reuse the story page's own motion, so a full-bleed photo collapses into the section header as the visitor scrolls, then splits into the four codebases behind it."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Akash Bera",
+  "location": "Jaipur, Rajasthan, India",
+  "currentRole": {
+    "title": "Software Engineer Trainee",
+    "company": "DianApps Technologies",
+    "since": "2025-09"
+  },
+  "summary": "Software engineer at DianApps Technologies working on client products across mobile (React Native), web (Next.js) and backend (Python, Django, PostgreSQL).",
+  "contact": {
+    "email": "akashbera102003@gmail.com"
+  },
+  "links": {
+    "github": "https://github.com/akashbera009",
+    "linkedin": "https://linkedin.com/in/akash-bera-5a3009250",
+    "leetcode": "https://leetcode.com/u/AKASH_BERA/",
+    "instagram": "https://www.instagram.com/akashbera009/"
+  },
+  "hobbies": [
+    "Competitive coding",
+    "Photography",
+    "Origami"
+  ],
+  "sources": [
+    "resume Dec 2026",
+    "current site data"
+  ]
+}

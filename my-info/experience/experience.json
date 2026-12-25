@@ -1,0 +1,41 @@
+[
+  {
+    "company": "DianApps Technologies",
+    "title": "Software Engineer Trainee",
+    "period": {
+      "from": "2025-09",
+      "to": null
+    },
+    "projects": [
+      "wanderobe",
+      "thousand-greens",
+      "loveya",
+      "zuumm",
+      "divya-santan"
+    ],
+    "projectFiles": "../projects/work/",
+    "source": "resume Dec 2026"
+  },
+  {
+    "company": "AICTE Eduskills",
+    "title": "Android Developer Intern (virtual)",
+    "period": {
+      "from": "2024",
+      "to": "2024"
+    },
+    "stack": [
+      "Kotlin",
+      "Firebase"
+    ],
+    "note": "Exact months to be confirmed"
+  },
+  {
+    "company": "Codesoft",
+    "title": "Frontend Developer",
+    "period": {
+      "from": "2024-06",
+      "to": "2024-08"
+    },
+    "note": "Hidden on the current site"
+  }
+]

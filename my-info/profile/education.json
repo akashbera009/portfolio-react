@@ -1,0 +1,29 @@
+[
+  {
+    "institution": "University of Engineering & Management, Jaipur",
+    "degree": "B.Tech in Computer Science",
+    "period": "2022-2026",
+    "result": "GPA 8.9/10",
+    "sgpaBySemester": [
+      8.29,
+      7.95,
+      8.93,
+      9.29,
+      9.52,
+      9.37,
+      9.5
+    ]
+  },
+  {
+    "institution": "Kharar Sri Aurobindo Vidyamandir",
+    "degree": "Class XII (PCM)",
+    "period": "2020-2022",
+    "result": "91%"
+  },
+  {
+    "institution": "Kismat Dirghagram High School",
+    "degree": "Secondary school",
+    "period": "2014-2020",
+    "result": "93.2%"
+  }
+]

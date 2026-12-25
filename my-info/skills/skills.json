@@ -1,0 +1,130 @@
+{
+  "note": "Grouped by the evidence behind each skill. 'usedIn' names project files.",
+  "production": [
+    {
+      "area": "Mobile",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Redux Toolkit",
+        "Reanimated",
+        "React Navigation"
+      ],
+      "usedIn": [
+        "totalghar",
+        "wanderobe",
+        "loveya",
+        "thousand-greens"
+      ]
+    },
+    {
+      "area": "Native mobile",
+      "skills": [
+        "Swift",
+        "Kotlin",
+        "Objective-C++",
+        "Gradle",
+        "CocoaPods"
+      ],
+      "usedIn": [
+        "totalghar",
+        "wanderobe",
+        "thousand-greens"
+      ]
+    },
+    {
+      "area": "Backend",
+      "skills": [
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "Celery",
+        "Node.js"
+      ],
+      "usedIn": [
+        "totalghar",
+        "zuumm",
+        "divya-santan",
+        "loveya",
+        "thousand-greens"
+      ]
+    },
+    {
+      "area": "Web",
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Material UI"
+      ],
+      "usedIn": [
+        "totalghar",
+        "zuumm",
+        "loveya"
+      ]
+    },
+    {
+      "area": "AI in a product",
+      "skills": [
+        "Prompt design",
+        "Structured LLM output",
+        "Conversation state",
+        "LangGraph (extending an existing graph)"
+      ],
+      "usedIn": [
+        "zuumm"
+      ]
+    }
+  ],
+  "learning": [
+    {
+      "area": "AI engineering",
+      "skills": [
+        "FastAPI",
+        "Embeddings",
+        "RAG",
+        "pgvector",
+        "LangChain",
+        "Tool calling"
+      ],
+      "detail": "../learning/ai-learning.json"
+    }
+  ],
+  "personalProjects": [
+    {
+      "area": "IoT",
+      "skills": [
+        "ESP32",
+        "Arduino C++",
+        "Firebase"
+      ],
+      "usedIn": [
+        "dwwp"
+      ]
+    },
+    {
+      "area": "MERN",
+      "skills": [
+        "MongoDB",
+        "Express",
+        "Node.js",
+        "Gemini API"
+      ],
+      "usedIn": [
+        "yuktiverse"
+      ]
+    },
+    {
+      "area": "Local models",
+      "skills": [
+        "Hugging Face Transformers",
+        "FastAPI"
+      ],
+      "usedIn": [
+        "noto"
+      ]
+    }
+  ]
+}

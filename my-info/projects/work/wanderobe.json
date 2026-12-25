@@ -1,0 +1,147 @@
+{
+  "slug": "wanderobe",
+  "name": "Wanderobe",
+  "kind": "work",
+  "tagline": "A fashion delivery app for hotel guests: pick clothes for a trip and have them delivered to the hotel.",
+  "domain": "Fashion / hospitality",
+  "status": "active",
+  "role": "Sole committer on the React Native app (Android and iOS, buyer and seller sides) since February 2026. Took over an existing app built by an earlier team, then maintained, extended, upgraded and released it.",
+  "period": {
+    "firstCommit": "2026-02-03",
+    "lastCommit": "2026-12-21"
+  },
+  "evidence": {
+    "commits": 142,
+    "byRepo": {
+      "mobile": 142
+    },
+    "note": "Non-merge commits under Akash's own identities, all branches, stashes excluded."
+  },
+  "stack": [
+    "React Native",
+    "React 19",
+    "TypeScript",
+    "Redux Toolkit",
+    "Reanimated",
+    "React Navigation",
+    "Objective-C++ (iOS app lifecycle)",
+    "Gradle / Android config",
+    "CocoaPods",
+    "Firebase Analytics",
+    "Stripe",
+    "Rollbar"
+  ],
+  "contributions": [
+    {
+      "title": "React Native 0.77 to 0.88 upgrade",
+      "what": "Moved the whole app to React Native 0.88, React 19 and the New Architecture on both platforms.",
+      "howItWorks": "Upgraded in stages: dependencies first, then the TypeScript errors the new versions exposed, then the Android build tools, then iOS linking and pods. Each blocker was fixed in its own commit.",
+      "skills": [
+        "React Native New Architecture",
+        "TypeScript migration",
+        "Gradle",
+        "CocoaPods"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "iOS scene lifecycle",
+      "what": "Fixed a launch crash on iOS 27 by moving the app to the scene-based lifecycle.",
+      "howItWorks": "Wrote a scene delegate in Objective-C++ that creates the React Native window and forwards sign-in redirects and deep links, which scene-based apps no longer receive in the app delegate.",
+      "skills": [
+        "Objective-C++",
+        "iOS app lifecycle",
+        "Deep linking"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Android 16 compatibility",
+      "what": "Kept every screen's layout and the hardware back button working when Android began forcing edge-to-edge drawing.",
+      "howItWorks": "One wrapper component paints the system bar areas and reports zero insets to everything below it, so individual screens did not need changing.",
+      "skills": [
+        "Android",
+        "Safe-area layout",
+        "React context"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Home screen redesign",
+      "what": "Rebuilt the home hero, moved trip booking into its own section, and added an occasion-based product carousel driven by the admin panel.",
+      "howItWorks": "Occasion chips switch the carousel, late responses from an earlier tap are ignored, and a scroll thumb tracks position. Banner tags loop as a seamless marquee only when they do not fit.",
+      "skills": [
+        "Reanimated",
+        "UI implementation",
+        "Async state"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Browse, filter and sort",
+      "what": "Rebuilt the browse screen with a filter and sort sheet, new product cards, skeleton loading, and a filter bar that hides and returns with scroll direction.",
+      "howItWorks": "The scroll handler runs on the UI thread and moves the filter bar by the scroll difference, clamped to its own height.",
+      "skills": [
+        "Reanimated",
+        "Search and filter UI",
+        "Loading states"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Trip and bag flow",
+      "what": "Reworked the bag so items, totals and trip details sit on one screen, made the trip optional, and kept a guest's bag between launches.",
+      "howItWorks": "The guest session is restored on a cold start instead of being recreated, and logout clears the previous user's data from the store.",
+      "skills": [
+        "Redux",
+        "Session handling",
+        "Checkout UX"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Tutorial spotlight",
+      "what": "Fixed the onboarding overlay so it highlights the tab being described.",
+      "howItWorks": "The dimmed layer is a single SVG path with a hole cut in it, measured from the real layout rather than the screen size.",
+      "skills": [
+        "SVG",
+        "Layout measurement",
+        "Onboarding UI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Startup and home performance",
+      "what": "Reduced work at launch and on the home screen.",
+      "howItWorks": "Modules load when first needed, debug logging is stripped from production, and product cards re-render only when their own favourite state changes.",
+      "skills": [
+        "Performance",
+        "Metro / Babel config",
+        "Redux selectors"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "A core framework upgrade across eleven minor versions broke types, both native builds and iOS launch.",
+      "approach": "Kept a backup of the working state, then cleared one class of failure at a time: types, Android build tools, iOS linking, app lifecycle.",
+      "result": "Commit history records TypeScript errors going from 402 to 61 to 0, and the app launching on the iOS 27 simulator. The upgrade is in the December 2026 release branch."
+    },
+    {
+      "problem": "On newer Android versions the keyboard covered form fields, and no setting on the keyboard library helped.",
+      "approach": "Traced it to the library assuming the system still resizes the window. Wrote a reusable hook that measures the focused field against the visible scroll area and scrolls by the difference.",
+      "result": "Commit notes record a check on a physical Android 15 device. Applied to the profile form first."
+    },
+    {
+      "problem": "Banner tags past the screen edge were invisible unless the user happened to drag them.",
+      "approach": "Render two identical copies side by side and move them by exactly one copy's width, at a constant speed worked out from the measured width.",
+      "result": "The loop has no visible restart, and tags that fit stay still."
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "One developer carrying a live two-sided app through a full framework upgrade. Interaction idea: scrolling moves a garment along a rail from browse, to bag, to a hotel room door, with a tag marquee that loops only when it overflows, as in the app."
+}

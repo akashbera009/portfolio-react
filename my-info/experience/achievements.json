@@ -1,0 +1,38 @@
+{
+  "hackathons": [
+    {
+      "name": "AceHack 4.0",
+      "result": "15th of 300+ teams",
+      "project": "dwwp"
+    },
+    {
+      "name": "DUHacks 2.0",
+      "result": "Full-stack app built in 12 hours"
+    },
+    {
+      "name": "AceHack 3.0",
+      "result": "Organizing member; designed and maintained the event website"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Research paper on an IoT-based water wastage prevention system",
+      "project": "dwwp",
+      "link": null
+    }
+  ],
+  "certifications": [
+    "Claude Code (Anthropic)",
+    "AWS SysOps Administrator Associate",
+    "NPTEL Programming in C, Elite + Gold (IIT Kharagpur)",
+    "NPTEL Joy of Computing Using Python (IIT Madras)",
+    "Cambridge English Linguaskill"
+  ],
+  "scores": [
+    {
+      "test": "eLitmus pH Test",
+      "score": 89.08,
+      "note": "99.63 percentile in Verbal"
+    }
+  ]
+}

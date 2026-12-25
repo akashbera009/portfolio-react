@@ -1,0 +1,93 @@
+{
+  "slug": "noto",
+  "name": "Noto",
+  "kind": "personal",
+  "tagline": "A note-taking app that summarises and explains your notes using models run on its own server.",
+  "domain": "Productivity / AI",
+  "status": "shipped",
+  "role": "Sole developer, mobile app and backend",
+  "period": {
+    "firstCommit": "2026-04-22",
+    "lastCommit": "2026-05-21"
+  },
+  "evidence": {
+    "commits": 6,
+    "byRepo": {
+      "mobile + server": 6
+    },
+    "note": "Counted from the public GitHub API. The history starts from a clean first commit, so 6 understates the work."
+  },
+  "stack": [
+    "React Native",
+    "TypeScript",
+    "Redux Toolkit",
+    "Python",
+    "FastAPI",
+    "SQLAlchemy (async)",
+    "SQLite",
+    "Alembic",
+    "Hugging Face Transformers"
+  ],
+  "contributions": [
+    {
+      "title": "Two-step summaries",
+      "what": "Condenses a note and then rewrites the result so it reads naturally.",
+      "howItWorks": "Pegasus-XSum writes a first summary and Flan-T5-Large rewrites it.",
+      "skills": [
+        "Hugging Face Transformers",
+        "model chaining",
+        "Python"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Simple or technical explanations",
+      "what": "Explains the same note for a beginner or in depth.",
+      "howItWorks": "Two prompts on one local model, saved separately for each mode.",
+      "skills": [
+        "prompt design",
+        "FastAPI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Saved AI results",
+      "what": "A repeated request returns at once instead of running the model again.",
+      "howItWorks": "Summaries and explanations are stored in the database; the user can ask for a fresh one.",
+      "skills": [
+        "caching",
+        "SQLAlchemy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Mobile app",
+      "what": "Sign-in, note list, editor and AI panels for Android and iOS.",
+      "howItWorks": "React Native with Redux Toolkit and an API client that renews an expired session and replays waiting requests.",
+      "skills": [
+        "React Native",
+        "Redux Toolkit",
+        "token refresh"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "Running a language model inside a web request would freeze the server for everyone else.",
+      "approach": "Moved model calls to a worker thread so the async server stays responsive.",
+      "result": null
+    },
+    {
+      "problem": "Local models are slow on ordinary hardware.",
+      "approach": "Stored each result with its note and only ran the model again on request.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": null,
+    "demoVideo": "https://drive.google.com/file/d/1x5p0Q6vqX1R-BvQeMKbuyY8XF5ffehF3/view?usp=sharing",
+    "repo": "https://github.com/akashbera009/Noto"
+  },
+  "portfolioAngle": "A long note becoming a short one. Scroll idea: a full paragraph compresses line by line into a rough summary, then rewrites itself into a natural sentence, showing the two models at work."
+}
