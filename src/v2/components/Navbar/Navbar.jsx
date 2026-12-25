@@ -3,20 +3,21 @@ import { ThemeContext } from '../../assets/ThemeContext';
 import { motion } from 'framer-motion';
 import './navbar.css';
 
+// Shared between Desktop + Mobile so they never drift. Per PLAN_V2.md the v2
+// nav surfaces only the three top-level destinations; Skills/Experience/Achievements
+// still render in the page and are reachable by scrolling.
+const navItems = [
+    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'contact', label: 'Contact' },
+];
+const navIds = new Set(navItems.map((i) => i.id));
+
 const DesktopNavbar = () => {
     const [activeSection, setActiveSection] = useState('about');
     const { activeTheme } = useContext(ThemeContext);
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef();
-
-    const navItems = [
-        { id: 'about', label: 'About' },
-        { id: 'skills', label: 'Skills' },
-        { id: 'projects', label: 'Projects' },
-        { id: 'experience', label: 'Experience' },
-        { id: 'achievements', label: 'Achievements' },
-        { id: 'contact', label: 'Contact' },
-    ];
 
     const resumeLink = 'https://drive.google.com/file/d/1PvchcbK36TICD5mPDzyRulxORw7Ox2MQ/view?usp=sharing';
 
@@ -47,7 +48,10 @@ const DesktopNavbar = () => {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
+                    // Only update for sections that have a nav item — otherwise
+                    // the pill animates to index -1 (off-screen) while the user
+                    // scrolls through Skills/Experience/Achievements.
+                    if (entry.isIntersecting && navIds.has(entry.target.id)) {
                         setActiveSection(entry.target.id);
                     }
                 });
@@ -142,7 +146,7 @@ const MobileNavbar = () => {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting && navIds.has(entry.target.id)) {
                         setActiveSection(entry.target.id);
                     }
                 });
@@ -176,9 +180,14 @@ const MobileNavbar = () => {
                 </button>
                 {isMenuOpen && (
                     <div className="navbar-links-container mobile-open">
-                        {['about', 'skills', 'projects', 'experience', 'achievements', 'contact'].map(id => (
-                            <a key={id} href={`#${id}`} className={`navbar-link ${activeSection === id ? 'active' : ''}`}>
-                                {id.charAt(0).toUpperCase() + id.slice(1)}
+                        {navItems.map((item) => (
+                            <a
+                                key={item.id}
+                                href={`#${item.id}`}
+                                className={`navbar-link ${activeSection === item.id ? 'active' : ''}`}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                {item.label}
                             </a>
                         ))}
                     </div>

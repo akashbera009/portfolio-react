@@ -1,85 +1,98 @@
+/* Projects — wrapper + grid + "View More" pill. The cards themselves own
+   their styling in src/v2/components/Cards/ProjectCard.css. */
+
 .projects-page-wrapper {
-    padding: 100px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3rem;
-    width: 100%;
-    box-sizing: border-box;
+  padding: 6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .projects-section-title {
-    font-size: 3rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    text-align: center;
-    margin: 0;
-    letter-spacing: -1px;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--v2-text-primary);
+  text-align: center;
+  margin: 0;
+  letter-spacing: -1px;
 }
 
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 30px;
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
-.expand-collapse-wrapper {
-    display: flex;
-    justify-content: center;
-    margin-top: 2rem;
+.projects-grid-item {
+  display: flex;
 }
 
-.expand-projects-btn {
-    background: var(--glass-bg);
-    color: var(--text-primary);
-    border: 1px solid var(--glass-border);
-    padding: 1rem 2rem;
-    border-radius: 100px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.expand-projects-btn:hover {
-    border-color: var(--accent-glow);
-    box-shadow: 0 0 20px var(--accent-glow);
-    transform: translateY(-2px);
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    gap: 1.5rem;
+  }
+  .projects-section-title {
+    font-size: 2.2rem;
+  }
+  .projects-page-wrapper {
+    padding: 4rem 1rem;
+  }
 }
 
-.arrow-icon {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid var(--text-primary);
-    border-bottom: 2px solid var(--text-primary);
-    transform: rotate(45deg);
-    transition: transform 0.4s ease;
-    margin-left: 4px;
+/* === View More button === */
+
+.projects-view-more-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
-.arrow-icon.expanded {
-    transform: rotate(-135deg);
+.projects-view-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: var(--v2-bg-pill);
+  border: 1px solid var(--v2-border-medium);
+  color: var(--v2-text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-@media (max-width: 768px) {
-    .projects-section-title {
-        font-size: 2rem;
-    }
-    .projects-grid {
-        grid-template-columns: 1fr;
-        max-width: 400px;
-    }
-    .expand-projects-btn {
-        width: 90%;
-        justify-content: center;
-    }
+.projects-view-more-btn:hover {
+  background: var(--v2-blue-12);
+  border-color: var(--v2-blue-50);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px var(--v2-blue-50);
+}
+
+.projects-view-more-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.projects-view-more-arrow.expanded {
+  transform: rotate(180deg);
 }

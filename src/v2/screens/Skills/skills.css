@@ -1,156 +1,105 @@
+/* Skills — wrapper + section headings. The three subsections own their own
+   CSS files: Technical_Domain_Card → technicalDomainCard.css; ChipBoard →
+   chipBoard.css; SubjectMastery → subjectMastery.css. */
+
 .skills-page-wrapper {
-    position: relative;
-    padding: 100px 20px;
-    width: 100%;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  position: relative;
+  padding: 6rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .skills-header {
-    text-align: center;
-    margin-bottom: 4rem;
+  text-align: center;
+  margin-bottom: 4rem;
 }
 
 .skills-main-title {
-    font-size: 3rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    margin: 0;
-    letter-spacing: -1px;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--v2-text-primary);
+  margin: 0;
+  letter-spacing: -1px;
 }
 
 .skills-subtitle {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    margin-top: 10px;
+  font-size: 1.1rem;
+  color: var(--v2-text-secondary);
+  margin-top: 10px;
 }
 
 .skills-layout {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    flex-direction: column;
-    gap: 60px;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
 }
 
 .section-label {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 2rem;
-    text-align: center;
-    position: relative;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--v2-text-primary);
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
 }
 
 .section-label::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: var(--accent-glow);
-    border-radius: 100px;
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--v2-blue);
+  border-radius: 100px;
 }
 
-.traits-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-}
+/* 4a — Technical Mastery grid */
 
 .mastery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
 }
 
-.domain-card {
-    cursor: default;
+/* 4b — wrapper for the chip board (the SVG handles its own sizing) */
+
+.powered-by-section {
+  width: '100%';
+  background-color: var(--v2-blue-30);
+
 }
 
-.domain-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 1rem;
+.powered-by-section .section-label {
+  margin-bottom: 2.5rem;
 }
 
-.domain-icon {
-    font-size: 1.5rem;
-}
-
-.domain-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0;
-}
-
-.domain-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.domain-skill-pill {
-    font-size: 0.75rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    color: var(--text-secondary);
-    padding: 4px 10px;
-    border-radius: 100px;
-    transition: all 0.3s ease;
-}
-
-.domain-skill-pill:hover {
-    color: var(--text-primary);
-    border-color: var(--accent-glow);
-}
-
-.tools-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-.tool-pill-card {
-    cursor: default;
-}
-
-.tool-pill-content {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 12px;
-}
-
-.tool-icon {
-    font-size: 1.2rem;
-}
-
-.tool-name {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-primary);
-}
-
-.tool-level {
-    font-size: 0.7rem;
-    color: var(--accent-glow);
-    font-weight: 600;
-    opacity: 0.8;
-}
+/* 4c — Subject Mastery: the component itself owns the layout */
 
 @media (max-width: 768px) {
-    .skills-main-title {
-        font-size: 2.2rem;
-    }
-    .traits-grid, .mastery-grid {
-        grid-template-columns: 1fr;
-    }
+  .skills-page-wrapper {
+    padding: 4rem 1rem;
+  }
+
+  .skills-main-title {
+    font-size: 2.2rem;
+  }
+
+  .skills-header {
+    margin-bottom: 3rem;
+  }
+
+  .skills-layout {
+    gap: 3.5rem;
+  }
+
+  .mastery-grid {
+    grid-template-columns: 1fr;
+  }
 }

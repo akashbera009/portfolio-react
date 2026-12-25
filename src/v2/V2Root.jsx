@@ -25,29 +25,30 @@ import Projects from './screens/Projects/Projects';
 import Experience from './screens/Experience/Experience';
 import Contact from './screens/Contact/Contact';
 
-// TODO(v2): redesign these — currently borrowing v1 components.
+import Achievements from './screens/Achievements/Achievements';
+
+// TODO(v2): redesign Education for v2 — currently borrowing v1 component.
 import Education from '../v1/screens/Education/Education';
-import Achievements from '../v1/screens/Achievements/Achievements';
 
 import './v2Root.css';
 
 // `borrowed: true` → wrap the section in v1's ThemeProvider so the v1
 // component's useContext(v1Theme) resolves.
 const v2Sections = [
-  { id: 'about',        Component: About },
-  { id: 'education',    Component: Education,    borrowed: true },
-  { id: 'skills',       Component: Skills },
-  { id: 'projects',     Component: Projects },
-  { id: 'experience',   Component: Experience },
-  { id: 'achievements', Component: Achievements, borrowed: true },
-  { id: 'contact',      Component: Contact },
+  { id: 'about', Component: About },
+  { id: 'education', Component: Education, borrowed: true },
+  { id: 'skills', Component: Skills },
+  { id: 'projects', Component: Projects },
+  { id: 'experience', Component: Experience },
+  { id: 'achievements', Component: Achievements },
+  { id: 'contact', Component: Contact },
 ];
 
 function V2Root() {
   return (
     <ThemeProvider>
       <div className="v2-root">
-        <span className="v2-dev-badge" aria-hidden="true">V2</span>
+        {/* <span className="v2-dev-badge" aria-hidden="true">V2</span> */}
         <Navbar />
         {v2Sections.map(({ id, Component, borrowed }) => {
           const node = <Component />;
@@ -60,7 +61,7 @@ function V2Root() {
               exit={{ opacity: 0, y: -50 }}
               transition={{ duration: 0.5 }}
             >
-              <section id={id}>
+              <section id={id} className="v2-section">
                 {borrowed ? <V1ThemeProvider>{node}</V1ThemeProvider> : node}
               </section>
             </motion.div>

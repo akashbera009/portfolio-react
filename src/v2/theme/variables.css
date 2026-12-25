@@ -1,0 +1,123 @@
+/* v2 CSS custom properties — mirrors theme.js dark values exactly.
+   All v2 CSS files reference these vars instead of hardcoding colors.
+   When changing a color: update theme.js AND the matching line here. */
+
+:root {
+  /* ── Text ──────────────────────────────────────────────────────────── */
+  --v2-text-primary:          #f0f6fc;
+  --v2-text-secondary:        #9198a1;
+  --v2-text-muted:            #c0c6d0;
+  --v2-text-faint:            #afb4bb;
+  --v2-text-subtle:           #6e7681;
+  --v2-text-gray:             #b8b8b8;
+  --v2-text-dim:              #cccccc;
+  --v2-text-white:            #ffffff;
+  --v2-text-greeting:         rgba(255,255,255,0.55);
+  --v2-text-terminal-prompt:  rgba(236,236,236,0.6);
+  --v2-text-placeholder:      rgba(255,255,255,0.18);
+
+  /* ── Brand accents ─────────────────────────────────────────────────── */
+  --v2-blue:                  #4493f8;
+  --v2-purple:                #665af0;
+  --v2-green:                 #238636;
+  --v2-cyan:                  #149cea;
+  --v2-violet:                #7678f1;
+  --v2-violet-hover:          #8789f0;
+  --v2-social:                #5865f2;
+
+  /* ── Terminal ──────────────────────────────────────────────────────── */
+  --v2-terminal-dot-red:      #ff5f56;
+  --v2-terminal-dot-yellow:   #ffbd2e;
+  --v2-terminal-dot-green:    #27c93f;
+  --v2-terminal-success:      #1cae46;
+  --v2-terminal-highlight:    #9092ff;
+  --v2-terminal-input:        #4493f8;
+  --v2-terminal-bg:           rgba(34,34,34,0.55);
+  --v2-terminal-header:       #000000;
+
+  /* ── Backgrounds: night base (rgba 13,17,23) ───────────────────────── */
+  --v2-bg:                    #0d1117;
+  --v2-bg-45:                 rgba(13,17,23,0.45);
+  --v2-bg-55:                 rgba(13,17,23,0.55);
+  --v2-bg-60:                 rgba(13,17,23,0.60);
+  --v2-bg-70:                 rgba(13,17,23,0.70);
+  --v2-bg-80:                 rgba(13,17,23,0.80);
+  --v2-bg-85:                 rgba(13,17,23,0.85);
+
+  /* ── Backgrounds: slate surface (rgba 22,27,34) ─────────────────────── */
+  --v2-bg-slate-45:           rgba(22,27,34,0.45);
+  --v2-bg-slate-55:           rgba(22,27,34,0.55);
+  --v2-bg-slate-60:           rgba(22,27,34,0.60);
+  --v2-bg-slate-70:           rgba(22,27,34,0.70);
+
+  /* ── Backgrounds: specialised ──────────────────────────────────────── */
+  --v2-bg-btn-dark-1:         #1f2937;
+  --v2-bg-btn-dark-2:         #111827;
+  --v2-bg-tooltip:            #2a2b2f;
+  --v2-bg-hack-role:          rgba(35,46,62,0.8);
+  --v2-bg-pill:               rgba(255,255,255,0.05);
+  --v2-bg-icon-subtle:        rgba(255,255,255,0.04);
+  --v2-bg-btn-terminal:       #333333;
+  --v2-bg-btn-terminal-hover: #494949;
+  --v2-bg-project-card:       #05060f;
+  --v2-bg-project-fg:         #1a1d22;
+  --v2-bg-project-fg-muted:   #4f555f;
+  --v2-bg-img-fallback-1:     #e6e3dc;
+  --v2-bg-img-fallback-2:     #d0ccc4;
+
+  /* ── Glass ─────────────────────────────────────────────────────────── */
+  --v2-glass:                 rgba(255,255,255,0.05);
+  --v2-glass-border:          rgba(255,255,255,0.08);
+  --v2-glass-glow:            0 0 30px rgba(68,147,248,0.25);
+
+  /* ── Borders ───────────────────────────────────────────────────────── */
+  --v2-border:                rgba(255,255,255,0.08);
+  --v2-border-light:          rgba(255,255,255,0.06);
+  --v2-border-medium:         rgba(255,255,255,0.12);
+  --v2-border-strong:         rgba(255,255,255,0.20);
+
+  /* ── Blue alpha tints ──────────────────────────────────────────────── */
+  --v2-blue-10:               rgba(68,147,248,0.10);
+  --v2-blue-12:               rgba(68,147,248,0.12);
+  --v2-blue-15:               rgba(68,147,248,0.15);
+  --v2-blue-22:               rgba(68,147,248,0.22);
+  --v2-blue-25:               rgba(68,147,248,0.25);
+  --v2-blue-30:               rgba(68,147,248,0.30);
+  --v2-blue-35:               rgba(68,147,248,0.35);
+  --v2-blue-40:               rgba(68,147,248,0.40);
+  --v2-blue-50:               rgba(68,147,248,0.50);
+  --v2-blue-55:               rgba(68,147,248,0.55);
+
+  /* ── Purple alpha tints ────────────────────────────────────────────── */
+  --v2-purple-12:             rgba(102,90,240,0.12);
+  --v2-purple-18:             rgba(102,90,240,0.18);
+  --v2-purple-35:             rgba(102,90,240,0.35);
+  --v2-purple-75:             rgba(102,90,240,0.75);
+
+  /* ── Violet (#bb86fc) alpha tints ──────────────────────────────────── */
+  --v2-violet-10:             rgba(187,134,252,0.10);
+  --v2-violet-40:             rgba(187,134,252,0.40);
+
+  /* ── Black shadows ─────────────────────────────────────────────────── */
+  --v2-shadow-20:             rgba(0,0,0,0.20);
+  --v2-shadow-25:             rgba(0,0,0,0.25);
+  --v2-shadow-30:             rgba(0,0,0,0.30);
+  --v2-shadow-40:             rgba(0,0,0,0.40);
+  --v2-shadow-45:             rgba(0,0,0,0.45);
+  --v2-shadow-50:             rgba(0,0,0,0.50);
+  --v2-shadow-55:             rgba(0,0,0,0.55);
+  --v2-shadow-60:             rgba(0,0,0,0.60);
+  --v2-shadow-65:             rgba(0,0,0,0.65);
+  --v2-shadow-blue:           rgba(0,81,255,0.25);
+  --v2-shadow-blue-fab:       rgba(0,81,255,0.41);
+
+  /* ── Legacy aliases (Navbar, GlassCard, TraitCard inline-style injection) */
+  /* These are overwritten at runtime by ThemeContext but need a CSS default. */
+  --glass-bg:                 rgba(255,255,255,0.05);
+  --glass-border:             rgba(255,255,255,0.08);
+  --glass-glow:               0 0 30px rgba(68,147,248,0.25);
+  --text-primary:             #f0f6fc;
+  --text-secondary:           #9198a1;
+  --accent-glow:              #4493f8;
+  --glowSecondary:            rgba(102,90,240,0.50);
+}

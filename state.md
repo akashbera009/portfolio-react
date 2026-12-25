@@ -1,97 +1,193 @@
-# State: v1/v2 Route Separation (Vercel)
+# State: v2 Redesign — Section by Section
 
-Tracks progress separating v1 (live at `/`) from v2 (the in-progress redesign at `/v2`) so both coexist in one Vercel deploy. Updated after each task.
+Tracks the section-by-section v2 redesign per `PLAN_V2.md`. Updated after each task.
 
-**Plan file (read-only):** `/Users/admin/.claude/plans/ok-we-will-do-silly-dolphin.md`
+**Plan files:**
+- `/Users/admin/Downloads/portfolio-react/PLAN_V2.md` — section-by-section design
+- `/Users/admin/.claude/plans/ok-we-will-do-silly-dolphin.md` — read-only mirror
 
 ---
 
 ## Status
 
-- **Branch:** `v2/seperation-v2-urls` (branched off `v2/dev`)
-- **Phase:** ✅ Complete — both routes verified locally; ready for commit / push / Vercel preview deploy
-- **Last updated:** 2026-05-23
+- **Branch:** `v2/planning`
+- **Current phase:** v2 is frozen as of 2026-12-25: keep `/v2` exactly as it is. Next is version 3, a rebuild from scratch (design not approved yet, nothing built).
+- **Last updated:** 2026-12-25
 
 ---
 
-## Locked decisions
+## Implementation queue (per PLAN_V2.md)
 
-| Choice | Pick |
-|---|---|
-| Trigger | `/v2` route |
-| Routing | `react-router-dom` v7 |
-| Loading | `React.lazy` + `Suspense` |
-| File layout | `src/v1/` + `src/v2/` namespaces; truly shared infra in `src/shared/` |
-| Deploy | Vercel + `vercel.json` SPA rewrite |
-| Default route | `/` → V1Root (unchanged); `*` → redirect to `/` |
-| Branch flow | `v2/seperation-v2-urls` → `v2/dev` → eventually `main` |
+Following the recommended order from the plan; user can resequence.
 
----
-
-## Task checklist
-
-### Phase 0 — Cleanup of wrong scaffold ✅
-- [x] Deleted `src/screens/Education/EducationV2.jsx`, `educationV2.css`, `public/404.html`
-- [x] Restored `index.html`, `src/App.jsx`, `src/assets/Data/Sections_Data.jsx`
-- [x] Removed `predeploy` + `deploy` GH-Pages scripts from `package.json`
-
-### Phase 1 — Move v2 files into `src/v2/` ✅
-- [x] `git mv` v2 Navbar, v2 Cards (GlassCard, ProjectCard, SpotlightCard, TraitCard), v2 screens (About, Contact, Experience, Projects, Skills), v2 theme, v2 ThemeContext, Traits_Data
-
-### Phase 1.5 — Move shared infra into `src/shared/` ✅
-- [x] `git mv` LoadingScreen, Modal, ImageSlideShow → `src/shared/components/`
-- [x] `git mv` all portfolio Data files (About_Section, Achievement, Education, Experience, Hobbies, Project, Subject_Mastery, Technical_Domain, Tools_Languages) → `src/shared/assets/Data/`
-
-### Phase 2 — Restore v1 from main, move into `src/v1/` ✅
-- [x] `git checkout main` for v1 Navbar, deleted v1 cards (Technical_Domain_Card, ThreeD_Hover_Card, ToolTip_Mini_Card, Tool_Language_Card), v1 screens (About, Contact, Experience, Projects, Skills), v1 ThemeContext, themeColour
-- [x] `git mv` everything remaining at `src/components/`, `src/screens/`, `src/assets/` → `src/v1/...`
-
-### Phase 3 — Router shell + roots ✅
-- [x] Created `src/v1/V1Root.jsx` (extracted MainContent + loading flow from original App.jsx, byte-identical behavior)
-- [x] Created `src/v2/V2Root.jsx` + `v2Root.css` (v2 Navbar + v2 sections + v1 fallback for not-yet-redesigned, "V2" dev badge)
-- [x] Rewrote `src/App.jsx` as `<BrowserRouter><Suspense><Routes>...` with lazy V1Root/V2Root
-- [x] Created `vercel.json` with SPA rewrite
-
-### Phase 4 — Fix imports ✅
-- [x] Fixed Data file paths (v1 + v2 screens → `../../../shared/assets/Data/...`)
-- [x] Fixed Modal path (→ `../../../shared/components/Modal/Modal`)
-- [x] Fixed ImageSlideShow path in v1 Project_Card
-- [x] Fixed case-sensitivity (`components/cards/` → `components/Cards/`) in v2 screens — needed for Vercel Linux build
-- [x] Fixed Traits_Data path (v2-only, stays at `../../assets/Data/Traits_Data`)
-- [x] Wrapped borrowed v1 sections in V2Root with v1 `ThemeProvider` (Achievements/Hobbies use v1 ThemeContext shape)
-
-### Phase 5 — Docs ✅
-- [x] Updated `CLAUDE.md` architecture section to describe v1/v2/shared layout, deploy, branch flow
-- [x] Updated `state.md` (this file)
-
-### Phase 6 — Verify ✅
-- [x] `npm run dev` → `localhost:3001/` renders v1 (v1 Navbar, v1 hero, Education Journey)
-- [x] `localhost:3001/v2` renders v2 redesign (v2 Navbar, new About hero, V2 dev badge)
-- [x] `localhost:3001/garbage` → redirects to `/`
-- [x] `npm run build` succeeded with proper code splits: `V1Root` chunk 55KB, `V2Root` chunk 29KB. No Linux case-sensitivity errors.
+- [x] **0. Global width container** ✅ — `section.v2-section` in `v2Root.css` overrides App.css's 75vw cap; v2 sections now 95vw / 1400px max. v1 unchanged at 75vw.
+- [x] **1. Navbar trim** ✅ — reduced to `About | Projects | Contact`. Files: `src/v2/components/Navbar/Navbar.jsx`. Notes below.
+- [ ] **2. Education** — no changes (already borrows v1)
+- [x] **3. About** ✅ — Frame3D for the profile image + v1-style ToolTip cards for socials. New layout CSS (none existed before). Notes below.
+- [x] **4a. Skills · Technical Domain** ✅ — ported v1's card into v2 (`Technical_Domain_Card.jsx`). Card data shape was the wrong fields previously (was reading `title`/`skills`, data actually has `heading`/`elements`); now correct.
+- [x] **4c. Skills · Subject Mastery** ✅ — left list / right detail split with `AnimatePresence` transitions; right pane = items + placeholder note per plan default.
+- [x] **4b. Skills · Tools/Languages** ✅ — microchip `ChipBoard` with 10 skill chips in a ring, L-shaped connector paths, animated "current pulse" via `stroke-dashoffset`, colored per-path cycling 4 theme accents.
+- [x] **5. Projects** ✅ — Snuggly-style cards, 6 desktop / 4 mobile + View More. Notes below.
+- [x] **6. Experience** ✅ — accordion expand-cards + v1 hackathon card port. Notes below.
+- [x] **7. Achievements** ✅ — pills + works list (left), cert cards (right). New v2-specific data file. Notes below.
+- [x] **8. Contact** ✅ — v1 terminal ported, 3D social card dropped. Notes below.
+- [x] **9. Final verification** ✅ — desktop 1440px + mobile 375px Playwright pass; `npm run build` clean (467 modules, no errors).
 
 ---
 
-## Next steps (not done — for the user to decide)
+## Completed work
 
-- Commit the work on `v2/seperation-v2-urls` (recommended slicing: Phase 0 cleanup, Phase 1+1.5 v2/shared moves, Phase 2 v1 restore+move, Phase 3 router shell+roots+vercel.json, Phase 4 import fixes, Phase 5 docs)
-- Push branch to GitHub. Vercel preview deploy should serve both routes correctly (validates the SPA rewrite)
-- When verified on preview, merge `v2/seperation-v2-urls` → `v2/dev`. `v2/dev` → `main` happens later, on the user's call
+### 1. Navbar trim ✅ (2026-05-23)
+
+**File:** `src/v2/components/Navbar/Navbar.jsx`
+
+**Changes:**
+- Hoisted `navItems` to module scope so DesktopNavbar and MobileNavbar share one source of truth (previously the mobile menu had a duplicated hardcoded array that would drift).
+- Trimmed `navItems` from 6 → 3: `About`, `Projects`, `Contact`.
+- IntersectionObserver in both desktop and mobile now guards `setActiveSection` with `navIds.has(entry.target.id)` — without it, scrolling through Skills/Experience/Achievements would set `activeSection` to a non-nav id and the active pill would animate to `findIndex = -1` (off-screen). Pill now stays on the last nav item until the next nav section enters view.
+- Mobile menu now closes on link tap (small UX fix while touching the file).
+
+**Verified:**
+- `/v2` shows 3 nav links + Resume + LinkedIn action buttons. Pill animation works.
+- `/` (v1) still shows all 6 links unchanged.
+- No new console errors (15 are pre-existing React SVG-attribute warnings on v1 + v2, present before this work).
+
+### 7. Achievements ✅ (2026-05-23)
+
+**Files:**
+- New: `src/v2/assets/Data/Achievement_Data_V2.jsx` — v2-specific data file (decision 4, kept separate from v1's `Achievement_Data.jsx`). Three exports: `pills` (visual filter labels), `works` (4 short entries for the left list — icon + title + date), `cards` (richer right-side entries — title + description + badge + accentColor + icon + optional link). Seeded from v1's items so the section is meaningful out of the box.
+- New: `src/v2/screens/Achievements/Achievements.jsx` + `achievements.css` — 2-col split per spec. Left: "Milestones" heading + 4 filter pills (first "All" highlighted as active; visual only per decision 6) + 4 work-list rows (icon + title + date, subtle hover). Right: 2-col card grid (1-col on mobile). Each card has accent-colored top border, icon + category badge top row, title, 4-line clamped description, optional "Open ↗" link pill. Per-card accent color via `--achievement-accent` CSS var. Left column is `position: sticky` on desktop for a nicer scroll feel.
+- Modified: `src/v2/V2Root.jsx` — Achievements no longer borrowed from v1. Import now `./screens/Achievements/Achievements`; `borrowed: true` flag dropped from the entry. Education remains borrowed (still no v2 version).
+
+**Verified:**
+- `/v2#achievements` renders v2 layout: left "Milestones" + 4 pills (All active) + 4 works list items, right 2x2 card grid (NPTEL purple, AWS red, AceHack orange, Research Paper green) with accent top borders, badges, and AceHack's "Open ↗" link.
+- v1 `.dashboard-grid` confirmed not present on `/v2`.
+
+---
+
+### 8. Contact ✅ (2026-05-23)
+
+**Files:**
+- Rewrote: `src/v2/screens/Contact/Contact.jsx` — port of v1's terminal-style 3-step form (email → name → description → summary). Uses extracted `StepCheck` for the green-checkmark + value confirmation line. Bug fix vs v1: `handleFormSubmit` no longer references the undefined `setShouldSend` (raised a runtime error on send in v1); now just an `alert` with a TODO marker for wiring a real send endpoint. The 3D social card / glass form / `Soclail_Contact_Card` from the previous v2 are all gone.
+- Rewrote: `src/v2/screens/Contact/contact.css` — 2-col grid (terminal on the left, dashed-border reserved placeholder on the right with a subtle radial blue/purple orb + "// reserved" label, per decision 8 — TBD content). Classnames `-v2`-suffixed so they don't collide with v1's terminal CSS. Stacks on mobile (≤900px) with the placeholder hidden.
+
+**User edits during the session:**
+- Moved the placeholder `<aside>` from before the terminal to after it (terminal now appears left, placeholder right). CSS updated to match (`grid-template-columns: 1.4fr 1fr` with terminal first).
+- Commented out the "V2" dev badge in `V2Root.jsx` for a cleaner look. Left intact in the codebase so it can be re-enabled later by uncommenting one line.
+
+**Verified:**
+- `/v2#contact` shows the terminal with red/yellow/green dots, "contact@akash" title, monospace prompts in `>> Enter email:` format, blue input text, gradient highlight on key phrases. Reserved placeholder on the right with the dashed border + soft blue orb glow.
+- Old `.glass-form` confirmed not present.
+- No `Soclail_Contact_Card` import or reference in v2.
+
+---
+
+### 6. Experience ✅ (2026-05-23)
+
+**Files:**
+- New: `src/v2/components/Cards/HackathonCard.jsx` + `hackathonCard.css` — port of v1's hackathon card. v1 had separate `.light`/`.dark` variants gated on a class; v2 is dark-only so the dark styling is the default. All class names suffixed with `-v2` to avoid any collision with v1 if both stylesheets ever sit in the same page. Keeps v1's signature gradient border (blue → purple → green), monospace date, role badge, purple tech tags, green View Project button, hover lift.
+- Rewrote: `src/v2/screens/Experience/Experience.jsx` — accordion of vertical expand-cards (one open at a time). Each `ExperienceItem` is a `<motion.article>` with a clickable header (`<button>` semantics + `aria-expanded`). Body height/opacity animated via `AnimatePresence` + framer-motion. Hackathon subsection now uses the new `HackathonCard` instead of the (broken-shape) v2 `ProjectCard`.
+- Rewrote: `src/v2/screens/Experience/experience.css` — accordion card styling (subtle glass on collapsed, brighter blue border + glow when open), chevron icon rotates 180° on open, body shown with top divider + tech pills + optional projects list. Hackathon grid wrapper with accent-underlined subtitle. Mobile (≤640px) hides duration in collapsed header for breathing room.
+
+**Behavior:**
+- Each `ExperienceItem` renders optional `exp.projects: [{name, work}]` and `exp.technologies: [...]` if present in data. Data doesn't have them yet — flagged with a TODO in the component.
+
+**Verified:**
+- `/v2#experience` shows 3 collapsed experience cards (Software Engineer Trainee / AICTE Eduskill / Acehack 3.0) with title + UPPERCASE company in blue + duration + chevron.
+- Clicking first card expands it inline with smooth height animation, brighter border + soft blue glow, chevron rotated, description revealed.
+- Clicking again collapses. Only one open at a time (accordion semantics).
+- Hackathon section renders AceHack 4.0 + Duhacks 2.0 as v1-fidelity cards: gradient border, role badge, bolded description keywords, purple tech pills, green View Project button.
+- v1 at `/` Experience untouched.
+- No new console errors.
+
+**Flagged for user:**
+- For richer expanded content, add `projects: [{name, work}]` and `technologies: [...]` fields per entry in `src/shared/assets/Data/Experience_Data.jsx`. Cards will surface them automatically when present.
+
+---
+
+### 5. Projects ✅ (2026-05-23)
+
+**Files:**
+- Rewrote: `src/v2/components/Cards/ProjectCard.jsx` — Snuggly-style card. Reads `proj.name`, `proj.images[0]` (or `proj.logo` fallback), `proj.description`, `proj.techStack` (first 2 → category pills unless data has explicit `categories`), `proj.timeline` (optional), `proj.accentColor` (optional → cycles through 4 defaults by index), and links to `proj.liveDemo` or `proj.githubLink`. The old card was reading wrong field names (`proj.title`, `proj.image`, `proj.github`, `proj.live`) — none of those exist in the data, so it was rendering broken. Now correctly mapped. SpotlightCard wrapper dropped.
+- Rewrote: `src/v2/components/Cards/ProjectCard.css` — light cream card on the dark site, 16:10 image at top, tech pills below, brand-color gradient project name (`color-mix` to derive a darker shade for the right side of the gradient — captures the Snuggly two-tone without per-project text splits), 3-line clamped description, footer row with Timeline (or empty placeholder for layout stability) + accent-tinted "View Project →" pill.
+- Rewrote: `src/v2/screens/Projects/Projects.jsx` — drops the Modal + SpotlightCard wiring. Limits visible projects to 6 desktop / 4 mobile (≤768px) with a "View More (N)" pill that toggles to "Show Less". Button only renders when there are more projects than the limit (currently hidden since data has exactly 6 active).
+- Rewrote: `src/v2/screens/Projects/project.css` — 3-col grid desktop, 2-col tablet (≤1024px), 1-col mobile (≤640px). Glass-styled View More pill.
+
+**Behavior:**
+- View Project button currently opens `proj.liveDemo` (or `proj.githubLink` as fallback) in a new tab. Detail modal explicitly deferred per plan; TODO comment in ProjectCard.jsx marks the swap point.
+- `accentColor` and `timeline` data fields are optional — cards degrade gracefully when missing.
+
+**Verified:**
+- `/v2#projects` shows 6 Snuggly-style cards in a 3-col grid. Each card has correct image, tech pills, brand-color gradient name (YuktiVerse coral, Domestic Water blue, Clode Media purple, etc.), description, and accent-tinted View Project pill.
+- View More button is correctly hidden (6 active projects ≤ 6 limit).
+- v1 at `/` Projects untouched (still has v1's `.modern-prjt-card`, no v2 `.project-card-cta` leaks in).
+- No new console errors.
+
+**Flagged for user (per plan decision 5):**
+- Add `accentColor` (hex string) and `timeline` (e.g. `"2 months (2025)"`) fields to each entry in `src/shared/assets/Data/Project_Data.jsx` whenever convenient. Cards will pick them up automatically.
+
+---
+
+### 4. Skills (all three subsections) ✅ (2026-05-23)
+
+**Files:**
+- New: `src/v2/components/Cards/Technical_Domain_Card.jsx` + `technicalDomainCard.css` — v1 port re-skinned for v2 dark glass. Same data shape (`heading` / `starting` / `elements[{name, color, prefix, suffix}]` / `ending` / `icon`). Renders centered card with circular icon bubble + uppercase heading + rich description where per-keyword colors come from the data's `color` field.
+- New: `src/v2/screens/Skills/SubjectMastery.jsx` + `subjectMastery.css` — 2-col split. Left = scrollable list of all active subjects (icon, title, subject-code badge), highlighted via blue gradient when selected. Right = detail pane with subject header, bulleted `items`, and a "Detailed write-up coming soon." placeholder (TODO per plan decision 7). `AnimatePresence` cross-fades the right pane when active subject changes.
+- New: `src/v2/components/Chip/ChipBoard.jsx` + `chipBoard.css` — microchip viz per PLAN_V2.md 4b. Single SVG (viewBox 760×560) holds: central "Powered By" chip group (rect body + pin ticks on all 4 sides + label), 10 skill chips as foreignObjects positioned on an ellipse around the chip, L-shaped connector paths from chip edge → skill chip with two layers (dim static trace + animated colored pulse). Per-path color cycles through 4 theme accents. Pulse uses `stroke-dasharray: 60 480` + animated `stroke-dashoffset` for the "current flowing" effect. Per-chip animation delay + slight per-chip duration variation so pulses don't sync. Respects `prefers-reduced-motion`.
+- Rewrote: `src/v2/screens/Skills/Skills.jsx` — now composes the three subsections via the new components. Removed "How I Build" traits block (it's still in About per plan decision 3, no longer duplicated). Removed all imports of `traitsData`, `TraitCard`, `GlassCard`, `Tools_Languages_Data` (the chipboard pulls the data itself).
+- Rewrote: `src/v2/screens/Skills/skills.css` — kept the wrapper / header / `.section-label` / `.mastery-grid` rules. Dropped the `.traits-grid`, `.domain-*`, `.tool-*`, `.tools-cloud` rules (those structures are gone).
+
+**Verified:**
+- `/v2#skills` Technical Mastery renders cards with circular React/Node/etc. icons, colored keywords (React Native cyan, MongoDB green, etc.), per the data.
+- ChipBoard renders central "Powered By" chip with pin ticks, 10 skill chips in a ring (React-Native, Canva, JavaScript, WordPress, GitHub, VS Code, TypeScript, Java, Firebase, +1), L-shaped paths with animated pulses cycling 4 colors. Pulses are subtle but visible (verify by watching on the live page).
+- Subject Mastery: 6 subjects listed on the left, clicking switches the active state and cross-fades the right pane (verified by clicking Database Management → detail title updates to "Database Management").
+- `/` v1 Skills section is untouched (still has v1 `.skill-card`, none of v2's `.td-card`/`.chip-board`/`.subject-mastery` leak in).
+- No new console errors. Existing 15 errors are pre-existing React SVG attribute warnings on data-file icons.
+
+---
+
+### 3. About ✅ (2026-05-23)
+
+**Files:**
+- New: `src/v2/components/Frame3D/Frame3D.jsx` + `frame3D.css` — polished tilted-card frame at 3:4 aspect ratio. Accepts `src`, `alt`, optional `accentColor` (currently wired to `activeTheme.primary`). Subtle `rotateY(-8deg)`, hover lifts/un-tilts, layered drop shadow + colored glow + inset highlight + glassy diagonal sheen overlay.
+- New: `src/v2/components/Cards/ToolTip_Mini_Card.jsx` + `toolTipMiniCard.css` — port of v1's hover card. Fixes from the v1 original: `class` → `className` typo on the inner span, `target="_blank"` now has `rel="noopener noreferrer"`, inner image wrapper renamed to `tooltip-img-wrap` (v1 reused `.tooltip-img` on both parent and img, breaking sizing), under-icon label class renamed to `.tooltip-label` (v1 reused `.tooltip-text` for both the floating card AND the label). CSS overrides for SVG fills handle the all-black `socialLinks` icons (LinkedIn rect → accent purple, explicit `fill="black"`/empty fills → light) so brand icons render against the dark cube; colored fills like GitHub's `#5865F2` pass through.
+- Modified: `src/v2/screens/About/About.jsx` — swapped `.image-glass-wrapper` for `<Frame3D>`; swapped the `.social-pills` row for a flex of `<ToolTip_Mini_Card>` instances driven by `socialLinks`. Greeting / name-image / sub-header / description / Gmail CTA / "How I Build" traits all preserved.
+- Rewrote: `src/v2/screens/About/about.css` — the previous file had ~900 lines of dead/legacy CSS from an older v1, with **no actual layout rules** for the v2 classnames (`.about-main`, `.about-layout`, `.about-hero`, etc.). Replaced with focused v2 layout: 2-column grid hero (1.3fr text / 1fr image) collapsing to single column at 900px (photo on top on mobile), gradient-animated sub-header, accent-bordered section title, responsive `auto-fit` traits grid. Total new file ~170 lines.
+
+**Verified:**
+- `/v2` About hero renders the polished tilted 3:4 photo on the right, all three brand icons visible (LinkedIn, GitHub, LeetCode) with the layered-cube effect on hover, tooltip popup card on hover shows avatar + name + handle + meta line (matches v1 UX), Gmail "Get in touch" button preserved, "How I Build" traits unchanged.
+- `/` (v1) About unchanged.
+- No new console errors.
+
+---
+
+### v1 resume links ✅ (2026-12-25)
+
+Pointed the three outdated v1 links (mobile navbar x2, mobile About button) at the May 2026 resume PDF already used by the desktop navbar and v2. Files: `src/v1/components/Navbar/Navbar.jsx`, `src/v1/screens/About/About.jsx`. Build passes. **Not committed or deployed:** `main` still has the old links.
+
+---
+
+## Decisions log (per PLAN_V2.md "Decisions to confirm")
+
+| # | Decision | Status |
+|---|---|---|
+| 1 | Navbar links: `About`, `Projects`, `Contact` | ✅ Confirmed (proceeded with default) |
+| 2 | About 3D frame: polished tilted card | ✅ Confirmed (built with default style) |
+| 3 | "How I Build" placement: keep in About, remove from Skills | Confirmed for About side; Skills removal happens when Skills work starts |
+| 4 | Achievements data: new `Achievement_Data_V2.jsx` | ✅ Confirmed (created with pills/works/cards exports, seeded from v1) |
+| 5 | Projects `accentColor` + `timeline` fields | Pending |
+| 6 | Achievements pills: visual-only | ✅ Confirmed (no click filter wired) |
+| 7 | Skills 4c right pane: placeholder | ✅ Confirmed (subject items + "coming soon" placeholder) |
+| 8 | Contact left/right placeholder: empty/TBD | ✅ Confirmed (dashed-border placeholder column reserved with subtle orb + "// reserved") |
+
+---
+
+## Notes
+
+- v1 production site is not touched. All v2 work lands under `src/v2/`. Borrowed v1 components are copied (not symlinked).
+- Dev server runs on `localhost:3001` (port 3000 was occupied at startup).
+- Pre-existing React SVG-attribute warnings in console are not in scope to fix.
 
 ## Open questions
 
 _None right now._
-
-## Resolved questions
-
-1. ~~`vite.config.js base`~~ — N/A (custom domain via Vercel; `base: '/'` correct)
-2. ~~Per-section v2 vs full-site v2~~ — Full-site v2. Routing-level separation via lazy `V1Root` / `V2Root`
-3. ~~File layout~~ — Two namespaces (`src/v1/`, `src/v2/`) + `src/shared/` for truly cross-version infra
-4. ~~Deploy target~~ — Vercel. `vercel.json` SPA rewrite. Removed GH-Pages deploy script
-
-## Notes
-
-- v1 components borrowed by V2Root (Education, Achievements) are wrapped in v1's `ThemeProvider` inside V2Root because they `useContext(v1Theme)`. When you redesign these for v2, replace the import in `V2Root.jsx`'s `v2Sections` and drop the `borrowed: true` flag.
-- v2 had a case-sensitivity bug (`components/cards/` lowercase) that worked on macOS dev but would have broken on Vercel's Linux build. Fixed during the restructure.
-- `public/404.html` and the index.html SPA decode snippet I added earlier (GH-Pages hacks) are removed — Vercel needs neither, only `vercel.json`.
-- The `Education` v1 screen file has a pre-existing bug (an SVG `<text>` rendered inside an HTML `<foreignObject>` triggers a React warning). It existed on main before this work; not in scope to fix here.

@@ -1,9 +1,21 @@
+@import './theme/variables.css';
+
 /* V2Root chrome — minimal, just the dev badge for now.
    v2 screens carry their own styling. */
 
 .v2-root {
   position: relative;
   min-height: 100vh;
+}
+
+/* Override App.css's global `section { max-width: 75vw }` for v2 sections.
+   Each v2 screen manages its own glass/blur backgrounds, so we clear the
+   shared backdrop-filter and background-color here. */
+section.v2-section {
+  max-width: min(1400px, 95vw);
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .v2-dev-badge {
@@ -15,10 +27,10 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #0d1117;
-  background: linear-gradient(135deg, #4493f8, #bb86fc);
+  color: var(--v2-bg);
+  background: linear-gradient(135deg, var(--v2-blue), var(--v2-violet));
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(187, 134, 252, 0.4);
+  box-shadow: 0 2px 8px var(--v2-violet-40);
   user-select: none;
   pointer-events: none;
 }

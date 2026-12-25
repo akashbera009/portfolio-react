@@ -6,7 +6,8 @@ import { motion } from 'framer-motion';
 import { about_section_introduction, gmailInfo, socialLinks } from '../../../shared/assets/Data/About_Section_Data';
 import { traitsData } from '../../assets/Data/Traits_Data';
 import TraitCard from '../../components/Cards/TraitCard';
-import GlassCard from '../../components/Cards/GlassCard';
+import ToolTip_Mini_Card from '../../components/Cards/ToolTip_Mini_Card';
+import Frame3D from '../../components/Frame3D/Frame3D';
 
 function About() {
     const { activeTheme } = useContext(ThemeContext);
@@ -75,15 +76,12 @@ function About() {
                         </motion.p>
 
                         <motion.div variants={itemVariants} className="hero-actions">
-                            <div className="social-pills">
+                            <div className="hero-social-cards">
                                 {socialLinks
                                     .filter(item => item?.isActive)
                                     .sort((a, b) => a.order - b.order)
-                                    .map((item, index) => (
-                                        <a key={index} href={item.url} target="_blank" rel="noopener noreferrer" className="social-pill">
-                                            {item.deskTop_Icon}
-                                            <span>{item.platform_name}</span>
-                                        </a>
+                                    .map((item) => (
+                                        <ToolTip_Mini_Card key={item.platform_name} item={item} />
                                     ))}
                             </div>
                             <a href={`mailto:${gmailInfo.gmail}`} target="_blank" rel="noopener noreferrer" className="hero-gmail-btn">
@@ -94,14 +92,11 @@ function About() {
                     </div>
 
                     <motion.div variants={itemVariants} className="hero-image-section">
-                        <div className="image-glass-wrapper">
-                            <img
-                                src={about_section_introduction.big_image}
-                                alt={about_section_introduction?.name}
-                                className="hero-profile-image"
-                            />
-                            <div className="image-glow" />
-                        </div>
+                        <Frame3D
+                            src={about_section_introduction.big_image}
+                            alt={about_section_introduction?.name}
+                            accentColor={activeTheme.primary}
+                        />
                     </motion.div>
                 </motion.div>
 

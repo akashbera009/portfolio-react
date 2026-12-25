@@ -24,7 +24,7 @@ export const experiences = [
         description: 'Developed user interfaces and improved website functionality, enhancing user experience'
     },
     {
-        isActive: true,
+        isActive: false,
         priorty: 2,
         title: 'Acehack 3.0',
         company: '36-hour Inter-College Hackathon',

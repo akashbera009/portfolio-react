@@ -11,7 +11,7 @@
 }
 
 .glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--v2-border-strong);
     box-shadow: var(--glass-glow);
 }
 
