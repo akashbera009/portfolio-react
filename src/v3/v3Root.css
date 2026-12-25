@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* The global App.css styles every <section>; :where() undoes that here without
+   making these rules hard to override. */
+:where(.v3) section {
+  margin: 0;
+  min-width: 0;
+  max-width: none;
+  background: none;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+
+.v3 {
+  --ground: #1b1b1d;
+  --ground-warm: #1f1d1c;
+  --ground-deep: #141211;
+  --ink: #1c1a19;
+  --line: #ffffff40;
+  --amber: #ffb35c;
+  --amber-text: #ffc58a;
+  --soft: #d8d5d2;
+  --gutter: max(5vw, 16px);
+  --edge: max(3vw, 16px);
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  color-scheme: dark;
+  background: var(--ground);
+  color: #fff;
+  font: 17px/1.5 Archivo, system-ui, sans-serif;
+  overflow-x: clip;
+  overflow-anchor: none; /* the engine keeps the position itself */
+}
+
+/* One colour per topic, taken from its own tools: React, JavaScript, a server
+   terminal, and a cool blue. Amber belongs to the opening. */
+.topic-0 { --topic: #61dafb; }
+.topic-1 { --topic: #ffe95c; }
+.topic-2 { --topic: #a5e8c0; }
+.topic-3 { --topic: #bcd6ff; }
+
+.v3 *,
+.v3 *::before,
+.v3 *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:where(.v3) :is(h1, h2) {
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+:where(.v3) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+:where(.v3) a {
+  color: inherit;
+}
+:where(.v3) :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+:where(.v3) .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.v3 .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

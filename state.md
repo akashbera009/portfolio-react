@@ -10,9 +10,25 @@ Tracks the section-by-section v2 redesign per `PLAN_V2.md`. Updated after each t
 
 ## Status
 
-- **Branch:** `v2/planning`
-- **Current phase:** v2 is frozen as of 2026-12-25: keep `/v2` exactly as it is. Next is version 3, a rebuild from scratch (design not approved yet, nothing built).
-- **Last updated:** 2026-12-25
+- **Branch:** `v3/dev` (from `v3/planning`)
+- **Current phase:** v2 is frozen as of 2026-12-25: keep `/v2` exactly as it is. Version 3 is being built at `/v3` (see below).
+- **Last updated:** 2026-12-26
+
+---
+
+## Version 3 (`/v3`)
+
+Akash approved the laptop design through local prototypes and asked to build it in the repo (2026-12-26). Code is in `src/v3/`, committed on `v3/dev` as the base design.
+
+- [x] Opening + laptop section: 4 topics, 3 projects each, one laptop screen per project, start-up commands, topic colours and icons, quick way back up
+- [x] Simple "own time" projects list and contact footer
+- [x] Checked: lint clean for v3, build passes, all 12 projects in order at 7 screen sizes, reduced motion, menu and Top button, v1 and v2 load without errors
+- [ ] Laptop animation corrections from Akash, in progress. Done: the start-up terminal slides out to the left (mirrored when scrolling back up) instead of up. More may follow.
+- [ ] Try on a real phone and in Safari (not done)
+- [ ] Remaining sections: experience, achievements, education, AI learning
+- [ ] Decide when v3 replaces v1 at `/` (Akash is fine with restructuring the codebase)
+
+**Open questions for Akash:** page says "Software engineer", resume says "Software Engineer Trainee"; the Resume button opens the May 2026 PDF; date conflicts in `my-info/_private/open-questions.json`.
 
 ---
 
@@ -171,7 +187,7 @@ Pointed the three outdated v1 links (mobile navbar x2, mobile About button) at t
 
 - New `my-info/`: JSON content source (profile, experience, projects, learning, skills), built from Akash's own git history. See `my-info/README.md`.
 - Repo is public, so `my-info/_private/` is git-ignored. TotalGhar confirmed OK to show (2026-12-25); its file is in `my-info/projects/work/`.
-- Scroll-driven redesign: Akash chose the **laptop** idea (starts half open on the right, moves to centre, shows mobile > web > backend > AI, text on both sides). Throwaway prototype made outside the repo; waiting for feedback. No site code changed yet. Next: design doc, then plan.
+- Scroll-driven redesign: Akash approved the **laptop** idea (starts half open on the right, moves to centre, shows mobile > web > backend > AI, text on both sides). Reference copy is local only, in git-ignored `design-reference/laptop-prototype/` (online copy deleted). Theme direction: **Charcoal glow** (Akash's idea: charcoal ground, one warm amber light behind the laptop, no other glows). Landing screen designed in `landing.html` there; waiting for Akash's feedback. Akash's follow-up idea (2026-12-26): the glow changes per topic; built for comparison in `landing-lights.html` (amber opening + Mobile, coral Web, green Backend, blue AI). Latest version is `landing-steps.html` (2026-12-26), all from Akash's feedback: always exactly one topic showing (no empty in-between), 12 steps (3 projects per topic, each with its own laptop screen), Mobile in React Native cyan `#61dafb`, Web in JavaScript yellow, Backend green, AI blue, amber only on the opening, and a quick way back up (Top button, plus a shorter scroll track once the end is seen). Akash said it looks fine but needed too much scrolling per project, so each project now takes about 0.45 of a screen and the small stories play by themselves (whole laptop part 7.3 screens, was 13). Akash then asked for a clearer change of topic: the laptop now crosses to the other side with a dip of the lid, the topic's own command runs in a terminal (`yarn start`, `npm run dev`, `python manage.py runserver`, `uv run main.py`), and each topic has an icon (menu, heading, terminal). Waiting for Akash's OK. No site code changed yet. Next: landing approval, design doc, then plan.
 - v2 bugs seen: horizontal overflow (desktop + mobile), unreadable project card text, FoodieRoute image unavailable, title typos.
 
 ---
