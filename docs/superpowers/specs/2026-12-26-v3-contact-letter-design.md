@@ -1,0 +1,45 @@
+# v3 contact: a letter to Akash
+
+Design B, picked by Akash on 2026-12-26 from a demo with three designs. Approved and built the same day, first with Web3Forms, then switched to splitforms by Akash.
+
+**Why:** the page should end with an easy way to write to Akash. v1 has a form that says "delivered" but never sends anything. In v3 a message must really arrive, or the visitor must be told that it did not.
+
+## What a visitor sees
+
+- **Left:** "Have something to build?", one line, the email address, and links to GitHub, LinkedIn and LeetCode.
+- **Right:** a letter on white paper, slightly tilted, standing in an open cardboard envelope in the colours of the project folders. An orange "AB" stamp in the corner.
+- **The letter:** "Hi Akash, I'm [name] and I'd like to talk about [message]. Write back to me at [email]." The blanks are the form. Button: "Send the letter".
+- **Arriving:** the letter rises out of the envelope once, when first seen. Not tied to the scroll position.
+- **Sending:** the button says "Sending" until the message is accepted. Only then does the letter slide into the envelope, the flap close and the envelope fly off to the right, in about 2 seconds. Then "On its way." and "Write another".
+- **Sending failed:** the letter stays with everything typed in it, and a line offers the email address instead.
+- **Something missing:** the first empty or wrong blank gets the focus and a short text says what is needed.
+- **Phones (820 px wide or less):** title and links, then the letter below.
+- **Reduced motion:** the letter is already in place, and "On its way." appears without the flight.
+- **Keyboard and screen readers:** every blank has a name, and errors and the result are read out.
+- No glow in this section.
+
+## Approaches
+
+1. Laptop opens again with v1's terminal. Closest to v1, but the laptop would appear a third time.
+2. **Letter and envelope.** Chosen by Akash.
+3. One flat colour that changes with the topic. Simplest, but breaks the dark look.
+
+## How the message is sent
+
+1. **A form service: splitforms.** Chosen by Akash, in place of Web3Forms. Its key is made to be public, so no secret is needed. The free plan is 500 letters a month, and the dashboard shows the last 30 days. Its script `embed.js` is loaded on `/v3` only.
+2. A small function on Vercel with an email provider. Full control, but needs a provider account and a secret key kept in Vercel.
+3. Firebase, asked about by Akash. It keeps a copy of each letter, but needs an email add-on, an email sender and almost certainly the paid plan.
+4. The visitor's own email app opens with the letter filled in. No account, but it does nothing for visitors without an email app, and the page cannot know whether it was sent.
+
+The Mailjet key in v1 is public and must not be used.
+
+## Not included
+
+Saving messages, attachments, a phone number, any change to v1 or v2.
+
+## How it is built (Claude's calls)
+
+- Replaces the content of `src/v3/screens/Contact/`. The menu's Contact link keeps working.
+- The text is in `src/v3/data/contact.js`. The sending is in its own file, so the service can be changed later.
+- A hidden field catches simple spam bots.
+- `src/v3/FEATURES.md` is updated in the same change.

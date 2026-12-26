@@ -14,7 +14,7 @@ Last updated: 2026-12-26
 | 3. Own projects | Four tilted folders; each opens into a page | Scrolls normally, no animation |
 | 4. Education | Three stacked cards: College, Class 12, Class 10 | Scrolls normally. The cards come in from the right once |
 | 5. Achievements | The laptop again, now with ten stickers on its lid | Scrolls normally. The laptop comes in, turns around and closes once |
-| 6. Contact | Email and profile links | Scrolls normally, no animation |
+| 6. Contact | A letter to fill in, email and profile links | Scrolls normally. The letter rises out of its envelope once |
 
 ## Scroll map
 
@@ -129,7 +129,14 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 ## 6. Contact
 
-- The email address opens a mail app. GitHub, LinkedIn and LeetCode open in a new tab.
+- **Have something to build?:** on the right a letter stands in an open cardboard envelope. Its blanks are the form: name, what it is about, email address. On the left are the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab.
+- **Coming in:** when about a third of the letter is on screen, it rises out of the envelope, in about 1 second. Once per page load.
+- **Sending:** the button says "Sending" until the letter is accepted. Then the letter slides into the envelope, the flap closes and the envelope flies off to the right, in about 2 seconds. "On its way." and "Write another" take its place.
+- **Not sent:** the letter stays with everything in it, the reason is next to the button, and a link opens a mail app with the same text. This also happens after 15 seconds without an answer.
+- **Something missing:** the first blank that is empty or wrong gets the focus and a red line, and a short text says what is needed.
+- **Where letters go:** splitforms keeps them in Akash's dashboard and emails them to him. Replying to that email answers the visitor. A small "Powered by splitforms" line is under the envelope.
+- **Phones:** title and links, then the letter.
+- **Keyboard:** Tab goes through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
 
 ## Everywhere
 
@@ -138,7 +145,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying sheet, the education cards are already stacked and swap without moving, the card of a school appears without fragments, and the laptop with the stickers is already closed.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying sheet, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the laptop with the stickers is already closed, and the letter is already out and changes to "On its way." without flying.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -174,4 +181,8 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Laptop body, screen glare, light on the metal | `components/Laptop/laptop.css` |
 | Phone apps | `components/Laptop/Phone.jsx` |
 | Education cards: beam of light | `.education-glow` in `screens/Education/education.css` |
+| Contact: splitforms key, title and line | `data/contact.js` |
+| Contact: text of the letter and its messages | `screens/Contact/Letter.jsx` |
+| Contact: how a letter is sent | `screens/Contact/sendLetter.js` |
+| Contact: look and movement of the letter and envelope | `screens/Contact/letter.css` |
 | Colours of text and light | `v3Root.css` |
