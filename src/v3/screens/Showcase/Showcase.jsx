@@ -2,7 +2,8 @@
 // while the page scrolls. engine.js does the moving.
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../components/Icon/Icon';
-import Laptop, { Lights } from '../../components/Laptop/Laptop';
+import Laptop from '../../components/Laptop/Laptop';
+import Lights from '../../components/Laptop/Lights';
 import { profile } from '../../data/profile';
 import { profiles } from '../../data/profiles';
 import { topics } from '../../data/topics';

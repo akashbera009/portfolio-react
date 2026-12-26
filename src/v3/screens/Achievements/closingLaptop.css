@@ -1,0 +1,209 @@
+/* Sliding in, turning and closing are one movement: they start together and stop
+   together. Each goes from 0 to 1 and has its own curve, further down. */
+.closing {
+  --flow-time: 2.4s;
+  --flow-at: 0.1s;
+
+  --slid: 1;
+  --turned: 1;
+  --shut: 1;
+}
+@property --slid {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --turned {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --shut {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+/* Towards the pointer, see lean.js. Not inherited, so that only the laptop as a whole
+   is worked out again while it leans, not every key and sticker. */
+@property --lean-x {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --lean-y {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.closing {
+  --lean: calc(var(--shut) * 8deg); /* how far; it starts as the lid closes */
+  --laptop: min(85vw / 1.55, 108svh); /* the right column of the section */
+  --thick-lid: calc(var(--laptop) * 0.009); /* the same as in laptop.css */
+  --thick-base: calc(var(--laptop) * 0.02);
+  --first-turn: 8deg; /* how the projects left it */
+  --last-turn: 185deg;
+  --lid-edge: #c6dcff; /* the edge of the lid in the blue light, see laptop.css */
+  position: relative;
+  width: var(--laptop);
+  max-width: 100%;
+  aspect-ratio: 16 / 10.2;
+  perspective: max(1700px, var(--laptop) * 2.1);
+}
+
+/* The middle of the closed lid stays in the middle of .closing: the laptop turns
+   and tips over around that point. */
+.closing-pose {
+  --leaning: rotateX(calc(var(--lean-y) * var(--lean) * -0.75)) rotateY(calc(var(--lean-x) * var(--lean)));
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: var(--laptop);
+  aspect-ratio: 16 / 10.2;
+  margin-left: calc(var(--laptop) / -2);
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: translate(calc((1 - var(--slid)) * 64vw), calc((1 - var(--shut)) * var(--laptop) * 0.17))
+    scale(calc(0.77 + var(--shut) * 0.23))
+    var(--leaning)
+    rotateX(calc(-9deg - var(--shut) * 55deg))
+    rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn))))
+    translateZ(calc(var(--laptop) * -0.32));
+  pointer-events: none; /* only the stickers take the pointer */
+}
+.closing .lid {
+  /* 1px up, so the lid and the base never cross */
+  transform: translateY(-1px) rotateX(calc(6deg - var(--shut) * 96deg));
+}
+.closing .lid-shadow {
+  opacity: calc(var(--shut) * 0.85);
+}
+.closing .base-tint .light-4 {
+  opacity: 1;
+}
+
+/* While it moves, each part is drawn once and then only moved. Once it is closed it
+   is drawn again at its final size, so the stickers are sharp. */
+.closing:not(.is-closed) :is(.closing-pose, .lid, .lid-back, .lid-front, .base) {
+  will-change: transform;
+}
+.closing:not(.is-closed) :is(.closing-glow, .lid-shadow) {
+  will-change: opacity;
+}
+/* Closed, the base must not stick out from under the lid */
+.closing .base {
+  height: calc(var(--laptop) * 0.6375);
+  border-radius: 0 0 calc(var(--laptop) * 0.022) calc(var(--laptop) * 0.022);
+}
+.closing .base-slab {
+  --depth: calc(var(--laptop) * 0.6375);
+  --radius: calc(var(--laptop) * 0.022);
+}
+/* Nobody sees these once it is closed, so they are not drawn */
+.closing.is-closed :is(.base, .lid-front) {
+  visibility: hidden;
+}
+.closing-base {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* The side with the hinge. The opening never shows it, so Slab.jsx has none. */
+.closing-rear {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--thick-base);
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#17171a 0 20%, #a9abb0 26%, #85878c 55%, #4b4c50 88%, #2a2a2d);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+.lid .closing-rear {
+  height: var(--thick-lid);
+  border-radius: 0;
+  background: #a9abb0;
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+  backface-visibility: visible;
+}
+
+.closing-shadow {
+  position: absolute;
+  top: calc(100% + var(--thick-base));
+  left: 0;
+  width: 100%;
+  height: calc(var(--laptop) * 0.6375);
+  border-radius: calc(var(--laptop) * 0.022);
+  background: #000;
+  box-shadow: 0 0 calc(var(--laptop) * 0.05) calc(var(--laptop) * 0.015) #000;
+  transform: rotateX(90deg);
+  transform-origin: 50% 0;
+  opacity: 0.75;
+}
+
+/* ---- light behind it ---- */
+.closing-glow {
+  position: absolute;
+  inset: -42% -34%;
+  pointer-events: none;
+  opacity: calc(var(--slid) * (1 - var(--shut)) * 0.7);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--a) 88%, transparent) 0,
+    color-mix(in srgb, var(--b) 80%, transparent) 26%,
+    color-mix(in srgb, var(--c) 55%, transparent) 46%,
+    color-mix(in srgb, var(--d) 22%, transparent) 68%,
+    color-mix(in srgb, var(--d) 7%, transparent) 84%,
+    transparent
+  );
+}
+.closing-glow.is-amber {
+  opacity: var(--shut);
+}
+
+/* ---- phones: it ends on its side, so the lid stands upright ---- */
+@media (max-width: 820px) {
+  .closing {
+    --laptop: min(122vw, 534px);
+    --last-turn: 273deg;
+    width: calc(var(--laptop) * 0.6375);
+    aspect-ratio: 10.2 / 16;
+  }
+  .closing-pose {
+    transform: translate(calc((1 - var(--slid)) * 96vw), calc((1 - var(--shut)) * var(--laptop) * 0.2))
+      scale(calc(0.6 + var(--shut) * 0.4))
+      var(--leaning)
+      rotateX(calc(-9deg - var(--shut) * 67deg))
+      rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn))))
+      translateZ(calc(var(--laptop) * -0.32));
+  }
+  .closing-glow {
+    inset: -22% -40%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing {
+    animation:
+      laptop-slides var(--flow-time) var(--flow-at) cubic-bezier(0.12, 0.65, 0.25, 1),
+      laptop-turns var(--flow-time) var(--flow-at) cubic-bezier(0.5, 0.05, 0.35, 1),
+      laptop-shuts var(--flow-time) var(--flow-at) cubic-bezier(0.6, 0.05, 0.4, 1);
+    animation-fill-mode: backwards;
+    animation-play-state: paused;
+  }
+  .closing.is-running {
+    animation-play-state: running;
+  }
+  @keyframes laptop-slides {
+    from { --slid: 0; }
+  }
+  @keyframes laptop-turns {
+    from { --turned: 0; }
+  }
+  @keyframes laptop-shuts {
+    from { --shut: 0; }
+  }
+}

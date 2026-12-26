@@ -14,16 +14,23 @@
       "result": "Organizing member; designed and maintained the event website"
     }
   ],
+  "collegeEvents": [
+    {
+      "name": "TechUtopia",
+      "result": "Led the work on the college fest's website, built with WordPress (Akash, 2026-12-26)"
+    }
+  ],
   "publications": [
     {
       "title": "Research paper on an IoT-based water wastage prevention system",
+      "status": "Under review, not published (Akash, 2026-12-26)",
       "project": "dwwp",
       "link": null
     }
   ],
   "certifications": [
     "Claude Code (Anthropic)",
-    "AWS SysOps Administrator Associate",
+    "AWS SysOps course certificate (not the official AWS exam)",
     "NPTEL Programming in C, Elite + Gold (IIT Kharagpur)",
     "NPTEL Joy of Computing Using Python (IIT Madras)",
     "Cambridge English Linguaskill"

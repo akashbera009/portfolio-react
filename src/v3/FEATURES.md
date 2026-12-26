@@ -13,7 +13,8 @@ Last updated: 2026-12-26
 | 2. Projects | One laptop, 4 topics, 3 projects each | Laptop stays on screen, its content changes |
 | 3. Own projects | Four tilted folders; each opens into a page | Scrolls normally, no animation |
 | 4. Education | Three stacked cards: College, Class 12, Class 10 | Scrolls normally. The cards come in from the right once |
-| 5. Contact | Email and profile links | Scrolls normally, no animation |
+| 5. Achievements | The laptop again, now with ten stickers on its lid | Scrolls normally. The laptop comes in, turns around and closes once |
+| 6. Contact | Email and profile links | Scrolls normally, no animation |
 
 ## Scroll map
 
@@ -116,7 +117,17 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Phones:** heading above, the same stack below. Tapping the name builds the small card; tapping the name again or anywhere else takes it apart.
 - **Keyboard:** Tab goes to each card, Enter or Space brings it to the front. On the front card, Tab then goes to the name of the place, and Enter or Space builds its small card.
 
-## 5. Contact
+## 5. Achievements
+
+- **What I picked up along the way:** the laptop from the projects comes back, turns around and closes. On its lid is one sticker per achievement: hackathons, a college fest, certificates, a test score and a paper.
+- **Coming in:** when half of the laptop's place is on screen, it slides in from the right as the visitor last saw it: open, with the last AI project on its screen and the blue light behind it. In the same movement it turns its back, which shows the stickers, and closes its lid, while the view moves above it. All of it starts and stops together, in about 2.5 seconds. The light goes from blue to the amber of the opening. Scrolling only starts this. It plays once per page load. Then the corner of the first sticker, AceHack 4.0, peels up.
+- **Resting the pointer on a sticker** (tapping it on phones): its corner peels up, and the text on the left shows the name, the result, a line about it and a link to the code if there is one. It stays until another sticker is chosen. Passing over a sticker on the way to another one changes nothing.
+- **Moving the mouse:** the laptop leans softly towards the pointer, up to 8 degrees sideways and 6 up or down. It starts as the lid closes. Not on touch screens or with reduced motion.
+- **AceHack 4.0 sticker:** 300 small dots, one per team, with the 15th lit.
+- **Phones:** title, then the laptop, then the text. The laptop turns a quarter further, so the closed lid stands upright.
+- **Keyboard:** Tab goes to each sticker, Enter or Space chooses it. Tab after the last sticker goes to the link.
+
+## 6. Contact
 
 - The email address opens a mail app. GitHub, LinkedIn and LeetCode open in a new tab.
 
@@ -124,10 +135,10 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 - **Menu:** Mobile, Web, Backend and AI jump to the topic without flicking through the projects between. Contact goes to the bottom. The current topic is marked. After the opening, the name appears on the left and goes back to the top.
 - **Project names** in the list on the left jump to that project.
-- **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening.
+- **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying sheet, the education cards are already stacked and swap without moving, and the card of a school appears without fragments.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying sheet, the education cards are already stacked and swap without moving, the card of a school appears without fragments, and the laptop with the stickers is already closed.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -148,6 +159,11 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Education: speed, size and path of the fragments | Top of `screens/Education/fragments.js` |
 | Education: look of the small card | `screens/Education/place.css` |
 | Education cards: swapping | `SWAP` and `pick` in `screens/Education/CardStack.jsx` |
+| Achievements: text, links, order, size and place of the stickers | `data/achievements.js` |
+| Achievements: the drawings on the stickers | `screens/Achievements/Drawing.jsx` |
+| Achievements: speed of the laptop coming in (`--flow-time`) | Top of `screens/Achievements/closingLaptop.css` |
+| Achievements: leaning towards the pointer | How far: `--lean` in `screens/Achievements/closingLaptop.css`. How quickly: `SPEED` in `lean.js` next to it |
+| Achievements: peeling, layout | `screens/Achievements/achievements.css` |
 | Scroll distances | `lib/timeline.js` |
 | Profile timing (4.5 and 8 seconds) | `SECONDS_EACH`, `SECONDS_STILL` in `screens/Showcase/opening.js` |
 | Lid, terminal, crossing and hint timing | Top of `screens/Showcase/engine.js` |
