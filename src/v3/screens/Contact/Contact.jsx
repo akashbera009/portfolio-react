@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { profile } from '../../data/profile';
+import { profiles } from '../../data/profiles';
 import './contact.css';
 
 const Contact = forwardRef(function Contact(_props, ref) {
@@ -10,7 +11,7 @@ const Contact = forwardRef(function Contact(_props, ref) {
         Write to <a href={`mailto:${profile.email}`}>{profile.email}</a>
       </p>
       <div className="contact-links">
-        {profile.links.map(({ label, href }) => (
+        {profiles.map(({ label, href }) => (
           <a key={label} href={href} target="_blank" rel="noreferrer">
             {label}
           </a>

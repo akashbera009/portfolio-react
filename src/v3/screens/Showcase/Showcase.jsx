@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../../components/Icon/Icon';
 import Laptop, { Lights } from '../../components/Laptop/Laptop';
 import { profile } from '../../data/profile';
+import { profiles } from '../../data/profiles';
 import { topics } from '../../data/topics';
 import { FULL, PER_TOPIC, buildMap, topicOf } from '../../lib/timeline';
 import { createShowcase } from './engine';
@@ -57,9 +58,10 @@ function Showcase({ onContact }) {
               </a>
             </div>
             <div className="hello-links">
-              {profile.links.map(({ label, href }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer">
+              {profiles.map(({ label, href, proof }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" data-profile>
                   {label}
+                  <span className="visually-hidden">: {proof}</span>
                 </a>
               ))}
             </div>
@@ -114,6 +116,17 @@ function Showcase({ onContact }) {
           <p className="stage-note" data-el="note">
             Screens redrawn for this page, with sample data.
           </p>
+          {/* Shown by engine.js when someone stays on the first project. */}
+          <button className="scroll-hint" onClick={() => goTo(1)}>
+            <span className="hint-mouse">
+              <Icon name="mouse" />
+              Scroll to see the next project
+            </span>
+            <span className="hint-touch">
+              <Icon name="up" />
+              Swipe up to see the next project
+            </span>
+          </button>
         </div>
         <button className="top-button" data-el="top" onClick={goToTop}>
           <Icon name="up" />

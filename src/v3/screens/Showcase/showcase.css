@@ -8,7 +8,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  perspective: 1900px;
+  perspective: max(1900px, var(--laptop) * 2.54); /* the same view on very large screens */
   --lid-edge: #ffcf9a;
 }
 
@@ -142,12 +142,18 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  position: relative;
   color: var(--soft);
+  transition: color 0.3s;
   text-underline-offset: 5px;
   text-decoration-color: #ffffff50;
 }
-.hello-links a:hover {
+.hello-links a:hover,
+.hello-links .is-showing {
   color: var(--amber-text);
+}
+.hello-links .is-showing {
+  text-decoration-color: currentColor; /* the one on the laptop */
 }
 .products {
   right: var(--gutter);
@@ -295,6 +301,52 @@
   opacity: 0;
 }
 
+/* ---- how to move on, for someone who stays on the first project ---- */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 8;
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  border-radius: 10px;
+  background: #f4f1ee;
+  color: var(--ground);
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s;
+}
+.is-hinting .scroll-hint {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.is-hinting .stage-note {
+  visibility: hidden; /* the hint takes its place */
+}
+.scroll-hint span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scroll-hint .hint-touch { display: none; }
+.scroll-hint .icon {
+  --nudge: 5px;
+  animation: nudge 1.4s ease-in-out infinite;
+}
+.scroll-hint .hint-touch .icon { --nudge: -5px; }
+@keyframes nudge {
+  50% { transform: translateY(var(--nudge)); }
+}
+@media (hover: none) {
+  .scroll-hint .hint-mouse { display: none; }
+  .scroll-hint .hint-touch { display: flex; }
+}
+
 /* ---- back to top ---- */
 .top-button {
   position: fixed;
@@ -397,6 +449,14 @@
   }
   .project-text p { margin-top: 6px; }
   .stage-note { display: none; }
+  /* On the laptop's keyboard: the text below can reach the bottom edge. */
+  .scroll-hint {
+    top: 47.5%;
+    bottom: auto;
+    min-height: 44px;
+    margin-top: -22px;
+    font-size: 15px;
+  }
 }
 
 /* short phones: no room for the product names under the laptop */

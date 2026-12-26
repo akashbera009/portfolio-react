@@ -11,6 +11,10 @@ v2 (`/v2`) is frozen: leave it exactly as it is. Its glassmorphism direction doe
 
 The repo has a `state.md` at the root that tracks the current multi-turn initiative — what's been decided, the task checklist, what's done, what's blocked. **Read it at the start of any session** to pick up where the last one left off. **Update it whenever you complete a task** (check off the box, add a "Last updated" date). A Stop hook in `.claude/settings.json` reminds you to do this after each turn. The detailed approved plan lives at `/Users/admin/.claude/plans/ok-we-will-do-silly-dolphin.md` (read-only reference).
 
+## v3 behaviour: `src/v3/FEATURES.md`
+
+Describes what a visitor sees on `/v3` and what happens to each section on scroll. Read it before changing v3. **When a change alters what a visitor sees or can do, update it in the same change**, including the scroll map and its "Last updated" date.
+
 ## Common Commands
 
 - Develop: `npm run dev` (Vite serves on `0.0.0.0:3000` — see `vite.config.js`)
@@ -32,6 +36,7 @@ There is no test runner configured.
     - `data/` — all text: `profile.js`, `topics.js` (topics, projects, start-up commands), `moreWork.js`. Claims must be backed by `my-info/projects/`.
     - `components/Laptop/` — the laptop, the phone, and `screens/` with one screen per project, listed in `screens/index.js` in the same order as `topics.js`.
     - `screens/Showcase/engine.js` — drives everything from the scroll position. It writes styles directly (it runs every frame) and only tells React when the step changes. `lib/timeline.js` holds the scroll distances, `deck.js` the one-at-a-time switching, `stories.js` the small animations.
+    - The opening shows GitHub, LinkedIn and LeetCode: one on the laptop, the others small beside it, swapping by themselves or on click (`screens/Showcase/opening.js`). Refresh the GitHub and LeetCode numbers with `npm run refresh:profiles`; LinkedIn is set by hand. All their text, links and order are in `data/profiles.js`; each has its own folder (screen and styles) in `components/Laptop/screens/profiles/`.
     - The global `section` style in `src/App.css` is undone in `v3Root.css`.
   - **`src/shared/`** — truly cross-version infrastructure imported by both v1 and v2:
     - `components/LoadingScreen/` (Suspense fallback)

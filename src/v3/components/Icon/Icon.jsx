@@ -31,6 +31,34 @@ const PATHS = {
       <path d="M4 9l12 9 12-9" />
     </>
   ),
+  mouse: (
+    <>
+      <rect x="8" y="3" width="16" height="26" rx="8" />
+      <path d="M16 9v5" />
+    </>
+  ),
+  open: <path d="M9 23L23 9M11 9h12v12" />,
+  search: (
+    <>
+      <circle cx="14" cy="14" r="9" />
+      <path d="M21 21l7 7" />
+    </>
+  ),
+  home: <path d="M4 15L16 5l12 10M7 13v14h6v-8h6v8h6V13" />,
+  people: (
+    <>
+      <circle cx="12" cy="10" r="5" />
+      <path d="M3 27v-3a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v3zM21 5.5a5 5 0 0 1 0 9M24 18a6 6 0 0 1 5 6v3" />
+    </>
+  ),
+  jobs: (
+    <>
+      <rect x="3" y="10" width="26" height="17" rx="3" />
+      <path d="M11 10V6h10v4M3 17h26" />
+    </>
+  ),
+  chat: <path d="M12 5h8a9 9 0 0 1 0 18h-1l-7 5v-5a9 9 0 0 1 0-18zM11 14h.01M16 14h.01M21 14h.01" />,
+  bell: <path d="M8 22V14a8 8 0 0 1 16 0v8l3 3H5zM13 28h6" />,
   up: <path d="M16 27V5M7 14l9-9 9 9" />,
 };
 

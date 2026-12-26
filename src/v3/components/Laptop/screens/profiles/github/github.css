@@ -1,0 +1,49 @@
+.profile-github {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #e6edf3;
+  background: #0d1117;
+}
+.profile-numbers {
+  display: flex;
+  gap: 2.4em;
+  font-size: 1.3em;
+}
+.profile-numbers b {
+  display: block;
+  font-size: 3.4em;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+}
+.graph {
+  display: block;
+  width: 100%;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0s 0.65s;
+}
+.is-on .graph {
+  clip-path: inset(0);
+  transition: clip-path 1.5s 0.35s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.level-0 { fill: #1b222b; }
+.level-1 { fill: #0e5a2f; }
+.level-2 { fill: #14843e; }
+.level-3 { fill: #2fb452; }
+.level-4 { fill: #56e07a; }
+.repositories {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  color: #9aa5b1;
+}
+.repositories b {
+  display: block;
+  color: #79b8ff;
+}
+
+/* beside the laptop */
+.preview-github { --back: #1a212b; }
+.preview-github .level-0 { fill: #2b3541; }
+.preview-github .preview-picture { width: 6.6em; }

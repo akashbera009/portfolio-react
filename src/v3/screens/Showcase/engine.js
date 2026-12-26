@@ -9,6 +9,7 @@
 import { clamp, mix, smooth } from '../../lib/math';
 import { FULL, PER_TOPIC, QUICK, buildMap, stepAt, topicOf } from '../../lib/timeline';
 import { createDeck } from './deck';
+import { createOpening } from './opening';
 import { createStories, flareAt } from './stories';
 
 const PHONE_WIDTH = 820;
@@ -19,7 +20,10 @@ const BOOT_SECONDS = 1.95;
 const BOOT_LEAVES = 0.82; // point in the boot where it slides off and the project behind it appears
 const CROSS_SECONDS = 0.85;
 const TO_TOP = -1;
+const HINT_AFTER = 10_000; // ms on the first project before we show how to move on
 
+const centring = (s) => smooth(0.06, 0.9, s); // 0 on the right, 1 in the centre
+const isCentred = (s) => centring(s) > 0.8;
 const isFirst = (step) => step >= 0 && step % PER_TOPIC === 0;
 
 export function createShowcase(track, { onStep }) {
@@ -28,16 +32,21 @@ export function createShowcase(track, { onStep }) {
 
   const stage = el('stage');
   const laptop = el('laptop');
+  const floor = el('floor');
+  const previews = el('previews');
   const lid = el('lid');
   const phone = el('phone');
   const glow = el('glow');
   const desk = el('desk');
   const note = el('note');
   const boot = el('boot');
+  const glare = el('glare');
+  const sheen = el('sheen');
+  const lidShadow = el('lid-shadow');
   const topButton = el('top');
-  const lightSets = [glow, desk].map((parent) => [...parent.querySelectorAll('.light')]);
+  const lightSets = [glow, desk, el('base-tint')].map((parent) => [...parent.querySelectorAll('.light')]);
   const bootTopics = all('.boot-topic');
-  const firstCode = [...track.querySelector('.screen .code').children];
+  const brightScreens = all('.screen').map((screen) => screen.querySelector('.browser') !== null);
   const stories = createStories(track);
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,6 +80,8 @@ export function createShowcase(track, { onStep }) {
   let lastTime = 0;
   let idleTimer = 0;
   let releaseTimer = 0;
+  let hintTimer = 0;
+  let movedOn = false; // has been past the first project, so needs no hint
   let lastY = window.scrollY;
 
   const side = () => mix(cross.from, cross.to, smooth(0, 1, cross.t));
@@ -99,7 +110,10 @@ export function createShowcase(track, { onStep }) {
     if (isFirst(next)) told[topic] = quick || still.matches || next < previous ? 1 : 0;
     if (previous !== null && previous >= 0 && next >= 0 && !still.matches) pulse = 1;
 
+    if (next > 0) movedOn = true;
+    if (next !== 0) stage.classList.remove('is-hinting');
     stage.classList.toggle('is-past', next >= 0);
+    opening.setActive(next < 0);
     showScreen(Math.max(0, next));
     showTopic(topic);
     if (topic === 0) showApp(next);
@@ -138,6 +152,16 @@ export function createShowcase(track, { onStep }) {
     });
   }
 
+  // Someone who stays on the first project may not know that scrolling shows the
+  // next one. Any scroll starts the wait again; once they move on it never returns.
+  function waitForHint() {
+    clearTimeout(hintTimer);
+    if (movedOn) return;
+    hintTimer = setTimeout(() => {
+      if (step === 0 && isCentred(scroll) && !document.hidden) stage.classList.add('is-hinting');
+    }, HINT_AFTER);
+  }
+
   function draw(s) {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
@@ -151,9 +175,10 @@ export function createShowcase(track, { onStep }) {
     }
     if (next !== step) changeStep(next);
 
-    // Laptop: right and half open, then centre and open.
-    const centred = smooth(0.06, 0.9, s);
-    const arrived = centred > 0.8;
+    // Laptop: on the right showing the profiles, then in the centre.
+    const lift = smooth(0, 0.62, opened);
+    const centred = centring(s);
+    const arrived = isCentred(s);
     // On wide screens the right text waits until the laptop has moved off it.
     showProject(step === 0 && !arrived && !small ? -1 : step);
     if (booting.waiting && (topic > 0 || centred > 0.55)) startBoot();
@@ -161,6 +186,10 @@ export function createShowcase(track, { onStep }) {
 
     const ready = !booting.waiting && booting.t >= BOOT_LEAVES;
     phone.classList.toggle('is-up', topic === 0 && arrived && ready);
+    if (lift > 0.4) opening.start();
+    opening.showSides(lift > 0.9 && s < 0.08);
+    const bright = step < 0 ? opening.isBright() : ready && brightScreens[step];
+    laptop.classList.toggle('is-bright', bright); // lights up the keys
     telling = isFirst(step) && (step > 0 || arrived) && ready && told[topic] < 1 ? topic : -1;
     stories.forEach((story, i) => {
       if (drawn[i] !== told[i]) story.draw((drawn[i] = told[i]));
@@ -168,19 +197,27 @@ export function createShowcase(track, { onStep }) {
 
     const sway = side();
     const dip = Math.sin(cross.t * Math.PI); // the lid dips while the laptop crosses
-    const x = mix(small ? width * 0.07 : width * 0.22, sway * width * (small ? 0.012 : 0.03), centred);
-    const y = mix(small ? height * 0.27 : -height * 0.085, 0, centred);
-    const size = mix(small ? 0.74 : 0.72, small ? 1 : 0.88, centred) * (1 - dip * 0.05);
-    const turnX = mix(-24, -8, centred) - tilt.y * (2.4 - centred * 1.4);
-    const turnY = mix(-27, -sway * (small ? 5 : 8), centred) + tilt.x * (4 - centred * 2.4);
-    laptop.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${size}) rotateX(${turnX}deg) rotateY(${turnY}deg)`;
+    const x = mix(small ? width * 0.015 : width * 0.198, sway * width * (small ? 0.012 : 0.03), centred);
+    // On short phones it sits lower, clear of the links above it.
+    const y = mix(small ? height * 0.27 + Math.max(0, 844 - height) * 0.3 : -height * 0.085, 0, centred);
+    const size = mix(small ? 0.64 : 0.62, small ? 1 : 0.88, centred) * (1 - dip * 0.05);
+    const turnX = mix(-15, -8, centred) - tilt.y * (2.4 - centred * 1.4);
+    const turnY = mix(-20, -sway * (small ? 5 : 8), centred) + tilt.x * (4 - centred * 2.4);
+    const place = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${size}) rotateX(${turnX}deg) rotateY(${turnY}deg)`;
+    laptop.style.transform = floor.style.transform = place;
 
-    const lift = smooth(0, 0.62, opened);
-    lid.style.transform = `rotateX(${mix(mix(-86, -30, lift), 6, smooth(0, 0.85, s)) - dip * 26}deg)`;
-    const typed = Math.max(smooth(0.45, 1, opened), smooth(0, 0.4, s)) * firstCode.length;
-    firstCode.forEach((line, i) => {
-      line.style.opacity = i < typed ? 1 : 0;
-    });
+    const lidAngle = mix(mix(-86, -11, lift), 6, smooth(0, 0.85, s)) - dip * 26;
+    lid.style.transform = `rotateX(${lidAngle}deg)`;
+    // The small profiles lean with the lid, around the same hinge (its lower edge).
+    previews.style.transform = `${place} translateY(20%) rotateX(${lidAngle}deg) translateY(-20%)`;
+
+    // Reflections slide the way they do on a real one: with the turn of the
+    // laptop, the lid and the pointer. The base is darker under a lowered lid.
+    const gleam = mix(16 - (1 - lift) * 90, sway * -20, centred) - dip * 14 + tilt.x * 16;
+    glare.style.transform = `translateX(${gleam}%)`;
+    glare.style.opacity = 0.6; // soft, so the text stays readable
+    sheen.style.transform = `translateX(${-gleam * 1.5}%)`;
+    lidShadow.style.opacity = smooth(-10, -86, lidAngle) * 0.85;
 
     // Light: grows as the lid opens, flares when something happens.
     const storyFlare = isFirst(step) ? flareAt(stories[topic], told[topic]) : 0;
@@ -266,6 +303,7 @@ export function createShowcase(track, { onStep }) {
 
   function onScroll() {
     wake();
+    waitForHint();
     clearTimeout(idleTimer);
     idleTimer = setTimeout(resizeTrack, 140);
     const y = window.scrollY;
@@ -302,6 +340,7 @@ export function createShowcase(track, { onStep }) {
   on('keydown', release);
   on('scrollend', releaseSoon);
   on('pointermove', onPointer);
+  on('visibilitychange', waitForHint);
   still.addEventListener('change', wake, { signal: abort.signal });
 
   const scrollTo = (top) => {
@@ -310,7 +349,10 @@ export function createShowcase(track, { onStep }) {
     wake();
   };
 
+  const opening = createOpening(track, { still, signal: abort.signal, onChange: wake });
+
   wake();
+  waitForHint();
 
   return {
     /** Go straight to a step without flicking through the ones between. */
@@ -326,9 +368,11 @@ export function createShowcase(track, { onStep }) {
     },
     destroy() {
       abort.abort();
+      opening.setActive(false);
       cancelAnimationFrame(frame);
       clearTimeout(idleTimer);
       clearTimeout(releaseTimer);
+      clearTimeout(hintTimer);
     },
   };
 }
