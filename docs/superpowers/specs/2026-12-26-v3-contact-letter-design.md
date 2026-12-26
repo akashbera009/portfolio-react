@@ -4,6 +4,10 @@ Design B, picked by Akash on 2026-12-26 from a demo with three designs. Approved
 
 **Why:** the page should end with an easy way to write to Akash. v1 has a form that says "delivered" but never sends anything. In v3 a message must really arrive, or the visitor must be told that it did not.
 
+## Changed later the same day
+
+Akash found cardboard and paper off next to the Mac. His idea: the closed laptop from Achievements travels down to a table at the lower left, and the envelope lies on that table, is picked up and opens. The envelope is now in the laptop's grey with amber inside, "AB" on its front and no stamp. The laptop being put down starts the envelope, and past a set scroll point the scene finishes by itself, in both directions. Where the text below says otherwise, this and `src/v3/FEATURES.md` count.
+
 ## What a visitor sees
 
 - **Left:** "Have something to build?", one line, the email address, and links to GitHub, LinkedIn and LeetCode.

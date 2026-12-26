@@ -1,6 +1,6 @@
 .education {
   position: relative;
-  isolation: isolate;
+  z-index: 3; /* above the light of the next section */
   overflow: clip; /* the cards come in from outside */
   display: grid;
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);

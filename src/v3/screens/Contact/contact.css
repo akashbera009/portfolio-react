@@ -1,12 +1,37 @@
 .contact {
+  position: relative;
+  z-index: 1; /* below the laptop */
   display: grid;
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-  gap: 5vw;
-  align-items: center;
+  grid-template-rows: auto 1fr;
+  gap: 24px 5vw;
   min-height: min(100vh, 1000px);
   overflow: clip; /* the envelope flies out of the page */
   background: var(--ground-warm);
   padding: clamp(48px, 5vw, 100px) var(--gutter);
+}
+/* ---- the table, and the laptop's place on it ---- */
+.contact-table {
+  position: absolute;
+  inset: 58% 0 0;
+  background: linear-gradient(#3a3431, #2a2523 45%, #241f1d);
+  box-shadow: 0 -1px 0 #5a504a;
+}
+.contact-laptop {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 490px);
+  aspect-ratio: 16 / 7.6;
+  left: 18px; /* its front corner reaches out to the left */
+}
+
+.contact-text {
+  position: relative;
+  opacity: var(--clear, 1); /* the laptop passes here first, see travel.js */
+}
+.contact-text:focus-within {
+  opacity: 1;
 }
 .contact h2 {
   font-size: clamp(34px, 4.6vw, 66px);
@@ -40,6 +65,9 @@
 }
 /* the envelope and the line under it */
 .contact-letter {
+  position: relative;
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
   width: min(100%, 680px);
   justify-self: center;
 }
@@ -56,7 +84,21 @@
 @media (max-width: 820px) {
   .contact {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     gap: 40px;
     min-height: 0;
+  }
+  .contact-letter {
+    grid-area: auto;
+  }
+  .contact-laptop {
+    order: 1; /* in front of the envelope */
+    justify-self: start;
+    width: min(40%, 190px);
+    aspect-ratio: 1 / 1.15;
+  }
+  .contact-table {
+    inset: auto 0 0;
+    height: 430px;
   }
 }

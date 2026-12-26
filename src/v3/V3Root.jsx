@@ -4,8 +4,7 @@ import { useEffect, useRef } from 'react';
 import Showcase from './screens/Showcase/Showcase';
 import MoreWork from './screens/MoreWork/MoreWork';
 import Education from './screens/Education/Education';
-import Achievements from './screens/Achievements/Achievements';
-import Contact from './screens/Contact/Contact';
+import Finale from './screens/Finale';
 import { loadSplitforms } from './screens/Contact/sendLetter';
 import './v3Root.css';
 
@@ -22,8 +21,7 @@ function V3Root() {
       <Showcase onContact={goToContact} />
       <MoreWork />
       <Education />
-      <Achievements />
-      <Contact ref={contact} />
+      <Finale ref={contact} />
     </main>
   );
 }

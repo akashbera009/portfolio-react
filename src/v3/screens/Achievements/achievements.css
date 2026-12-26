@@ -1,23 +1,25 @@
 .achievements {
-  position: relative;
-  isolation: isolate;
-  overflow: clip; /* the light is wider than the section */
+  --view: min(100vh, 1000px);
+  --pad: clamp(56px, 8vw, 120px);
   display: grid;
   grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px) 5vw;
   align-content: center;
-  min-height: min(100vh, 1000px);
+  min-height: var(--view);
   background: var(--ground);
-  padding: clamp(56px, 8vw, 120px) var(--gutter);
+  padding: var(--pad) var(--gutter);
 }
 .achievements h2 {
+  position: relative;
+  z-index: 3;
   align-self: end;
   font-size: clamp(34px, 4.4vw, 62px);
 }
 
 /* ---- details of the chosen sticker ---- */
 .achievement {
-  z-index: 1; /* above the laptop's shadow */
+  position: relative;
+  z-index: 3; /* above the laptop's shadow */
   min-height: 230px; /* the longest one, so the section keeps its height */
 }
 .achievement h3 {
@@ -55,6 +57,30 @@
   grid-column: 2;
   grid-row: 1 / span 2;
   place-self: center;
+  position: relative;
+  z-index: 2; /* above Contact, where the laptop ends */
+  pointer-events: none; /* only the stickers take the pointer */
+}
+/* The section reaches down behind Contact, which is pulled up over that part, so the
+   laptop's place can hold still on the screen until the end of the page (travel.js) */
+.laptop-travels .achievements {
+  grid-template-rows: 1fr 1fr calc(var(--pad) + var(--contact-height));
+  row-gap: 0;
+  min-height: calc(var(--view) + var(--contact-height));
+  padding-bottom: 0;
+}
+.laptop-travels .achievement {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.laptop-travels .achievements-laptop {
+  grid-row: 1 / -1;
+  align-self: start;
+  display: grid;
+  align-content: center;
+  position: sticky;
+}
+.laptop-travels .contact {
+  margin-top: calc(var(--contact-height) * -1);
 }
 .stickers {
   --sticker-scale: 1;
@@ -103,6 +129,31 @@
   transform: translateZ(0.5px);
   backface-visibility: hidden;
   pointer-events: auto; /* not while the laptop passes under the pointer */
+}
+/* A little above the table until it is put down on it */
+.laptop-mover .closing {
+  transition: translate 0.35s ease-out;
+}
+.laptop-mover.is-away:not(.is-placed) .closing {
+  translate: 0 -30px;
+}
+.laptop-mover.is-placed .closing {
+  transition: translate 0.24s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+.laptop-mover .closing-shadow {
+  transition: opacity 0.24s;
+}
+.laptop-mover.is-away:not(.is-placed) .closing-shadow {
+  opacity: 0.4;
+}
+.laptop-mover.is-placed .closing-shadow {
+  opacity: 0.9;
+  box-shadow:
+    0 0 calc(var(--laptop) * 0.012) calc(var(--laptop) * 0.004) #000,
+    0 0 calc(var(--laptop) * 0.07) calc(var(--laptop) * 0.02) #000a;
+}
+.laptop-mover.is-away .stickers .sticker {
+  pointer-events: none;
 }
 .sticker.is-picked {
   --sticker-cut: calc(var(--uncut) - var(--peel) * var(--unit));

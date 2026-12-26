@@ -11,10 +11,10 @@ Last updated: 2026-12-26
 |---|---|---|
 | 1. Opening | Name, buttons, laptop showing GitHub, LinkedIn and LeetCode | Text leaves, laptop moves to the centre |
 | 2. Projects | One laptop, 4 topics, 3 projects each | Laptop stays on screen, its content changes |
-| 3. Own projects | Four tilted folders; each opens into a page | Scrolls normally, no animation |
+| 3. Own projects | Four blue Mac folders; each opens into a window | Scrolls normally, no animation |
 | 4. Education | Three stacked cards: College, Class 12, Class 10 | Scrolls normally. The cards come in from the right once |
-| 5. Achievements | The laptop again, now with ten stickers on its lid | Scrolls normally. The laptop comes in, turns around and closes once |
-| 6. Contact | A letter to fill in, email and profile links | Scrolls normally. The letter rises out of its envelope once |
+| 5. Achievements | The laptop again, now with ten stickers on its lid | The laptop comes in, turns around and closes once. Then it leaves for the table in Contact |
+| 6. Contact | The closed laptop on a table, a letter to fill in, email and profile links | Past a set point the page finishes by itself: the laptop is put down, then the envelope opens. Back up, the same in reverse |
 
 ## Scroll map
 
@@ -95,11 +95,11 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 ## 3. Own projects
 
-- **Things I built on my own time:** four cardboard folders, slightly tilted: Water saver, YuktiVerse, Meridian and Inventory management. Each shows its name, one line and a stamp (Live, In use, Code only). On phones they stand two by two, without the line.
-- **Pointing at a folder:** it straightens, the flap tips open and its sheets peek out.
-- **Clicking a folder:** the sheet slides up out of it, flies to the front and grows into a page: picture, what it does, the hard part, tools and links. About 1 second in all. The page behind is dimmed and does not scroll.
-- **Closing:** the X, Esc or a click outside sends the page back into its folder.
-- **Links** on the page open in a new tab and stay in view while the page scrolls. Meridian has no live link, because signed-out visitors would see an empty plan that looks far behind.
+- **Things I built on my own time:** four blue folders like the ones on a Mac, straight in a row: Water saver, YuktiVerse, Meridian and Inventory management. Each has its own icon pressed into the front. Under it are its name, one line and a tag with a coloured dot (Live, In use, Code only). On phones they stand two by two, without the line.
+- **Pointing at a folder:** its front tips open, a small window peeks out, and the name gets a blue background, like a chosen file in Finder.
+- **Clicking a folder:** the small window slides up out of it, flies to the front and grows into a dark Mac window: picture, what it does, the hard part, tools and links. About 1 second in all. The page behind is dimmed and does not scroll.
+- **Closing:** the red button, Esc or a click outside sends the window back into its folder. The two grey buttons do nothing.
+- **Links** in the window open in a new tab and stay in view while its text scrolls. Meridian has no live link, because signed-out visitors would see an empty plan that looks far behind.
 - **Keyboard:** Tab goes to each folder, Enter or Space opens it. After closing, the same folder has the focus again.
 
 ## 4. Education
@@ -112,7 +112,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Light:** one slanted beam crossing behind the stack, from the upper right to the lower left, in the colour of the front card: College cyan, Class 12 yellow, Class 10 green (the colours of Mobile, Web and Backend).
 - **College:** the grade of each of the 8 semesters as bars. Semesters 7 and 8 are lit, with "Also working at DianApps" under them.
 - **Class 12 and Class 10:** the percentage in very large type on the left, the school in the bottom right corner.
-- **Pointing at the degree or the school under it** (the school is underlined with dots): the wind blows the letters of the school away in small fragments, and those build a small card with a photo, the name, a line about it and the years. About 1.5 seconds. Only a faint trace of the name stays. On Class 12 and Class 10 the percentage gets smaller to make room.
+- **Pointing at the degree or the school under it** (the school is in the colour of the light behind the cards, underlined with dots): the wind blows the letters of the school away in small fragments, and those build a small card with a photo, the name, a line about it and the years. About 1.5 seconds. Only a faint trace of the name stays. On Class 12 and Class 10 the percentage gets smaller to make room.
 - **Moving away:** the card falls into fragments that drift off and vanish into thin air, while the name comes back in its place. About 0.9 seconds. This also works halfway. The card stays while the pointer is on it. Esc closes it too.
 - **Phones:** heading above, the same stack below. Tapping the name builds the small card; tapping the name again or anywhere else takes it apart.
 - **Keyboard:** Tab goes to each card, Enter or Space brings it to the front. On the front card, Tab then goes to the name of the place, and Enter or Space builds its small card.
@@ -123,19 +123,24 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Coming in:** when half of the laptop's place is on screen, it slides in from the right as the visitor last saw it: open, with the last AI project on its screen and the blue light behind it. In the same movement it turns its back, which shows the stickers, and closes its lid, while the view moves above it. All of it starts and stops together, in about 2.5 seconds. The light goes from blue to the amber of the opening. Scrolling only starts this. It plays once per page load. Then the corner of the first sticker, AceHack 4.0, peels up.
 - **Resting the pointer on a sticker** (tapping it on phones): its corner peels up, and the text on the left shows the name, the result, a line about it and a link to the code if there is one. It stays until another sticker is chosen. Passing over a sticker on the way to another one changes nothing.
 - **Moving the mouse:** the laptop leans softly towards the pointer, up to 8 degrees sideways and 6 up or down. It starts as the lid closes. Not on touch screens or with reduced motion.
+- **Leaving:** scrolling on takes the closed laptop to the table in Contact, see there. Scrolling back up brings it back, and the stickers can be chosen again.
 - **AceHack 4.0 sticker:** 300 small dots, one per team, with the 15th lit.
 - **Phones:** title, then the laptop, then the text. The laptop turns a quarter further, so the closed lid stands upright.
 - **Keyboard:** Tab goes to each sticker, Enter or Space chooses it. Tab after the last sticker goes to the link.
 
 ## 6. Contact
 
-- **Have something to build?:** on the right a letter stands in an open cardboard envelope. Its blanks are the form: name, what it is about, email address. On the left are the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab.
-- **Coming in:** when about a third of the letter is on screen, it rises out of the envelope, in about 1 second. Once per page load.
-- **Sending:** the button says "Sending" until the letter is accepted. Then the letter slides into the envelope, the flap closes and the envelope flies off to the right, in about 2 seconds. "On its way." and "Write another" take its place.
+- **Have something to build?:** a table fills the lower part of the section. On the left the closed laptop with its stickers lies flat on it, seen from low above the table with one front corner towards the visitor, below the title, the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab. On the right a letter stands in an open envelope. The envelope has the metal of the laptop outside, with the same "AB", and amber inside. The blanks of the letter are the form: name, what it is about, email address.
+- **The laptop arrives:** it follows the scroll position at first. After 30% of the way the page goes on to the end by itself, in about 1 second: the laptop sinks, gets smaller and goes to the left, and the table comes up under it. The amber light goes out on the way. The title and links become visible at the end, once the laptop has passed. Then the laptop is put down on the table.
+- **The envelope opens:** until then it lies flat and closed on the table. The laptop being put down starts it: a short rest, then it is lifted, turned to the visitor and opened, and the letter rises out of it, in about 2 seconds. Clicking it or reaching it with Tab opens it too.
+- **Scrolling back up** plays the same backwards. After about 100 pixels (more on low windows, where the title has to stay in reach) the letter goes back in, the envelope closes and is laid down, and the page returns to Achievements by itself with the laptop. What was written in the letter is kept.
+- **The visitor stays in charge:** scrolling the other way turns it around at any moment. Left in the middle, it finishes in the last direction after 0.7 seconds. The menu and links are not affected.
+- **Going straight to Contact:** if the visitor never saw the laptop close, it is already closed.
+- **Sending:** the button says "Sending" until the letter is accepted. Then the letter slides into the envelope, the flap closes and the envelope flies off to the right, in about 2 seconds. If the envelope is below the screen, as on phones, the page scrolls to it. "On its way." and "Write another" take its place. "Write another" picks up a new envelope from the table.
 - **Not sent:** the letter stays with everything in it, the reason is next to the button, and a link opens a mail app with the same text. This also happens after 15 seconds without an answer.
 - **Something missing:** the first blank that is empty or wrong gets the focus and a red line, and a short text says what is needed.
 - **Where letters go:** splitforms keeps them in Akash's dashboard and emails them to him. Replying to that email answers the visitor. A small "Powered by splitforms" line is under the envelope.
-- **Phones:** title and links, then the letter.
+- **Phones:** title and links, the letter, then the laptop. There is text between its two places, so the laptop leaves with the page and slides onto the table from the left. The envelope opens when it comes into view, and is closed again once it is below the screen. The page never scrolls by itself there, except to show a letter that is being sent.
 - **Keyboard:** Tab goes through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
 
 ## Everywhere
@@ -145,7 +150,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying sheet, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the laptop with the stickers is already closed, and the letter is already out and changes to "On its way." without flying.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the laptop with the stickers is already closed and changes places with Contact without moving, the page never scrolls by itself, and the letter is already out and changes to "On its way." without flying.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -156,10 +161,11 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Profiles: links, order, which one starts on the laptop, repositories, LinkedIn connections, the number on the small versions | `data/profiles.js` |
 | GitHub and LeetCode numbers | Run `npm run refresh:profiles` |
 | Topics, projects, terminal commands | `data/topics.js` |
-| Own projects: text, order, stamps, links | `data/moreWork.js` |
+| Own projects: text, order, tags, links | `data/moreWork.js` |
 | Own projects: pictures | `screens/MoreWork/Picture.jsx` |
 | Own projects: opening and closing speed | Top of `screens/MoreWork/MoreWork.jsx` |
-| Own projects: folder colours and tilt | `.more-folders` in `screens/MoreWork/moreWork.css` |
+| Own projects: icons on the folders | `ICONS` in `screens/MoreWork/Folder.jsx` |
+| Own projects: look of the folders and the window | `screens/MoreWork/moreWork.css` |
 | Education cards: text, grades, order, colour | `data/education.js` |
 | Education cards: tilt, coming in, size | `--tilt`, `--between`, `--card-height`, `card-in` in `screens/Education/education.css` |
 | Education: photo and text of a school's small card | `photo` and `about` in `data/education.js` |
@@ -182,6 +188,11 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Phone apps | `components/Laptop/Phone.jsx` |
 | Education cards: beam of light | `.education-glow` in `screens/Education/education.css` |
 | Contact: splitforms key, title and line | `data/contact.js` |
+| Contact: where the page starts to finish by itself, and how fast | Top of `screens/Achievements/glide.js`, `BACK` in `travel.js` next to it |
+| Contact: path and speed of the laptop | `place` and `SPEED` in `screens/Achievements/travel.js` |
+| Contact: the laptop's place and size on the table, the table | `.contact-laptop`, `.contact-table` in `screens/Contact/contact.css` |
+| Contact: angle of the laptop on the table | `--table-tilt` (how flat) and `--table-yaw` (how far turned) in `screens/Achievements/closingLaptop.css` |
+| Contact: envelope and its movements | `screens/Contact/letter.css` |
 | Contact: text of the letter and its messages | `screens/Contact/Letter.jsx` |
 | Contact: how a letter is sent | `screens/Contact/sendLetter.js` |
 | Contact: look and movement of the letter and envelope | `screens/Contact/letter.css` |

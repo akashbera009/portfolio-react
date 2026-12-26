@@ -28,7 +28,7 @@
   background: var(--ground);
   color: #fff;
   font: 17px/1.5 Archivo, system-ui, sans-serif;
-  overflow-x: clip;
+  overflow: clip;
   overflow-anchor: none; /* the engine keeps the position itself */
 }
 

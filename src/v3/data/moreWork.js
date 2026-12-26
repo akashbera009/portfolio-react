@@ -4,7 +4,7 @@ export const moreWork = [
   {
     name: 'Water saver',
     text: 'Shuts the water off at a set limit, even with no internet.',
-    stamp: 'Live',
+    tag: 'Live',
     picture: 'water',
     role: 'Built by two of us',
     does: [
@@ -23,7 +23,7 @@ export const moreWork = [
   {
     name: 'YuktiVerse',
     text: 'Turns your notes and PDFs into summaries and quizzes.',
-    stamp: 'Live',
+    tag: 'Live',
     picture: 'yuktiverse',
     role: 'Built by two of us',
     does: [
@@ -42,7 +42,7 @@ export const moreWork = [
   {
     name: 'Meridian',
     text: 'Turns a 17-week AI plan into a list for tonight.',
-    stamp: 'In use',
+    tag: 'In use',
     picture: 'meridian',
     role: 'My own idea, design and build, with AI assistance',
     does: [
@@ -59,7 +59,7 @@ export const moreWork = [
   {
     name: 'Inventory management',
     text: 'Stock, warehouses and orders, for staff and buyers.',
-    stamp: 'Code only',
+    tag: 'Code only',
     picture: 'inventory',
     role: 'Built alone, backend and frontend',
     does: [

@@ -1,6 +1,7 @@
 // The laptop from the projects, as the visitor last saw it: open, with the last
 // project on its screen. Once `run` is set it slides in from the right, turns its
-// back and closes. `children` are on the back of the lid. The moves are in
+// back and closes. With `skip` it is closed from the start. `children` are on the back
+// of the lid. The moves are in
 // closingLaptop.css.
 import { useEffect, useRef } from 'react';
 import Base from '../../components/Laptop/Base';
@@ -14,7 +15,7 @@ import './closingLaptop.css';
 const LastScreen = screens[screens.length - 1];
 const LAST_MOVE = 'laptop-shuts';
 
-function ClosingLaptop({ run, closed, onClosed, children }) {
+function ClosingLaptop({ run, skip, closed, onClosed, children }) {
   const place = useRef(null);
   const shadow = useRef(null);
   const machine = useRef(null);
@@ -24,7 +25,7 @@ function ClosingLaptop({ run, closed, onClosed, children }) {
   return (
     <div
       ref={place}
-      className={`closing ${run ? 'is-running' : ''} ${closed ? 'is-closed' : ''}`}
+      className={`closing ${run ? 'is-running' : ''} ${skip ? 'is-skipped' : ''} ${closed ? 'is-closed' : ''}`}
       onAnimationEnd={(event) => event.animationName === LAST_MOVE && onClosed()}
     >
       {/* The light goes from the blue of the last topic to the amber of the opening */}

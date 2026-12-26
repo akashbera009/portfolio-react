@@ -35,12 +35,22 @@
   inherits: false;
   initial-value: 0;
 }
+/* 0 in Achievements, 1 on the table in Contact, see travel.js */
+@property --away {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
 
 .closing {
   --lean: calc(var(--shut) * 8deg); /* how far; it starts as the lid closes */
   --laptop: min(85vw / 1.55, 108svh); /* the right column of the section */
   --thick-lid: calc(var(--laptop) * 0.009); /* the same as in laptop.css */
   --thick-base: calc(var(--laptop) * 0.02);
+  /* On the table in Contact: seen from lower, and with a front corner towards the
+     visitor. The envelope next to it lies at the same angle, see letter.css. */
+  --table-tilt: 36deg;
+  --table-yaw: -27deg;
   --first-turn: 8deg; /* how the projects left it */
   --last-turn: 185deg;
   --lid-edge: #c6dcff; /* the edge of the lid in the blue light, see laptop.css */
@@ -54,7 +64,9 @@
 /* The middle of the closed lid stays in the middle of .closing: the laptop turns
    and tips over around that point. */
 .closing-pose {
-  --leaning: rotateX(calc(var(--lean-y) * var(--lean) * -0.75)) rotateY(calc(var(--lean-x) * var(--lean)));
+  --leaning: rotateX(calc(var(--lean-y) * var(--lean) * -0.75 * (1 - var(--away)) + var(--away) * var(--table-tilt)))
+    rotateY(calc(var(--lean-x) * var(--lean) * (1 - var(--away))));
+  --table-turn: calc(var(--away) * var(--table-yaw));
   position: absolute;
   left: 50%;
   bottom: 50%;
@@ -67,7 +79,7 @@
     scale(calc(0.77 + var(--shut) * 0.23))
     var(--leaning)
     rotateX(calc(-9deg - var(--shut) * 55deg))
-    rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn))))
+    rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn)) + var(--table-turn)))
     translateZ(calc(var(--laptop) * -0.32));
   pointer-events: none; /* only the stickers take the pointer */
 }
@@ -149,7 +161,7 @@
   position: absolute;
   inset: -42% -34%;
   pointer-events: none;
-  opacity: calc(var(--slid) * (1 - var(--shut)) * 0.7);
+  opacity: calc(var(--slid) * (1 - var(--shut)) * 0.7 * (1 - var(--away)));
   background: radial-gradient(
     closest-side,
     color-mix(in srgb, var(--a) 88%, transparent) 0,
@@ -161,7 +173,7 @@
   );
 }
 .closing-glow.is-amber {
-  opacity: var(--shut);
+  opacity: calc(var(--shut) * (1 - var(--away)));
 }
 
 /* ---- phones: it ends on its side, so the lid stands upright ---- */
@@ -169,6 +181,7 @@
   .closing {
     --laptop: min(122vw, 534px);
     --last-turn: 273deg;
+    --table-yaw: -17deg;
     width: calc(var(--laptop) * 0.6375);
     aspect-ratio: 10.2 / 16;
   }
@@ -177,7 +190,7 @@
       scale(calc(0.6 + var(--shut) * 0.4))
       var(--leaning)
       rotateX(calc(-9deg - var(--shut) * 67deg))
-      rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn))))
+      rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn)) + var(--table-turn)))
       translateZ(calc(var(--laptop) * -0.32));
   }
   .closing-glow {
@@ -196,6 +209,9 @@
   }
   .closing.is-running {
     animation-play-state: running;
+  }
+  .closing.is-skipped {
+    animation: none;
   }
   @keyframes laptop-slides {
     from { --slid: 0; }

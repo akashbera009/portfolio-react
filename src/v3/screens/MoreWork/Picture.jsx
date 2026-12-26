@@ -1,4 +1,4 @@
-// The picture of each project, on the sheet in its folder and on the open page.
+// The picture of each project, in the small window of its folder and on the open page.
 // Two are screenshots; the other two are drawn, with sample content.
 import water from '../../assets/water-saver.webp';
 import yuktiverse from '../../assets/yuktiverse.webp';

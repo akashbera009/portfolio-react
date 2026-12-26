@@ -23,7 +23,7 @@
   display: block;
   width: fit-content;
   margin-top: 4px;
-  color: var(--soft);
+  color: var(--b); /* the colour of the light behind the cards */
   line-height: 1.35;
   text-decoration: underline dotted var(--b) 2px;
   text-underline-offset: 5px;
@@ -32,7 +32,7 @@
   margin-left: auto;
 }
 .place-text:is(:hover, [aria-expanded='true']) .place-name {
-  color: #fff;
+  color: var(--a);
 }
 /* A trace of it stays, so it is clear what the card belongs to */
 .place-name.is-eroding {
