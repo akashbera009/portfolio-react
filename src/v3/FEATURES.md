@@ -11,8 +11,9 @@ Last updated: 2026-12-26
 |---|---|---|
 | 1. Opening | Name, buttons, laptop showing GitHub, LinkedIn and LeetCode | Text leaves, laptop moves to the centre |
 | 2. Projects | One laptop, 4 topics, 3 projects each | Laptop stays on screen, its content changes |
-| 3. Own projects | List of 4 projects | Scrolls normally, no animation |
-| 4. Contact | Email and profile links | Scrolls normally, no animation |
+| 3. Own projects | Four tilted folders; each opens into a page | Scrolls normally, no animation |
+| 4. Education | Three stacked cards: College, Class 12, Class 10 | Scrolls normally. The cards come in from the right once |
+| 5. Contact | Email and profile links | Scrolls normally, no animation |
 
 ## Scroll map
 
@@ -91,10 +92,33 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - After reaching the end of the laptop part, the way back is shorter: 3.36 screens instead of 6.31, without terminals. The full length returns at the top of the page.
 - A "Top" button appears while scrolling up.
 
-## 3. Own projects and 4. Contact
+## 3. Own projects
 
-- **Things I built on my own time:** Water saver, YuktiVerse, Meridian and Inventory management. Each name opens the project in a new tab.
-- **Contact:** the email address opens a mail app. GitHub, LinkedIn and LeetCode open in a new tab.
+- **Things I built on my own time:** four cardboard folders, slightly tilted: Water saver, YuktiVerse, Meridian and Inventory management. Each shows its name, one line and a stamp (Live, In use, Code only). On phones they stand two by two, without the line.
+- **Pointing at a folder:** it straightens, the flap tips open and its sheets peek out.
+- **Clicking a folder:** the sheet slides up out of it, flies to the front and grows into a page: picture, what it does, the hard part, tools and links. About 1 second in all. The page behind is dimmed and does not scroll.
+- **Closing:** the X, Esc or a click outside sends the page back into its folder.
+- **Links** on the page open in a new tab and stay in view while the page scrolls. Meridian has no live link, because signed-out visitors would see an empty plan that looks far behind.
+- **Keyboard:** Tab goes to each folder, Enter or Space opens it. After closing, the same folder has the focus again.
+
+## 4. Education
+
+- **Where I studied:** three cards on top of each other: College in front, then Class 12, then Class 10. The cards behind still show their name, result and years.
+- **Shape:** the right edges line up, so the cards behind step in from the left only. Every card is tilted, with its top-left corner leaning away.
+- **Coming in:** when about a third of the stack is on screen, the cards slide in from the right and land on top of each other: Class 10, Class 12, then College, about 1.5 seconds in all. Then the grade bars rise. Scrolling only starts this; it does not control it. It plays once per page load.
+- **Clicking a card behind:** it lifts out and lands in front, the others move back.
+- **Clicking the front card:** nothing happens, so nobody changes cards by mistake.
+- **Light:** one slanted beam crossing behind the stack, from the upper right to the lower left, in the colour of the front card: College cyan, Class 12 yellow, Class 10 green (the colours of Mobile, Web and Backend).
+- **College:** the grade of each of the 8 semesters as bars. Semesters 7 and 8 are lit, with "Also working at DianApps" under them.
+- **Class 12 and Class 10:** the percentage in very large type on the left, the school in the bottom right corner.
+- **Pointing at the degree or the school under it** (the school is underlined with dots): the wind blows the letters of the school away in small fragments, and those build a small card with a photo, the name, a line about it and the years. About 1.5 seconds. Only a faint trace of the name stays. On Class 12 and Class 10 the percentage gets smaller to make room.
+- **Moving away:** the card falls into fragments that drift off and vanish into thin air, while the name comes back in its place. About 0.9 seconds. This also works halfway. The card stays while the pointer is on it. Esc closes it too.
+- **Phones:** heading above, the same stack below. Tapping the name builds the small card; tapping the name again or anywhere else takes it apart.
+- **Keyboard:** Tab goes to each card, Enter or Space brings it to the front. On the front card, Tab then goes to the name of the place, and Enter or Space builds its small card.
+
+## 5. Contact
+
+- The email address opens a mail app. GitHub, LinkedIn and LeetCode open in a new tab.
 
 ## Everywhere
 
@@ -103,7 +127,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, and stories are shown finished.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying sheet, the education cards are already stacked and swap without moving, and the card of a school appears without fragments.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -114,7 +138,16 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Profiles: links, order, which one starts on the laptop, repositories, LinkedIn connections, the number on the small versions | `data/profiles.js` |
 | GitHub and LeetCode numbers | Run `npm run refresh:profiles` |
 | Topics, projects, terminal commands | `data/topics.js` |
-| Own projects | `data/moreWork.js` |
+| Own projects: text, order, stamps, links | `data/moreWork.js` |
+| Own projects: pictures | `screens/MoreWork/Picture.jsx` |
+| Own projects: opening and closing speed | Top of `screens/MoreWork/MoreWork.jsx` |
+| Own projects: folder colours and tilt | `.more-folders` in `screens/MoreWork/moreWork.css` |
+| Education cards: text, grades, order, colour | `data/education.js` |
+| Education cards: tilt, coming in, size | `--tilt`, `--between`, `--card-height`, `card-in` in `screens/Education/education.css` |
+| Education: photo and text of a school's small card | `photo` and `about` in `data/education.js` |
+| Education: speed, size and path of the fragments | Top of `screens/Education/fragments.js` |
+| Education: look of the small card | `screens/Education/place.css` |
+| Education cards: swapping | `SWAP` and `pick` in `screens/Education/CardStack.jsx` |
 | Scroll distances | `lib/timeline.js` |
 | Profile timing (4.5 and 8 seconds) | `SECONDS_EACH`, `SECONDS_STILL` in `screens/Showcase/opening.js` |
 | Lid, terminal, crossing and hint timing | Top of `screens/Showcase/engine.js` |
@@ -124,4 +157,5 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Small versions: size, place, fade | `components/Laptop/screens/profiles/previews.css` |
 | Laptop body, screen glare, light on the metal | `components/Laptop/laptop.css` |
 | Phone apps | `components/Laptop/Phone.jsx` |
-| Colours | `v3Root.css` (text), `screens/Showcase/showcase.css` (light) |
+| Education cards: beam of light | `.education-glow` in `screens/Education/education.css` |
+| Colours of text and light | `v3Root.css` |

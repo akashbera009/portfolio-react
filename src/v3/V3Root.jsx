@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import Showcase from './screens/Showcase/Showcase';
 import MoreWork from './screens/MoreWork/MoreWork';
+import Education from './screens/Education/Education';
 import Contact from './screens/Contact/Contact';
 import './v3Root.css';
 
@@ -17,6 +18,7 @@ function V3Root() {
     <main className="v3">
       <Showcase onContact={goToContact} />
       <MoreWork />
+      <Education />
       <Contact ref={contact} />
     </main>
   );

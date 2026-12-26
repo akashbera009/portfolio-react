@@ -3,7 +3,7 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Vision
-Version 3 (`/v3`) is the current work: a dark charcoal page where one laptop shows Akash's work on scroll, in the order mobile, web, backend, AI. It should not look like a typical AI-made site: no glassmorphism, no purple gradients, no card grids. The only glow is the light behind the laptop, one colour per topic.
+Version 3 (`/v3`) is the current work: a dark charcoal page where one laptop shows Akash's work on scroll, in the order mobile, web, backend, AI. It should not look like a typical AI-made site: no glassmorphism, no purple gradients, no card grids. The only glow is one light behind the laptop, one colour per topic, and one slanted beam behind the education cards in the same colours.
 
 v2 (`/v2`) is frozen: leave it exactly as it is. Its glassmorphism direction does not apply to v3.
 
@@ -33,7 +33,7 @@ There is no test runner configured.
   - **`src/v1/`** — the production site. Self-contained: own `Navbar`, `ThemeContext` (exposes `{ isDarkMode, toggleTheme }`), section components, and `Sections_Data.jsx` registry. `V1Root.jsx` runs the loading flow then renders sections from the registry. v1 looks byte-identical to `main`.
   - **`src/v2/`** — the redesign. Self-contained: own `Navbar`, `ThemeContext` (exposes `{ isDarkMode, toggleTheme, activeTheme }` — `activeTheme` comes from `src/v2/theme/theme.js`), v2-specific card components (`GlassCard`, `ProjectCard`, `SpotlightCard`, `TraitCard`), and v2 screen components. `V2Root.jsx` hand-composes the section list (no registry). Visible "V2" dev badge top-right.
   - **`src/v3/`** — the rebuild. Imports nothing from v1, v2 or shared.
-    - `data/` — all text: `profile.js`, `topics.js` (topics, projects, start-up commands), `moreWork.js`. Claims must be backed by `my-info/projects/`.
+    - `data/` — all text: `profile.js`, `topics.js` (topics, projects, start-up commands), `moreWork.js`, `education.js`. Claims must be backed by `my-info/`.
     - `components/Laptop/` — the laptop, the phone, and `screens/` with one screen per project, listed in `screens/index.js` in the same order as `topics.js`.
     - `screens/Showcase/engine.js` — drives everything from the scroll position. It writes styles directly (it runs every frame) and only tells React when the step changes. `lib/timeline.js` holds the scroll distances, `deck.js` the one-at-a-time switching, `stories.js` the small animations.
     - The opening shows GitHub, LinkedIn and LeetCode: one on the laptop, the others small beside it, swapping by themselves or on click (`screens/Showcase/opening.js`). Refresh the GitHub and LeetCode numbers with `npm run refresh:profiles`; LinkedIn is set by hand. All their text, links and order are in `data/profiles.js`; each has its own folder (screen and styles) in `components/Laptop/screens/profiles/`.

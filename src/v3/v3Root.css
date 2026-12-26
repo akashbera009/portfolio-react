@@ -39,6 +39,20 @@
 .topic-2 { --topic: #a5e8c0; }
 .topic-3 { --topic: #bcd6ff; }
 
+/* Light behind the laptop and the education cards: one layer per colour, 0 for the
+   opening and 1 to 4 for the topics. Its shape is in showcase.css and education.css. */
+.light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.light-0 { --a: #ffb35c; --b: #ff9a3c; --c: #f07a1f; --d: #b95013; }
+.light-1 { --a: #b8f1ff; --b: #61dafb; --c: #1fa6cc; --d: #0f5a73; }
+.light-2 { --a: #fff09a; --b: #f7df1e; --c: #d0a80f; --d: #6f5608; }
+.light-3 { --a: #8fe3b0; --b: #4fc98a; --c: #22a06b; --d: #12603f; }
+.light-4 { --a: #b4d2ff; --b: #7fb0ff; --c: #4a82ee; --d: #234a9c; }
+
 .v3 *,
 .v3 *::before,
 .v3 *::after {
