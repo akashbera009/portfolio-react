@@ -1,23 +1,25 @@
-// The laptop comes back, turns around and closes, with one sticker per achievement
-// on its lid. That plays once, when the section is first seen. Choosing a sticker
-// shows its details and keeps them until another is chosen. On further scrolling the
-// laptop goes to `spot`, its place on the table in Contact (travel.js).
+// The laptop comes over from Education, turns around and closes, with one sticker per
+// achievement on its lid. Choosing a sticker shows its details and keeps them until another
+// is chosen. On further scrolling the laptop goes to `spot`, its place on the table in
+// Contact (travel.js).
 import { useEffect, useRef, useState } from 'react';
 import { achievements } from '../../data/achievements';
 import ClosingLaptop from './ClosingLaptop';
 import Sticker from './Sticker';
+import { followStations } from './stations';
 import { travel } from './travel';
 import './achievements.css';
 
 const REST = 90; // milliseconds the pointer rests on a sticker before it is chosen
 
-function Achievements({ spot, onPlaced }) {
+// showcase, educationSpot: where the laptop comes from, see stations.js
+function Achievements({ spot, onPlaced, showcase, educationSpot }) {
   const place = useRef(null);
   const mover = useRef(null);
+  const laptop = useRef(null);
   const trip = useRef(null);
+  const stations = useRef(null);
   const resting = useRef(0);
-  const [seen, setSeen] = useState(false);
-  const [skipped, setSkipped] = useState(false); // the visitor went straight to Contact
   const [closed, setClosed] = useState(false);
   const [picked, setPicked] = useState(null); // nothing is peeled until the lid is closed
   const { name, result, about, link } = achievements[picked ?? 0];
@@ -32,17 +34,12 @@ function Achievements({ spot, onPlaced }) {
     resting.current = setTimeout(setPicked, REST, i);
   }
 
-  function finish() {
-    setClosed(true);
-    setPicked((now) => now ?? 0);
-  }
-
-  // A sticker that gets the focus on the table: back to where its details are
+  // A sticker that gets the focus while the laptop is somewhere else: to where its details are
   function comeBack() {
-    if (trip.current.isAway()) place.current.closest('section').scrollIntoView();
+    if (trip.current.isAway() || !stations.current.isAt('achievements'))
+      place.current.closest('section').scrollIntoView();
   }
 
-  const wasSeen = useRef(false);
   useEffect(() => {
     // Not a layout effect: Contact comes later on the page and has no `spot` yet then
     trip.current = travel({
@@ -50,40 +47,35 @@ function Achievements({ spot, onPlaced }) {
       mover: mover.current,
       spot: spot.current,
       onPlaced,
-      onAway() {
-        if (wasSeen.current) return;
-        wasSeen.current = true;
-        setSkipped(true);
-        finish();
-      },
+      onAway: () => stations.current?.finishNow(),
     });
-    return () => trip.current.stop();
-  }, [spot, onPlaced]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || trip.current.isAway()) return;
-        wasSeen.current = true;
-        setSeen(true);
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-        observer.disconnect();
+    stations.current = followStations({
+      place: place.current,
+      mover: mover.current,
+      laptop: laptop.current,
+      spot: educationSpot.current,
+      showcase: showcase.current(),
+      onArrived(station) {
+        setClosed(station === 'achievements');
+        if (station === 'achievements') setPicked((now) => now ?? 0);
       },
-      { threshold: 0.5 }
-    );
-    observer.observe(place.current);
+      onLeave: () => setClosed(false),
+    });
     return () => {
-      observer.disconnect();
-      clearTimeout(resting.current);
+      trip.current.stop();
+      stations.current.stop();
+      stations.current = null;
     };
-  }, []);
+  }, [spot, onPlaced, showcase, educationSpot]);
+
+  useEffect(() => () => clearTimeout(resting.current), []);
 
   return (
     <section className="achievements" aria-labelledby="achievements-title">
       <h2 id="achievements-title">What I picked up along the way</h2>
       <div ref={place} className="achievements-laptop">
         <div ref={mover} className="laptop-mover" onFocus={comeBack}>
-          <ClosingLaptop run={seen} skip={skipped} closed={closed} onClosed={finish}>
+          <ClosingLaptop ref={laptop} closed={closed}>
             <div className={`stickers ${closed ? 'is-ready' : ''}`}>
               <span className="lid-initials" aria-hidden="true">
                 AB

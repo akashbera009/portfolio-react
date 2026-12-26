@@ -75,3 +75,6 @@ export const moreWork = [
     ],
   },
 ];
+
+// What the laptop types before it shows the folders
+export const ownTerminal = { commands: ['cd ..', 'open own-projects'] };

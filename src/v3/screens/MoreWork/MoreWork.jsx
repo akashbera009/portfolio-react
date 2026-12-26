@@ -1,4 +1,4 @@
-// Four Mac folders. Opening one: its small window slides out, flies to the front and
+// Four Mac folders. They come out of the laptop (Showcase/folders.js). Opening one: its small window slides out, flies to the front and
 // grows into a window with the details. Closing sends it back into the folder.
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -23,7 +23,8 @@ function overSmall(large, small) {
   return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
 }
 
-function MoreWork() {
+// onReach: called when a folder gets the focus, for example with Tab
+function MoreWork({ onReach }) {
   const page = useRef(null);
   const folder = useRef(null); // the button of the open folder
   const moving = useRef(false);
@@ -119,7 +120,7 @@ function MoreWork() {
     <section className="more" aria-labelledby="more-title">
       <h2 id="more-title">Things I built on my own time</h2>
       <p className="more-hint">Open a folder to read about it.</p>
-      <ul className="more-folders">
+      <ul className="more-folders" onFocus={onReach}>
         {moreWork.map((project, i) => (
           <li key={project.name}>
             <Folder

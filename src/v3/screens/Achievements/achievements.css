@@ -11,7 +11,7 @@
 }
 .achievements h2 {
   position: relative;
-  z-index: 3;
+  z-index: 5; /* the laptop passes behind it */
   align-self: end;
   font-size: clamp(34px, 4.4vw, 62px);
 }
@@ -19,7 +19,7 @@
 /* ---- details of the chosen sticker ---- */
 .achievement {
   position: relative;
-  z-index: 3; /* above the laptop's shadow */
+  z-index: 5; /* above the laptop and its shadow */
   min-height: 230px; /* the longest one, so the section keeps its height */
 }
 .achievement h3 {
@@ -60,6 +60,10 @@
   position: relative;
   z-index: 2; /* above Contact, where the laptop ends */
   pointer-events: none; /* only the stickers take the pointer */
+}
+/* On its way, or in Education: behind the folders and that section */
+.achievements-laptop.is-visiting {
+  z-index: 4;
 }
 /* The section reaches down behind Contact, which is pulled up over that part, so the
    laptop's place can hold still on the screen until the end of the page (travel.js) */
@@ -131,14 +135,11 @@
   pointer-events: auto; /* not while the laptop passes under the pointer */
 }
 /* A little above the table until it is put down on it */
-.laptop-mover .closing {
-  transition: translate 0.35s ease-out;
-}
 .laptop-mover.is-away:not(.is-placed) .closing {
   translate: 0 -30px;
 }
 .laptop-mover.is-placed .closing {
-  transition: translate 0.24s cubic-bezier(0.5, 0, 0.9, 0.6);
+  --lift: 0.24s cubic-bezier(0.5, 0, 0.9, 0.6);
 }
 .laptop-mover .closing-shadow {
   transition: opacity 0.24s;

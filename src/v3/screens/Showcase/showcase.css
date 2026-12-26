@@ -8,8 +8,18 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  overflow: clip; /* with `hidden` the focus could still scroll it */
+  z-index: 5; /* the laptop that takes over passes behind the folders */
   perspective: max(1900px, var(--laptop) * 2.54); /* the same view on very large screens */
   --lid-edge: #ffcf9a;
+}
+
+/* The laptop of Achievements has taken over. The screens set their own visibility. */
+.is-lent .laptop,
+.is-lent .laptop *,
+.is-lent .floor {
+  visibility: hidden !important;
+  transition: none !important; /* or a screen that is leaving would stay for a moment */
 }
 
 /* ---- decks: one item on, the rest waiting (see deck.js) ---- */
@@ -175,6 +185,17 @@
   font-weight: 700;
   font-stretch: 112%;
   color: #fff;
+}
+
+/* ---- between the laptop and the folders of the own projects. In the colour of the
+   ground, because opacity on the laptop itself would flatten it. ---- */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--ground);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---- light behind the laptop, one layer per colour ---- */

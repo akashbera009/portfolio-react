@@ -1,9 +1,8 @@
-// The laptop from the projects, as the visitor last saw it: open, with the last
-// project on its screen. Once `run` is set it slides in from the right, turns its
-// back and closes. With `skip` it is closed from the start. `children` are on the back
-// of the lid. The moves are in
-// closingLaptop.css.
-import { useEffect, useRef } from 'react';
+// The laptop with the stickers. It takes over from the one of the projects behind the
+// folders, with an empty Finder window on its screen, stands half closed in Education, and
+// turns its back and closes in Achievements. stations.js says where it is, closingLaptop.css
+// how it stands there. `children` are on the back of the lid.
+import { forwardRef, useEffect, useRef } from 'react';
 import Base from '../../components/Laptop/Base';
 import Slab from '../../components/Laptop/Slab';
 import { screens } from '../../components/Laptop/screens';
@@ -13,24 +12,16 @@ import { leanToPointer } from './lean';
 import './closingLaptop.css';
 
 const LastScreen = screens[screens.length - 1];
-const LAST_MOVE = 'laptop-shuts';
 
-function ClosingLaptop({ run, skip, closed, onClosed, children }) {
-  const place = useRef(null);
+const ClosingLaptop = forwardRef(function ClosingLaptop({ closed, children }, place) {
   const shadow = useRef(null);
   const machine = useRef(null);
 
-  useEffect(() => leanToPointer(place.current, [shadow.current, machine.current]), []);
+  useEffect(() => leanToPointer(place.current, [shadow.current, machine.current]), [place]);
 
   return (
-    <div
-      ref={place}
-      className={`closing ${run ? 'is-running' : ''} ${skip ? 'is-skipped' : ''} ${closed ? 'is-closed' : ''}`}
-      onAnimationEnd={(event) => event.animationName === LAST_MOVE && onClosed()}
-    >
-      {/* The light goes from the blue of the last topic to the amber of the opening */}
-      <div className="closing-glow light-4" />
-      <div className="closing-glow is-amber light-0" />
+    <div ref={place} className={`closing ${closed ? 'is-closed' : ''}`}>
+      <div className="closing-glow light-0" />
       <div ref={shadow} className="closing-pose" aria-hidden="true">
         <div className="closing-shadow" />
       </div>
@@ -46,6 +37,9 @@ function ClosingLaptop({ run, skip, closed, onClosed, children }) {
                 <LastScreen />
               </div>
             </div>
+            <div className="glass">
+              <div className="glare" />
+            </div>
           </div>
         </div>
         <div className="closing-base" aria-hidden="true">
@@ -55,6 +49,6 @@ function ClosingLaptop({ run, skip, closed, onClosed, children }) {
       </div>
     </div>
   );
-}
+});
 
 export default ClosingLaptop;

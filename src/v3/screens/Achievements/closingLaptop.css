@@ -1,27 +1,75 @@
-/* Sliding in, turning and closing are one movement: they start together and stop
-   together. Each goes from 0 to 1 and has its own curve, further down. */
+/* How the laptop stands at each station. All values change together, with a transition,
+   whenever stations.js sets another station. */
 .closing {
-  --flow-time: 2.4s;
-  --flow-at: 0.1s;
-
-  --slid: 1;
-  --turned: 1;
+  --facing: 0deg; /* 0 shows the screen, 180 the back */
+  --shut: 0; /* 1: seen from above, for the stickers */
+  --lid: 0; /* 0 open, 1 closed */
+  --station-time: 1.4s;
+}
+.closing[data-station='education'] {
+  --facing: 22deg;
+  --lid: 0.55;
+}
+.closing[data-station='achievements'] {
+  --facing: var(--last-turn);
   --shut: 1;
+  --lid: 1;
+  --station-time: 2.4s;
 }
-@property --slid {
+/* Until it takes over from the laptop of the projects. Not hidden, so that Tab and screen
+   readers reach the stickers. */
+.closing:not([data-here]) {
+  opacity: 0;
+}
+
+/* Where it is and how large, set by stations.js. Not inherited: only .closing uses them. */
+@property --at-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --at-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --at-size {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+/* See decide() in stations.js */
+@property --held {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+/* How far away the eye is */
+@property --eye-at {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 1700px;
+}
+/* Its depth: the laptop of the projects gets smaller but not less deep */
+@property --deep {
   syntax: '<number>';
   inherits: true;
   initial-value: 1;
 }
-@property --turned {
-  syntax: '<number>';
+@property --facing {
+  syntax: '<angle>';
   inherits: true;
-  initial-value: 1;
+  initial-value: 0deg;
 }
 @property --shut {
   syntax: '<number>';
   inherits: true;
-  initial-value: 1;
+  initial-value: 0;
+}
+@property --lid {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
 /* Towards the pointer, see lean.js. Not inherited, so that only the laptop as a whole
    is worked out again while it leans, not every key and sticker. */
@@ -51,14 +99,16 @@
      visitor. The envelope next to it lies at the same angle, see letter.css. */
   --table-tilt: 36deg;
   --table-yaw: -27deg;
-  --first-turn: 8deg; /* how the projects left it */
   --last-turn: 185deg;
+  --open-size: 0.77; /* while it is open */
   --lid-edge: #c6dcff; /* the edge of the lid in the blue light, see laptop.css */
   position: relative;
   width: var(--laptop);
   max-width: 100%;
   aspect-ratio: 16 / 10.2;
-  perspective: max(1700px, var(--laptop) * 2.1);
+  --eye-at: max(1700px, var(--laptop) * 2.1);
+  perspective: var(--eye-at);
+  transform: translate(var(--at-x), calc(var(--at-y) + var(--held))) scale(var(--at-size));
 }
 
 /* The middle of the closed lid stays in the middle of .closing: the laptop turns
@@ -67,6 +117,7 @@
   --leaning: rotateX(calc(var(--lean-y) * var(--lean) * -0.75 * (1 - var(--away)) + var(--away) * var(--table-tilt)))
     rotateY(calc(var(--lean-x) * var(--lean) * (1 - var(--away))));
   --table-turn: calc(var(--away) * var(--table-yaw));
+  --now-size: calc(var(--open-size) + var(--shut) * (1 - var(--open-size)));
   position: absolute;
   left: 50%;
   bottom: 50%;
@@ -75,20 +126,27 @@
   margin-left: calc(var(--laptop) / -2);
   transform-style: preserve-3d;
   transform-origin: 50% 100%;
-  transform: translate(calc((1 - var(--slid)) * 64vw), calc((1 - var(--shut)) * var(--laptop) * 0.17))
-    scale(calc(0.77 + var(--shut) * 0.23))
+  transform: translateY(calc((1 - var(--shut)) * var(--laptop) * 0.17))
+    scale3d(var(--now-size), var(--now-size), var(--deep))
     var(--leaning)
     rotateX(calc(-9deg - var(--shut) * 55deg))
-    rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn)) + var(--table-turn)))
+    rotateY(calc(var(--facing) + var(--table-turn)))
     translateZ(calc(var(--laptop) * -0.32));
   pointer-events: none; /* only the stickers take the pointer */
 }
 .closing .lid {
   /* 1px up, so the lid and the base never cross */
-  transform: translateY(-1px) rotateX(calc(6deg - var(--shut) * 96deg));
+  transform: translateY(-1px) rotateX(calc(6deg - var(--lid) * 96deg));
 }
 .closing .lid-shadow {
-  opacity: calc(var(--shut) * 0.85);
+  opacity: calc(var(--lid) * 0.85);
+}
+/* Its folders have flown out */
+.closing .finder-item {
+  visibility: hidden;
+}
+.closing .glare {
+  opacity: 0.6;
 }
 .closing .base-tint .light-4 {
   opacity: 1;
@@ -153,7 +211,7 @@
   box-shadow: 0 0 calc(var(--laptop) * 0.05) calc(var(--laptop) * 0.015) #000;
   transform: rotateX(90deg);
   transform-origin: 50% 0;
-  opacity: 0.75;
+  opacity: calc(min(1, var(--lid) * 2) * 0.75); /* none while it is behind the folders */
 }
 
 /* ---- light behind it ---- */
@@ -161,7 +219,7 @@
   position: absolute;
   inset: -42% -34%;
   pointer-events: none;
-  opacity: calc(var(--slid) * (1 - var(--shut)) * 0.7 * (1 - var(--away)));
+  opacity: calc(var(--shut) * (1 - var(--away)));
   background: radial-gradient(
     closest-side,
     color-mix(in srgb, var(--a) 88%, transparent) 0,
@@ -172,25 +230,23 @@
     transparent
   );
 }
-.closing-glow.is-amber {
-  opacity: calc(var(--shut) * (1 - var(--away)));
-}
 
 /* ---- phones: it ends on its side, so the lid stands upright ---- */
 @media (max-width: 820px) {
   .closing {
     --laptop: min(122vw, 534px);
     --last-turn: 273deg;
+    --open-size: 0.6;
     --table-yaw: -17deg;
     width: calc(var(--laptop) * 0.6375);
     aspect-ratio: 10.2 / 16;
   }
   .closing-pose {
-    transform: translate(calc((1 - var(--slid)) * 96vw), calc((1 - var(--shut)) * var(--laptop) * 0.2))
-      scale(calc(0.6 + var(--shut) * 0.4))
+    transform: translateY(calc((1 - var(--shut)) * var(--laptop) * 0.2))
+      scale3d(var(--now-size), var(--now-size), var(--deep))
       var(--leaning)
       rotateX(calc(-9deg - var(--shut) * 67deg))
-      rotateY(calc(var(--first-turn) + var(--turned) * (var(--last-turn) - var(--first-turn)) + var(--table-turn)))
+      rotateY(calc(var(--facing) + var(--table-turn)))
       translateZ(calc(var(--laptop) * -0.32));
   }
   .closing-glow {
@@ -198,28 +254,21 @@
   }
 }
 
+/* The transition of `translate` in it is for Contact, where it is held a little above
+   the table until it is put down, see achievements.css. */
 @media (prefers-reduced-motion: no-preference) {
-  .closing {
-    animation:
-      laptop-slides var(--flow-time) var(--flow-at) cubic-bezier(0.12, 0.65, 0.25, 1),
-      laptop-turns var(--flow-time) var(--flow-at) cubic-bezier(0.5, 0.05, 0.35, 1),
-      laptop-shuts var(--flow-time) var(--flow-at) cubic-bezier(0.6, 0.05, 0.4, 1);
-    animation-fill-mode: backwards;
-    animation-play-state: paused;
-  }
-  .closing.is-running {
-    animation-play-state: running;
-  }
-  .closing.is-skipped {
-    animation: none;
-  }
-  @keyframes laptop-slides {
-    from { --slid: 0; }
-  }
-  @keyframes laptop-turns {
-    from { --turned: 0; }
-  }
-  @keyframes laptop-shuts {
-    from { --shut: 0; }
+  .closing:not([data-instant]) {
+    --slide: var(--station-time) cubic-bezier(0.3, 0.1, 0.2, 1);
+    --shutting: var(--station-time) cubic-bezier(0.6, 0.05, 0.4, 1);
+    transition:
+      --at-x var(--slide),
+      --at-y var(--slide),
+      --at-size var(--slide),
+      --eye-at var(--slide),
+      --deep var(--slide),
+      --facing var(--station-time) cubic-bezier(0.5, 0.05, 0.35, 1),
+      --shut var(--shutting),
+      --lid var(--shutting),
+      translate var(--lift, 0.35s ease-out);
   }
 }

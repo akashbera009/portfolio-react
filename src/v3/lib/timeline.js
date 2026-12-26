@@ -1,17 +1,20 @@
 // The scroll map of the laptop section. All distances are in screen heights.
 //
-// The opening comes first, then 12 steps (4 topics with 3 projects each).
+// The opening comes first, then 12 steps (4 topics with 3 projects each) and one
+// more for the own projects, whose folders come out of the laptop.
 // Every scroll position belongs to exactly one step, so there is never a
 // position where nothing is showing.
 
 export const PER_TOPIC = 3;
-export const STEPS = 12;
+export const STEPS = 13;
+export const OWN = 12; // the step of the own projects
+export const OWN_TOPIC = 4;
 const OPENING = 0.36;
 
 // Going down: the first step is longer because the laptop is still moving.
-export const FULL = Array.from({ length: STEPS }, (_, i) => (i ? 0.45 : 1));
+export const FULL = Array.from({ length: STEPS }, (_, i) => (i === OWN ? 0.9 : i ? 0.45 : 1));
 // Coming back up after the end has been seen: a shorter way to the top.
-export const QUICK = FULL.map((_, i) => (i ? 0.2 : 0.8));
+export const QUICK = FULL.map((_, i) => (i === OWN ? 0.4 : i ? 0.2 : 0.8));
 
 export const topicOf = (step) => (step < 0 ? -1 : Math.floor(step / PER_TOPIC));
 

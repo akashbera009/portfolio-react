@@ -11,14 +11,14 @@ Last updated: 2026-12-26
 |---|---|---|
 | 1. Opening | Name, buttons, laptop showing GitHub, LinkedIn and LeetCode | Text leaves, laptop moves to the centre |
 | 2. Projects | One laptop, 4 topics, 3 projects each | Laptop stays on screen, its content changes |
-| 3. Own projects | Four blue Mac folders; each opens into a window | Scrolls normally, no animation |
-| 4. Education | Three stacked cards: College, Class 12, Class 10 | Scrolls normally. The cards come in from the right once |
-| 5. Achievements | The laptop again, now with ten stickers on its lid | The laptop comes in, turns around and closes once. Then it leaves for the table in Contact |
+| 3. Own projects | Four blue Mac folders that come out of the laptop; each opens into a window | Laptop stays on screen, then steps back behind the folders |
+| 4. Education | Three stacked cards: College, Class 12, Class 10, and the half-closed laptop | Scrolls normally. The laptop comes over from the folders. The cards come in from the right once |
+| 5. Achievements | The laptop, now with ten stickers on its lid | The laptop comes over from Education, turns around and closes. Then it leaves for the table in Contact |
 | 6. Contact | The closed laptop on a table, a phone with Akash's hobbies, a letter to fill in, email and profile links | Past a set point the page finishes by itself: the laptop is put down, then the envelope opens. Back up, the same in reverse |
 
 ## Scroll map
 
-Sections 1 and 2 share one long scroll while the laptop stays on screen. Distances are in screen heights from the top: 1 means one full screen scrolled.
+Sections 1 to 3 share one long scroll while the laptop stays on screen. Distances are in screen heights from the top: 1 means one full screen scrolled.
 
 | From | Topic (colour) | Project | On the laptop |
 |---|---|---|---|
@@ -35,9 +35,10 @@ Sections 1 and 2 share one long scroll while the laptop stays on screen. Distanc
 | 4.96 | AI (blue) | Zuumm | Travel assistant |
 | 5.41 | | Noto | Note summary |
 | 5.86 | | Learning now | Tool-calling program |
-| 6.31 | | | Laptop scrolls away, own projects follow |
+| 6.31 | Own projects (blue) | | Terminal, then Finder with four folders, which fly out |
+| 7.21 | | | The folders scroll away, Education follows |
 
-There is always exactly one topic showing. A change of project plays to the end by itself, so stopping anywhere looks finished.
+There is always exactly one topic showing, and exactly one laptop from the opening to the end of the page. A change of project plays to the end by itself, so stopping anywhere looks finished.
 
 ## 1. Opening
 
@@ -90,21 +91,26 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 **Going back up**
 - Screens and terminal move in the opposite direction, and stories are shown already finished.
-- After reaching the end of the laptop part, the way back is shorter: 3.36 screens instead of 6.31, without terminals. The full length returns at the top of the page.
+- After reaching the end of the laptop part, the way back is shorter: 3.76 screens instead of 7.21, without terminals. The full length returns at the top of the page.
 - A "Top" button appears while scrolling up.
 
 ## 3. Own projects
 
-- **Things I built on my own time:** four blue folders like the ones on a Mac, straight in a row: Water saver, YuktiVerse, Meridian and Inventory management. Each has its own icon pressed into the front. Under it are its name, one line and a tag with a coloured dot (Live, In use, Code only). On phones they stand two by two, without the line.
+- **Coming in:** after the last AI project a terminal slides in on the laptop and types `cd ..`, then `open own-projects`. A Finder window with four small folders opens. After about half a second the folders fly out of the screen one after another and land in a row, while the laptop moves back behind them and gets darker, and its light gets weaker. About 3.5 seconds in all. It plays by itself.
+- **The laptop behind them:** its Finder window is empty now, because the folders have left it.
+- **Scrolling on quickly:** the terminal is skipped and the folders come out faster.
+- **Going back up:** the folders fly back into Finder first (0.7 seconds), then the last AI project returns. No terminal.
+- **Things I built on my own time:** four blue folders like the ones on a Mac, straight in a row: Water saver, YuktiVerse, Meridian and Inventory management. Each has its own icon pressed into the front. Under it are its name, one line and a tag with a coloured dot (Live, In use, Code only). On phones they stand two by two, without the line. On low windows they are smaller, so all four always fit.
 - **Pointing at a folder:** its front tips open, a small window peeks out, and the name gets a blue background, like a chosen file in Finder.
 - **Clicking a folder:** the small window slides up out of it, flies to the front and grows into a dark Mac window: picture, what it does, the hard part, tools and links. About 1 second in all. The page behind is dimmed and does not scroll.
 - **Closing:** the red button, Esc or a click outside sends the window back into its folder. The two grey buttons do nothing.
 - **Links** in the window open in a new tab and stay in view while its text scrolls. Meridian has no live link, because signed-out visitors would see an empty plan that looks far behind.
-- **Keyboard:** Tab goes to each folder, Enter or Space opens it. After closing, the same folder has the focus again.
+- **Keyboard:** Tab goes to each folder, Enter or Space opens it. If the folders are not out yet, the page goes there. After closing, the same folder has the focus again.
 
 ## 4. Education
 
 - **Where I studied:** three cards on top of each other: College in front, then Class 12, then Class 10. The cards behind still show their name, result and years.
+- **The laptop:** when the section is a little less than half on screen, the laptop leaves its place behind the folders, brightens, passes behind the text and stands below it, turned towards the cards, with its lid half closed. About 1.4 seconds. On phones it is small, between the text and the cards. It has no light of its own here. Scrolling back up takes it behind the folders again, faster if the visitor is already back at them.
 - **Shape:** the right edges line up, so the cards behind step in from the left only. Every card is tilted, with its top-left corner leaning away.
 - **Coming in:** when about a third of the stack is on screen, the cards slide in from the right and land on top of each other: Class 10, Class 12, then College, about 1.5 seconds in all. Then the grade bars rise. Scrolling only starts this; it does not control it. It plays once per page load.
 - **Clicking a card behind:** it lifts out and lands in front, the others move back.
@@ -119,8 +125,9 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 ## 5. Achievements
 
-- **What I picked up along the way:** the laptop from the projects comes back, turns around and closes. On its lid is one sticker per achievement: hackathons, a college fest, certificates, a test score and a paper.
-- **Coming in:** when half of the laptop's place is on screen, it slides in from the right as the visitor last saw it: open, with the last AI project on its screen and the blue light behind it. In the same movement it turns its back, which shows the stickers, and closes its lid, while the view moves above it. All of it starts and stops together, in about 2.5 seconds. The light goes from blue to the amber of the opening. Scrolling only starts this. It plays once per page load. Then the corner of the first sticker, AceHack 4.0, peels up.
+- **What I picked up along the way:** the laptop turns around and closes. On its lid is one sticker per achievement: hackathons, a college fest, certificates, a test score and a paper.
+- **Coming in:** when half of the laptop's place is on screen, it leaves its spot in Education. In one movement it goes to the right, turns its back, which shows the stickers, and closes its lid, while the view moves above it. All of it starts and stops together, in about 2.4 seconds. The amber light of the opening comes up behind it. Scrolling only starts this. Then the corner of the first sticker, AceHack 4.0, peels up.
+- **Going back up:** the same in reverse: it opens halfway, turns to the front and returns to its spot in Education. Turning around works at any moment.
 - **Resting the pointer on a sticker** (tapping it on phones): its corner peels up, and the text on the left shows the name, the result, a line about it and a link to the code if there is one. It stays until another sticker is chosen. Passing over a sticker on the way to another one changes nothing.
 - **Moving the mouse:** the laptop leans softly towards the pointer, up to 8 degrees sideways and 6 up or down. It starts as the lid closes. Not on touch screens or with reduced motion.
 - **Leaving:** scrolling on takes the closed laptop to the table in Contact, see there. Scrolling back up brings it back, and the stickers can be chosen again.
@@ -151,7 +158,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the laptop with the stickers is already closed and changes places with Contact without moving, the page never scrolls by itself, the hobbies on the phone do not change by themselves, and the letter is already out and changes to "On its way." without flying.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the folders are out as soon as own projects is reached, the laptop is at once in its place in each section, half closed in Education and closed from Achievements on, the page never scrolls by itself, the hobbies on the phone do not change by themselves, and the letter is already out and changes to "On its way." without flying.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -165,7 +172,11 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Own projects: text, order, tags, links | `data/moreWork.js` |
 | Own projects: pictures | `screens/MoreWork/Picture.jsx` |
 | Own projects: opening and closing speed | Top of `screens/MoreWork/MoreWork.jsx` |
-| Own projects: icons on the folders | `ICONS` in `screens/MoreWork/Folder.jsx` |
+| Own projects: icons on the folders | `screens/MoreWork/icons.js` |
+| Own projects: what the terminal types | `ownTerminal` in `data/moreWork.js` |
+| Own projects: how fast the folders come out, how dark and small the laptop behind them is | `OUT_SECONDS`, `BACK_SECONDS`, `DIMMED`, `backSize` in `screens/Showcase/engine.js` |
+| Own projects: path of each folder | `screens/Showcase/folders.js` |
+| Own projects: the Finder window | `components/Laptop/screens/Finder.jsx` |
 | Own projects: look of the folders and the window | `screens/MoreWork/moreWork.css` |
 | Education cards: text, grades, order, colour | `data/education.js` |
 | Education cards: tilt, coming in, size | `--tilt`, `--between`, `--card-height`, `card-in` in `screens/Education/education.css` |
@@ -175,7 +186,9 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Education cards: swapping | `SWAP` and `pick` in `screens/Education/CardStack.jsx` |
 | Achievements: text, links, order, size and place of the stickers | `data/achievements.js` |
 | Achievements: the drawings on the stickers | `screens/Achievements/Drawing.jsx` |
-| Achievements: speed of the laptop coming in (`--flow-time`) | Top of `screens/Achievements/closingLaptop.css` |
+| Laptop from own projects to Achievements: angle, how far closed, speed (`--station-time`) | Top of `screens/Achievements/closingLaptop.css` |
+| Laptop from own projects to Achievements: when it leaves for the next section | `lib/stationAt.js` |
+| Laptop in Education: size and place | `.education-laptop` in `screens/Education/education.css` |
 | Achievements: leaning towards the pointer | How far: `--lean` in `screens/Achievements/closingLaptop.css`. How quickly: `SPEED` in `lean.js` next to it |
 | Achievements: peeling, layout | `screens/Achievements/achievements.css` |
 | Scroll distances | `lib/timeline.js` |

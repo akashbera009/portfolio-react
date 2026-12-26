@@ -403,3 +403,53 @@
   stroke-width: 1.5;
   color: var(--topic);
 }
+
+/* ---- the own projects in Finder. The folders look like the ones in moreWork.css. ---- */
+.finder {
+  display: grid;
+  grid-template-rows: 2.8em minmax(0, 1fr);
+  color: #fff;
+  background: #232326;
+}
+.finder-items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: 1.6em;
+  padding: 0 2.4em 2em;
+}
+.finder-item {
+  font-size: 1.05em;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+.finder-folder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 0.8;
+  margin-bottom: 0.7em;
+  border-radius: 0.6em;
+  background: linear-gradient(#3d93cf 17%, #8ed3fb 17%, #62b9f0 48%, #469fdc);
+}
+.finder-folder::before {
+  /* the tab */
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 0.4em);
+  width: 40%;
+  height: 1em;
+  border-radius: 0.5em 0.5em 0 0;
+  background: #3d93cf;
+}
+.finder-folder svg {
+  width: 36%;
+  margin-top: 14%;
+  fill: none;
+  stroke: #2f82bd;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

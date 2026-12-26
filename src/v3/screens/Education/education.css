@@ -1,13 +1,12 @@
 .education {
   position: relative;
-  z-index: 3; /* above the light of the next section */
+  z-index: 5; /* the laptop passes behind the text and the cards, so no background either */
   overflow: clip; /* the cards come in from outside */
   display: grid;
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
   gap: 5vw;
   align-items: center;
   min-height: min(100vh, 1000px);
-  background: var(--ground);
   padding: clamp(56px, 8vw, 120px) var(--gutter);
 }
 .education-intro {
@@ -21,6 +20,13 @@
   margin-top: 18px;
   color: var(--soft);
   font-size: clamp(17px, 1.4vw, 20px);
+}
+
+/* The laptop stands here. The space is always kept, so nothing shifts. */
+.education-laptop {
+  width: min(100%, 460px, 62svh);
+  aspect-ratio: 16 / 10.2;
+  margin-top: clamp(24px, 4svh, 44px);
 }
 
 /* ---- the stack: each card behind shows its top strip. The right edges line up,
@@ -237,6 +243,10 @@
     min-height: 0;
     padding-bottom: 90px;
   }
+  .education-laptop {
+    width: min(62vw, 260px);
+    margin: 24px auto 0;
+  }
   .education-stack {
     --strip: 58px;
     --card-height: 400px;
@@ -252,7 +262,7 @@
    not touch the `transform` that holds each card's place. */
 @media (prefers-reduced-motion: no-preference) {
   .education-stack:not(.is-seen) .card {
-    visibility: hidden;
+    opacity: 0; /* not hidden, so that Tab reaches them */
   }
   .is-seen .card {
     animation: card-in 0.9s calc(var(--from-back) * var(--between)) cubic-bezier(0.16, 0.9, 0.3, 1) backwards;

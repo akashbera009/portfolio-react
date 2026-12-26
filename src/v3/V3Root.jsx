@@ -2,7 +2,6 @@
 // Self-contained: nothing here is imported by v1 or v2.
 import { useEffect, useRef } from 'react';
 import Showcase from './screens/Showcase/Showcase';
-import MoreWork from './screens/MoreWork/MoreWork';
 import Education from './screens/Education/Education';
 import Finale from './screens/Finale';
 import { loadSplitforms } from './screens/Contact/sendLetter';
@@ -10,6 +9,8 @@ import './v3Root.css';
 
 function V3Root() {
   const contact = useRef(null);
+  const showcase = useRef(null); // the laptop of the projects
+  const spot = useRef(null); // where the laptop is in Education
   useEffect(loadSplitforms, []);
   const goToContact = () => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,10 +19,9 @@ function V3Root() {
 
   return (
     <main className="v3">
-      <Showcase onContact={goToContact} />
-      <MoreWork />
-      <Education />
-      <Finale ref={contact} />
+      <Showcase ref={showcase} onContact={goToContact} />
+      <Education laptopSpot={spot} />
+      <Finale ref={contact} showcase={showcase} educationSpot={spot} />
     </main>
   );
 }

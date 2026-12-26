@@ -1,6 +1,7 @@
 // Each topic begins by running its own command on the laptop.
 import Icon from '../Icon/Icon';
 import { TitleBar } from './Window';
+import { ownTerminal } from '../../data/moreWork';
 import { topics } from '../../data/topics';
 
 const Boot = () => (
@@ -25,6 +26,19 @@ const Boot = () => (
         <Icon name={id} />
       </div>
     ))}
+    {/* Out of the last topic's folder and into the own projects */}
+    <div className="boot-topic topic-3">
+      <TitleBar title="terminal" />
+      <div className="boot-text">
+        {ownTerminal.commands.map((command, i) => (
+          <p key={command} className={i ? 'boot-prompt' : ''}>
+            <b>{i ? '~' : `~/${topics[topics.length - 1].id}`} $</b> <span data-command={command} />
+            {i > 0 && <i className="boot-cursor" />}
+          </p>
+        ))}
+      </div>
+      <Icon name="folder" />
+    </div>
   </div>
 );
 
