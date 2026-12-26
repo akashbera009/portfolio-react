@@ -1,89 +1,96 @@
 /* The letter stands in its envelope: back and flap behind it, front over its lower end.
-   The letter sets the height, so the button is always above the envelope. The envelope
-   has the metal of the laptop outside and the amber of the opening inside. */
+   The letter sets the height, so the button is always above the pocket. The envelope is
+   drawn in Envelope.jsx; everything here is as it stands open, and envelopeMoves.js moves it. */
 .mail-place {
-  --pocket: 220px; /* height of the envelope */
+  --pocket: calc(100cqw * 264 / 680); /* height of the envelope */
   position: relative;
-  perspective: 1700px;
-  perspective-origin: 50% 70%;
+  container-type: inline-size;
 }
 .mail {
   position: relative;
-  padding-bottom: 72px; /* from the end of the letter to the end of the envelope */
+  padding-bottom: 48px; /* from the end of the letter to the end of the envelope */
   perspective: 1400px;
   transform-origin: 50% calc(100% - var(--pocket) / 2); /* the middle of the envelope */
 }
 .mail-shadow {
   position: absolute;
-  inset: auto 4% -34px;
-  height: 90px;
+  inset: auto 4% -30px;
+  height: 80px;
   background: radial-gradient(closest-side, #000b, #0006 55%, transparent);
 }
 .envelope-back,
-.envelope-front,
-.envelope-flap {
+.envelope-front {
   position: absolute;
-  left: 0;
-  right: 0;
   bottom: 0;
+  left: 0;
+  width: 100%;
   height: var(--pocket);
-}
-.envelope-back {
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
-  border-radius: 8px;
-  background: linear-gradient(#ffb35c, #d9822b 60%);
-}
-.envelope-flap {
-  --inside: #f0993f;
-  --outside: #97989c;
-  z-index: 1;
-  bottom: var(--pocket);
-  height: 140px;
-  background: var(--inside);
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
-  transform-origin: 50% 100%;
 }
 .envelope-front {
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 -3px 5px #0004);
+  filter: drop-shadow(0 -2px 4px #0005);
 }
-.envelope-front::before {
-  content: '';
+.envelope-flap {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--pocket) - 1px);
+  left: 0;
+  width: 100%;
+  height: calc(100cqw * 112 / 680);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.envelope-flap > div {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
-  background: linear-gradient(168deg, #a3a4a8, #85868b 38%, #6a6b70);
-  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  backface-visibility: hidden;
 }
-.envelope-front::after {
-  /* as on the lid of the laptop */
-  content: 'AB' / '';
+.envelope-flap > .is-outside {
+  transform: rotateX(180deg);
+}
+.mail svg {
+  display: block;
+  overflow: visible;
+}
+
+/* On the table under the envelope while it leans on the stand. The --rest sizes come from
+   envelopeMoves.js. */
+.rest-shadow {
   position: absolute;
-  inset: auto 0 16px;
-  color: #4d4e53;
-  text-shadow: 0 1px 0 #ffffff40;
-  text-align: center;
-  font-size: 44px;
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1;
+  bottom: calc(var(--pocket) / 2);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(var(--rest-x, 0), calc(var(--rest-y, 0px) + var(--rest-width, 0px) * 0.196))
+    perspective(1700px) rotateX(-26deg) rotateY(28deg);
+  transform-style: preserve-3d;
+}
+.rest-shadow > div {
+  position: absolute;
+  top: 0;
+  left: calc(var(--rest-width) * -0.45);
+  width: calc(var(--rest-width) * 0.9);
+  height: calc(var(--rest-width) * 0.2);
+  border-radius: 6px;
+  background: #000c;
+  box-shadow: 0 0 calc(var(--rest-width) * 0.06) calc(var(--rest-width) * 0.02) #000c;
+  transform-origin: 0 0;
+  transform: translateZ(calc(var(--rest-width) * -0.176)) rotateX(90deg);
 }
 
 /* ---- the letter ---- */
 .letter {
   position: relative;
   z-index: 2;
-  width: 88%;
+  width: 80%;
   margin: 0 auto;
-  padding: 34px clamp(20px, 6%, 44px) calc(var(--pocket) - 60px);
+  padding: 24px 5.5cqw calc(var(--pocket) - 46px);
   border-radius: 4px;
   background: #f7f7f8;
   box-shadow: 0 10px 26px #0007;
   color: var(--ink);
-  font-size: clamp(19px, 1.7vw, 24px);
+  font-size: clamp(16px, 3.5cqw, 23px);
   font-weight: 500;
   line-height: 1.75;
   rotate: -1.6deg;
@@ -114,7 +121,7 @@
   .letter p > input {
     field-sizing: content;
     width: auto;
-    min-width: 7em;
+    min-width: 6.5em;
   }
 }
 .letter p > input:focus {
@@ -150,12 +157,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 .letter button {
   flex: none;
-  min-height: 50px;
-  padding: 0 26px;
+  min-height: 48px;
+  padding: 0 24px;
   border-radius: 8px;
   background: var(--amber);
   color: var(--ink);
@@ -203,130 +210,13 @@
 }
 
 @media (max-width: 820px) {
-  .mail-place {
-    --pocket: 190px;
-  }
-  .envelope-flap {
-    height: 116px;
-  }
-  .letter {
-    padding-top: 26px;
+  .rest-shadow,
+  .envelope-print {
+    display: none;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Lying closed on the table, seen as flat as the laptop */
-  .mail-place:not(.is-open, .is-leaving) .mail,
-  .is-sent .mail {
-    translate: 0 26px;
-    scale: 0.66;
-    transform: rotateX(63deg) rotateZ(-9deg);
-  }
-  .mail-place:not(.is-open, .is-leaving) .mail-shadow,
-  .is-sent .mail-shadow {
-    transform: translateY(-60px) scale(0.6, 0.8);
-    opacity: 0; /* the envelope has its own thin one while it lies there */
-  }
-  .mail-place:not(.is-open, .is-leaving) .envelope-back,
-  .is-sent .envelope-back {
-    box-shadow: 0 3px 5px #000c, 0 10px 14px #0009;
-  }
-  .mail-place:not(.is-open, .is-leaving) .envelope-flap,
-  .is-sent .envelope-flap {
-    z-index: 4;
-    background: var(--outside);
-    transform: rotateX(180deg);
-  }
-  .mail-place:not(.is-open, .is-leaving) .letter,
-  .is-sent .letter {
-    transform: translateY(60px) scale(0.9, 0.3);
-    rotate: 0deg;
-  }
-  /* Back: the letter slides in, the flap closes, the envelope is laid down. The colour
-     and layer of the flap change when it stands on its edge. */
-  .mail {
-    --turn: cubic-bezier(0.45, 0.05, 0.25, 1);
-    transition: translate 0.42s 0.42s, scale 0.42s 0.42s, transform 0.42s 0.42s;
-  }
-  .mail-shadow {
-    transition: transform 0.42s 0.42s, opacity 0.42s 0.42s;
-  }
-  .envelope-back {
-    box-shadow: 0 3px 5px #0000, 0 10px 14px #0000;
-    transition: box-shadow 0.3s 0.6s;
-  }
-  .is-open .envelope-back {
-    transition: box-shadow 0.35s 0.45s;
-  }
-  .envelope-flap {
-    transition: transform 0.26s 0.28s linear, z-index 0s 0.41s, background 0s 0.41s;
-  }
-  .letter {
-    transition: transform 0.36s cubic-bezier(0.5, 0, 0.3, 1), rotate 0.36s;
-  }
-  /* Out: the laptop lands, a short rest, the envelope is lifted, turned to the visitor
-     and opened, and the letter rises */
-  .is-open .mail {
-    transition:
-      translate 0.7s 0.45s cubic-bezier(0.3, 1.9, 0.5, 1),
-      scale 0.75s 0.45s var(--turn),
-      transform 0.65s 0.6s var(--turn);
-  }
-  .is-open .mail-shadow {
-    transition: transform 0.7s 0.45s var(--turn), opacity 0.7s 0.45s;
-  }
-  .is-open .envelope-flap {
-    transition: transform 0.36s 1.15s linear, z-index 0s 1.33s, background 0s 1.33s;
-  }
-  .is-open .letter {
-    transition:
-      transform 0.85s 1.45s cubic-bezier(0.2, 0.9, 0.3, 1.06),
-      rotate 0.6s 1.45s;
-  }
-  /* Sent and out of sight: laid on the table again at once, for "Write another" */
-  .is-sent :is(.mail, .mail-shadow, .envelope-back, .envelope-flap, .letter) {
-    transition: none;
-  }
-  /* In: the letter slides down, the flap comes over, the envelope flies off */
-  .is-leaving .mail {
-    animation: mail-flies 0.8s 1.25s cubic-bezier(0.6, -0.2, 0.8, 0.5) forwards;
-  }
-  .is-leaving .mail-shadow {
-    animation: shadow-goes 0.4s 1.4s forwards;
-  }
-  .is-leaving .letter {
-    animation: letter-tucks 0.75s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-  }
-  .is-leaving .envelope-flap {
-    animation: flap-shuts 0.4s 0.75s linear forwards;
-  }
-  @keyframes shadow-goes {
-    to { opacity: 0; }
-  }
-  @keyframes letter-tucks {
-    30% { transform: translateY(-14px); }
-    to {
-      transform: translateY(60px) scale(0.9, 0.3);
-      rotate: 0deg;
-    }
-  }
-  @keyframes flap-shuts {
-    49.9% {
-      z-index: 1;
-      background: var(--inside);
-    }
-    50% {
-      z-index: 4;
-      background: var(--outside);
-      transform: rotateX(90deg);
-    }
-    to {
-      z-index: 4;
-      background: var(--outside);
-      transform: rotateX(180deg);
-    }
-  }
-  @keyframes mail-flies {
-    to { transform: translate(110vw, -240px) rotate(14deg); }
+@media (prefers-reduced-motion: reduce) {
+  .rest-shadow {
+    display: none; /* the envelope is already open */
   }
 }

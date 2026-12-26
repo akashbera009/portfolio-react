@@ -8,6 +8,16 @@ Design B, picked by Akash on 2026-12-26 from a demo with three designs. Approved
 
 Akash found cardboard and paper off next to the Mac. His idea: the closed laptop from Achievements travels down to a table at the lower left, and the envelope lies on that table, is picked up and opens. The envelope is now in the laptop's grey with amber inside, "AB" on its front and no stamp. The laptop being put down starts the envelope, and past a set scroll point the scene finishes by itself, in both directions. Where the text below says otherwise, this and `src/v3/FEATURES.md` count.
 
+## Changed again: a black envelope and a phone on a stand
+
+Approved by Akash on 2026-12-26 after local demos. This replaces the grey envelope.
+
+- **Envelope:** black, with a wide flap with round corners, thin amber lines inside, and his name, role and email printed on it. From a picture he sent. The other options were slate with a pointed flap, and slate with a lining in the topic colours.
+- **Phone stand, his idea:** behind the laptop's back right corner, so the lid covers part of its foot. The envelope first stands on the table and leans against it, with its top-right corner furthest in. The first version had the stand between laptop and letter with the envelope in its hooks; he moved it.
+- **On the phone:** his hobbies, one at a time. The other option was GitHub, LinkedIn and LeetCode, but those are already in the opening and in the links under the email address.
+- **Moves:** played from a script (`envelopeMoves.js`) and no longer from CSS, because the way from the stand to the letter depends on the window size, and it has to turn around halfway.
+- **Phones:** the letter comes before the table, so the envelope still lies in its own place there and opens when seen.
+
 ## What a visitor sees
 
 - **Left:** "Have something to build?", one line, the email address, and links to GitHub, LinkedIn and LeetCode.

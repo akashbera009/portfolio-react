@@ -14,7 +14,7 @@ Last updated: 2026-12-26
 | 3. Own projects | Four blue Mac folders; each opens into a window | Scrolls normally, no animation |
 | 4. Education | Three stacked cards: College, Class 12, Class 10 | Scrolls normally. The cards come in from the right once |
 | 5. Achievements | The laptop again, now with ten stickers on its lid | The laptop comes in, turns around and closes once. Then it leaves for the table in Contact |
-| 6. Contact | The closed laptop on a table, a letter to fill in, email and profile links | Past a set point the page finishes by itself: the laptop is put down, then the envelope opens. Back up, the same in reverse |
+| 6. Contact | The closed laptop on a table, a phone with Akash's hobbies, a letter to fill in, email and profile links | Past a set point the page finishes by itself: the laptop is put down, then the envelope opens. Back up, the same in reverse |
 
 ## Scroll map
 
@@ -130,18 +130,19 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 ## 6. Contact
 
-- **Have something to build?:** a table fills the lower part of the section. On the left the closed laptop with its stickers lies flat on it, seen from low above the table with one front corner towards the visitor, below the title, the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab. On the right a letter stands in an open envelope. The envelope has the metal of the laptop outside, with the same "AB", and amber inside. The blanks of the letter are the form: name, what it is about, email address.
+- **Have something to build?:** a table fills the lower part of the section. On the left the closed laptop with its stickers lies flat on it, seen from low above the table with one front corner towards the visitor, below the title, the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab. On the right a letter stands in an open envelope. The envelope is black, with thin amber lines inside, and Akash's name, role and email address are printed on it. The blanks of the letter are the form: name, what it is about, email address.
 - **The laptop arrives:** it follows the scroll position at first. After 30% of the way the page goes on to the end by itself, in about 1 second: the laptop sinks, gets smaller and goes to the left, and the table comes up under it. The amber light goes out on the way. The title and links become visible at the end, once the laptop has passed. Then the laptop is put down on the table.
-- **The envelope opens:** until then it lies flat and closed on the table. The laptop being put down starts it: a short rest, then it is lifted, turned to the visitor and opened, and the letter rises out of it, in about 2 seconds. Clicking it or reaching it with Tab opens it too.
-- **Scrolling back up** plays the same backwards. After about 100 pixels (more on low windows, where the title has to stay in reach) the letter goes back in, the envelope closes and is laid down, and the page returns to Achievements by itself with the laptop. What was written in the letter is kept.
+- **The phone on the stand:** it stands behind the back right corner of the laptop, which covers part of its foot. It is dark at first and lights up when the envelope is picked up. It shows Akash's hobbies one at a time, 3.2 seconds each: origami, photography, competitive coding. Clicking one opens Instagram or LeetCode in a new tab. Pointing at the phone holds the one showing.
+- **The envelope opens:** until then it stands closed on the table, leaning against the phone stand with its top-right corner furthest in. The laptop being put down starts it: a short rest, then it is lifted, comes over to the right, turns to the visitor and opens, and the letter rises out of it, in under 3 seconds. Clicking it or reaching it with Tab opens it too.
+- **Scrolling back up** plays the same backwards. After about 100 pixels (more on low windows, where the title has to stay in reach) the letter goes back in, the envelope closes and leans on the stand again, the phone goes dark, and the page returns to Achievements by itself with the laptop. What was written in the letter is kept.
 - **The visitor stays in charge:** scrolling the other way turns it around at any moment. Left in the middle, it finishes in the last direction after 0.7 seconds. The menu and links are not affected.
 - **Going straight to Contact:** if the visitor never saw the laptop close, it is already closed.
-- **Sending:** the button says "Sending" until the letter is accepted. Then the letter slides into the envelope, the flap closes and the envelope flies off to the right, in about 2 seconds. If the envelope is below the screen, as on phones, the page scrolls to it. "On its way." and "Write another" take its place. "Write another" picks up a new envelope from the table.
+- **Sending:** the button says "Sending" until the letter is accepted. Then the letter slides into the envelope, the flap closes and the envelope flies off to the right, in about 2 seconds. If the envelope is below the screen, as on phones, the page scrolls to it. "On its way." and "Write another" take its place. "Write another" picks up a new envelope from the stand.
 - **Not sent:** the letter stays with everything in it, the reason is next to the button, and a link opens a mail app with the same text. This also happens after 15 seconds without an answer.
 - **Something missing:** the first blank that is empty or wrong gets the focus and a red line, and a short text says what is needed.
 - **Where letters go:** splitforms keeps them in Akash's dashboard and emails them to him. Replying to that email answers the visitor. A small "Powered by splitforms" line is under the envelope.
-- **Phones:** title and links, the letter, then the laptop. There is text between its two places, so the laptop leaves with the page and slides onto the table from the left. The envelope opens when it comes into view, and is closed again once it is below the screen. The page never scrolls by itself there, except to show a letter that is being sent.
-- **Keyboard:** Tab goes through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
+- **Phones:** title and links, the letter, then the laptop with the phone stand behind its corner. The envelope lies closed in its own place first, not on the stand. There is text between its two places, so the laptop leaves with the page and slides onto the table from the left. The envelope opens when it comes into view, and is closed again once it is below the screen. The page never scrolls by itself there, except to show a letter that is being sent.
+- **Keyboard:** Tab goes to each hobby, which then shows on the phone, and on through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
 
 ## Everywhere
 
@@ -150,7 +151,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the laptop with the stickers is already closed and changes places with Contact without moving, the page never scrolls by itself, and the letter is already out and changes to "On its way." without flying.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the laptop with the stickers is already closed and changes places with Contact without moving, the page never scrolls by itself, the hobbies on the phone do not change by themselves, and the letter is already out and changes to "On its way." without flying.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -187,13 +188,16 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Laptop body, screen glare, light on the metal | `components/Laptop/laptop.css` |
 | Phone apps | `components/Laptop/Phone.jsx` |
 | Education cards: beam of light | `.education-glow` in `screens/Education/education.css` |
-| Contact: splitforms key, title and line | `data/contact.js` |
+| Contact: splitforms key, title and line, print on the envelope | `data/contact.js` |
+| Contact: hobbies, their links and colours | `data/hobbies.js`, drawings in `screens/Contact/HobbyDrawing.jsx` |
+| Contact: the stand and the phone | `screens/Contact/phoneStand.css`. Their place, and where the envelope leans: `.stand` and `.envelope-spot` in `contact.css` |
+| Contact: look of the envelope | `screens/Contact/Envelope.jsx` |
+| Contact: moves and speed of the envelope | `screens/Contact/envelopeMoves.js` |
 | Contact: where the page starts to finish by itself, and how fast | Top of `screens/Achievements/glide.js`, `BACK` in `travel.js` next to it |
 | Contact: path and speed of the laptop | `place` and `SPEED` in `screens/Achievements/travel.js` |
 | Contact: the laptop's place and size on the table, the table | `.contact-laptop`, `.contact-table` in `screens/Contact/contact.css` |
 | Contact: angle of the laptop on the table | `--table-tilt` (how flat) and `--table-yaw` (how far turned) in `screens/Achievements/closingLaptop.css` |
-| Contact: envelope and its movements | `screens/Contact/letter.css` |
 | Contact: text of the letter and its messages | `screens/Contact/Letter.jsx` |
 | Contact: how a letter is sent | `screens/Contact/sendLetter.js` |
-| Contact: look and movement of the letter and envelope | `screens/Contact/letter.css` |
+| Contact: look of the letter | `screens/Contact/letter.css` |
 | Colours of text and light | `v3Root.css` |

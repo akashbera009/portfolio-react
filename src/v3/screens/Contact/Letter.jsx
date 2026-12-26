@@ -1,13 +1,15 @@
-// A letter whose blanks are the form. Its envelope lies flat on the table; once the laptop
-// is put down next to it, it is picked up and opened, and the letter rises out of it. The letter goes back in and
-// flies off only after it was really sent. The moves are in letter.css.
-import { useEffect, useRef, useState } from 'react';
+// A letter whose blanks are the form. Its envelope leans on the phone stand; once the laptop
+// is put down next to it, it is picked up and opened, and the letter rises out of it. The
+// letter goes back in and flies off only after it was really sent. The moves are in
+// envelopeMoves.js.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { formKey } from '../../data/contact';
 import { profile } from '../../data/profile';
+import { EnvelopeBack, EnvelopeFlap, EnvelopeFront } from './Envelope';
+import { moveEnvelope } from './envelopeMoves';
 import { sendLetter } from './sendLetter';
 import './letter.css';
 
-const isStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isEmail = (text) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
 
 // In the order they are in the letter
@@ -31,12 +33,17 @@ function mailTo({ name, message }) {
   return `mailto:${profile.email}?subject=${subject}&body=${body}`;
 }
 
-// placed: whether the laptop is on the table, or null when it does not wait for that
-function Letter({ placed }) {
-  const lying = useRef(null); // where the envelope lies on the table
+// placed: whether the laptop is on the table, or null when it does not wait for that.
+// open: whether the envelope is picked up and opened. spot: where it leans on the stand.
+function Letter({ placed, open, setOpen, spot }) {
+  const place = useRef(null);
+  const mail = useRef(null);
+  const lying = useRef(null); // the shadow under the envelope
+  const restShadow = useRef(null); // the same while it leans on the stand
+  const flap = useRef(null);
   const paper = useRef(null);
   const again = useRef(null);
-  const [open, setOpen] = useState(false); // picked up from the table and opened
+  const moves = useRef(null); // see envelopeMoves.js. None with reduced motion
   const [step, setStep] = useState('writing'); // then 'sending', 'leaving' and 'sent'
   const [wrong, setWrong] = useState(null); // the blank that needs attention
   const [unsent, setUnsent] = useState(null); // why it was not sent, and a link to email it
@@ -44,26 +51,56 @@ function Letter({ placed }) {
   // It opens when the laptop is put down next to it, and closes when that is lifted again
   useEffect(() => {
     if (placed !== null) setOpen(placed);
-  }, [placed]);
+  }, [placed, setOpen]);
 
   // On phones the laptop comes after the letter: there it opens when it is seen, and is
   // closed again once all of it is below the screen
   useEffect(() => {
     if (placed !== null) return;
-    const place = lying.current.parentElement;
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ target, isIntersecting, intersectionRatio, boundingClientRect }) => {
           if (target === lying.current && intersectionRatio >= 0.5) setOpen(true);
           const below = boundingClientRect.top > window.innerHeight / 2;
-          if (target === place && !isIntersecting && below) setOpen(false);
+          if (target === place.current && !isIntersecting && below) setOpen(false);
         }),
       { threshold: [0, 0.5] }
     );
     observer.observe(lying.current);
-    observer.observe(place);
+    observer.observe(place.current);
     return () => observer.disconnect();
-  }, [placed]);
+  }, [placed, setOpen]);
+
+  useLayoutEffect(() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const parts = {
+      mail: mail.current,
+      shadow: lying.current,
+      restShadow: restShadow.current,
+      flap: flap.current,
+      letter: paper.current,
+    };
+    function begin() {
+      moves.current?.stop();
+      moves.current = still.matches ? null : moveEnvelope(place.current, parts, spot.current);
+    }
+    begin();
+    const sizes = new ResizeObserver(() => moves.current?.measure());
+    [place.current, spot.current.closest('.contact')].forEach((element) => sizes.observe(element));
+    still.addEventListener('change', begin);
+    return () => {
+      sizes.disconnect();
+      still.removeEventListener('change', begin);
+      moves.current?.stop();
+      moves.current = null;
+    };
+  }, [spot]);
+
+  // Sent and out of sight, a new one leans on the stand at once, for "Write another"
+  useEffect(() => {
+    if (step === 'sent') moves.current?.jump(false);
+    else moves.current?.play(open);
+  }, [open, step]);
 
   useEffect(() => {
     if (step !== 'sent') return;
@@ -89,13 +126,18 @@ function Letter({ placed }) {
     setStep('sending');
     try {
       await sendLetter(form);
-      setStep(isStill() ? 'sent' : 'leaving');
-      // On phones the envelope can be below the screen. If it is in view nothing scrolls.
-      if (!isStill()) lying.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } catch (error) {
       setUnsent({ reason: error.message, email: mailTo(letter) });
       setStep('writing');
+      return;
     }
+    if (moves.current) {
+      setStep('leaving');
+      // On phones the envelope can be below the screen. If it is in view nothing scrolls.
+      lying.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      await moves.current.leave().catch(() => {}); // stopped halfway: it was sent all the same
+    }
+    setStep('sent');
   }
 
   function writeAnother() {
@@ -115,17 +157,18 @@ function Letter({ placed }) {
 
   return (
     <div
-      className={`mail-place is-${step} ${open ? 'is-open' : ''}`}
+      ref={place}
+      className={`mail-place is-${step}`}
       onFocus={() => setOpen(true)}
       onClick={() => setOpen(true)}
     >
       <div ref={lying} className="mail-shadow" />
-      <div
-        className="mail"
-        onAnimationEnd={(event) => event.animationName === 'mail-flies' && setStep('sent')}
-      >
-        <div className="envelope-back" />
-        <div className="envelope-flap" />
+      <div className="rest-shadow">
+        <div ref={restShadow} />
+      </div>
+      <div ref={mail} className="mail">
+        <EnvelopeBack />
+        <EnvelopeFlap ref={flap} />
         <form ref={paper} className="letter" onSubmit={send} noValidate>
           <p>Hi Akash,</p>
           <p>
@@ -181,7 +224,7 @@ function Letter({ placed }) {
             </p>
           </div>
         </form>
-        <div className="envelope-front" />
+        <EnvelopeFront />
       </div>
       <div className="mail-sent" role="status">
         {step === 'sent' && (

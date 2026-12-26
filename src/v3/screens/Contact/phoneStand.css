@@ -1,0 +1,198 @@
+/* A stand bent out of one metal sheet, with a phone in it. --u is a millimetre. The
+   middle of its foot is at 0, 0; up is negative and forward is +Z. It is seen from the
+   same height as the laptop on the table (closingLaptop.css). */
+.stand {
+  --u: 0.344cqw; /* of the laptop's place, see contact.css */
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: perspective(1700px) rotateX(-26deg) rotateY(-24deg);
+}
+.stand,
+.stand-lean {
+  transform-style: preserve-3d;
+}
+.stand :is(div, ul, li) {
+  position: absolute;
+}
+
+/* ---- the sheet: foot, riser, plate, and the two hooks that hold the phone ---- */
+.stand-ground,
+.stand-base {
+  top: 0;
+  left: calc(var(--u) * -42);
+  width: calc(var(--u) * 84);
+  height: calc(var(--u) * 114);
+  border-radius: 0 0 calc(var(--u) * 9) calc(var(--u) * 9);
+  transform-origin: 0 0;
+}
+.stand-ground {
+  background: #000a;
+  box-shadow: 0 0 calc(var(--u) * 14) calc(var(--u) * 4) #000a;
+  opacity: 0.7;
+  transform: translate3d(0, 1px, calc(var(--u) * -54)) rotateX(90deg);
+}
+.stand-base {
+  background: #55555b;
+  transform: translate3d(0, calc(var(--u) * var(--up) * -1), calc(var(--u) * -54)) rotateX(90deg);
+}
+.stand-base:has(+ .stand-riser) {
+  background: linear-gradient(115deg, #29292c, #3b3b40 55%, #303034); /* the upper side */
+}
+.stand-riser {
+  top: 0;
+  left: calc(var(--u) * -42);
+  width: calc(var(--u) * 84);
+  height: calc(var(--u) * 110.5);
+  border-radius: calc(var(--u) * 4) calc(var(--u) * 4) 0 0;
+  background: linear-gradient(100deg, #1b1b1e, #36363b 70%, #48484e);
+  box-shadow: inset 0 0 0 1px #5e5e65;
+  transform-origin: 50% 0;
+  transform: translate3d(0, calc(var(--u) * -103.4), calc(var(--u) * -14.9)) rotateX(-20.7deg);
+  /* all but the opening for the cable */
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 58% no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 22% no-repeat,
+    linear-gradient(#000 0 0) 0 0 / 24% 100% no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / 24% 100% no-repeat;
+}
+.stand-lean {
+  width: 0;
+  height: 0;
+  transform: translate3d(0, calc(var(--u) * -20), calc(var(--u) * 24)) rotateX(25deg);
+}
+.stand-plate {
+  bottom: 0;
+  left: calc(var(--u) * -40);
+  width: calc(var(--u) * 80);
+  height: calc(var(--u) * 92);
+  border-radius: calc(var(--u) * 3);
+  background: linear-gradient(90deg, #1c1c1f, #434349);
+}
+.stand-shelf {
+  top: 0;
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 14);
+  background: #1a1a1c;
+  transform-origin: 0 0;
+  transform: rotateX(90deg);
+}
+.stand-hook {
+  bottom: 0;
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 17);
+  border-radius: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 2) calc(var(--u) * 2);
+  background: linear-gradient(160deg, #4a4a50, #29292c 70%);
+  transform: translateZ(calc(var(--u) * 14));
+}
+.stand .is-left { left: calc(var(--u) * -35); }
+.stand .is-right { left: calc(var(--u) * 13); }
+
+/* ---- the phone ---- */
+.hobby-phone {
+  bottom: 0;
+  left: calc(var(--u) * -35.5);
+  width: calc(var(--u) * 71);
+  height: calc(var(--u) * 147);
+  border-radius: calc(var(--u) * 11);
+  background: #6f7076;
+  transform: translateZ(calc(var(--u) * var(--out)));
+}
+.hobby-phone.is-front {
+  --out: 9;
+  background: #050506;
+  box-shadow: inset 0 0 0 1px #8e8f96;
+}
+.hobbies,
+.hobby-dark {
+  inset: calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 8.5);
+  overflow: hidden;
+}
+.hobbies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hobbies li {
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+.hobbies .is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hobbies a {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: calc(var(--u) * 11) calc(var(--u) * 3) calc(var(--u) * 19);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+.hobbies a:focus-visible {
+  outline-offset: -5px;
+  border-radius: calc(var(--u) * 8.5);
+}
+.hobbies span {
+  font-size: min(12px, var(--u) * 7.5);
+  font-weight: 550;
+  line-height: 1.2;
+}
+.hobbies svg {
+  width: 86%;
+  margin: auto;
+}
+.hobbies b {
+  display: grid;
+  place-content: center;
+  min-height: 2.24em; /* two lines, so the drawings stay at one height */
+  font-size: min(15px, var(--u) * 8.8);
+  font-weight: 800;
+  font-stretch: 106%;
+  line-height: 1.12;
+}
+.hobby-dots {
+  inset: auto 0 calc(var(--u) * 7.5);
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  pointer-events: none;
+}
+.hobby-dots i {
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  border-radius: 50%;
+  background: #1c1a1955;
+}
+.hobby-dots .is-shown {
+  background: var(--ink);
+}
+.hobby-notch {
+  top: calc(var(--u) * 2.5);
+  left: 32%;
+  width: 36%;
+  height: calc(var(--u) * 5.5);
+  border-radius: 0 0 calc(var(--u) * 3) calc(var(--u) * 3);
+  background: #050506;
+}
+.hobby-dark {
+  background: #000;
+  opacity: 0.82;
+  pointer-events: none;
+}
+.stand.is-lit .hobby-dark,
+.stand:focus-within .hobby-dark {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-dark {
+    transition: opacity 0.3s;
+  }
+  .stand.is-lit .hobby-dark {
+    transition: opacity 0.45s 0.65s; /* as the envelope leaves */
+  }
+}

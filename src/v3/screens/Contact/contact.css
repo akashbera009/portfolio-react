@@ -24,6 +24,20 @@
   width: min(100%, 490px);
   aspect-ratio: 16 / 7.6;
   left: 18px; /* its front corner reaches out to the left */
+  container-type: inline-size; /* the stand and the envelope follow its size */
+}
+/* Behind the back right corner of the laptop, which is drawn above this section */
+.contact-laptop .stand {
+  left: 111.7%;
+  top: 32.7%;
+}
+/* The middle of the envelope while it leans on the stand, see envelopeMoves.js */
+.envelope-spot {
+  position: absolute;
+  left: 106%;
+  top: 37.5%;
+  width: 54.6%;
+  height: 0;
 }
 
 .contact-text {
@@ -68,8 +82,8 @@
   position: relative;
   grid-area: 1 / 2 / span 2;
   align-self: center;
-  width: min(100%, 680px);
-  justify-self: center;
+  width: min(100%, 41.5vw, 680px); /* leaves room for the stand */
+  justify-self: end;
 }
 .contact-powered {
   margin-top: 18px;
@@ -90,15 +104,26 @@
   }
   .contact-letter {
     grid-area: auto;
+    justify-self: center;
+    width: min(100%, 680px);
+  }
+  .envelope-spot {
+    display: none; /* the letter is above the table: it lies in its own place */
   }
   .contact-laptop {
     order: 1; /* in front of the envelope */
     justify-self: start;
     width: min(40%, 190px);
     aspect-ratio: 1 / 1.15;
+    margin-top: max(84px, 14vw); /* the phone is taller than the laptop there */
+  }
+  .contact-laptop .stand {
+    --u: 0.76cqw;
+    left: 146%;
+    top: 42%;
   }
   .contact-table {
     inset: auto 0 0;
-    height: 430px;
+    height: max(500px, 70vw);
   }
 }
