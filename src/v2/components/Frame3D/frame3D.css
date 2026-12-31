@@ -1,0 +1,69 @@
+/* Frame3D — 3:4 tilted-card image frame. */
+
+.frame3d-perspective {
+  --frame3d-accent: var(--v2-blue);
+  width: 100%;
+  max-width: 360px;
+  perspective: 1500px;
+  display: flex;
+  justify-content: center;
+}
+
+.frame3d-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--v2-bg-btn-dark-1), var(--v2-bg));
+  border: 1px solid var(--v2-border);
+  transform: rotateY(-8deg) rotateX(3deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    -22px 28px 40px -18px var(--v2-shadow-60),
+    14px 18px 60px -20px var(--frame3d-accent),
+    inset 0 1px 0 var(--v2-border);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.frame3d-card:hover {
+  transform: rotateY(-4deg) rotateX(1deg) translateY(-4px);
+  box-shadow:
+    -26px 34px 50px -18px var(--v2-shadow-65),
+    20px 22px 80px -20px var(--frame3d-accent),
+    inset 0 1px 0 var(--v2-border-medium);
+}
+
+.frame3d-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Glassy inner highlight overlay — gives the polished print feel */
+.frame3d-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--v2-border-medium) 0%,
+    rgba(255,255,255,0.02) 30%,
+    transparent 60%
+  );
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .frame3d-perspective {
+    max-width: 260px;
+  }
+  .frame3d-card {
+    transform: rotateY(-4deg) rotateX(2deg);
+  }
+  .frame3d-card:hover {
+    transform: rotateY(-2deg) rotateX(1deg) translateY(-2px);
+  }
+}

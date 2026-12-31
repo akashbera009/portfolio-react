@@ -1,0 +1,88 @@
+{
+  "slug": "ytpocket",
+  "name": "YTPocket",
+  "kind": "personal",
+  "tagline": "A personal Android app that keeps web video playing in a small floating window or with the screen off.",
+  "domain": "Mobile / media playback",
+  "status": "active",
+  "role": "Sole committer, working with an AI coding assistant; tested on an emulator and a phone",
+  "period": {
+    "firstCommit": "2026-09-21",
+    "lastCommit": "2026-11-19"
+  },
+  "evidence": {
+    "commits": 16,
+    "byRepo": {
+      "YTPocket": 16
+    },
+    "note": "21 commits in total, 16 without merges. 15 of the 16 credit an AI assistant as co-author. For personal use; not published."
+  },
+  "stack": [
+    "React Native",
+    "TypeScript",
+    "Kotlin",
+    "Android WebView",
+    "patch-package"
+  ],
+  "contributions": [
+    {
+      "title": "Playback with the screen off",
+      "what": "Audio carries on after the display sleeps.",
+      "howItWorks": "A foreground service and wake lock keep the app alive, and a small patch to the WebView library stops the browser engine suspending the video while something is playing.",
+      "skills": [
+        "Android services",
+        "Kotlin",
+        "patching a native library"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Video-only floating window",
+      "what": "Picture-in-Picture shows just the video, in the video's own shape.",
+      "howItWorks": "Android captures the whole screen, so the app tells the page to hide everything except the video and restores it afterwards.",
+      "skills": [
+        "Picture-in-Picture",
+        "native to JavaScript events",
+        "CSS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Native playback bridge",
+      "what": "Keeps the page, the React Native layer and Android agreed on whether something is playing.",
+      "howItWorks": "The state is worked out from the page itself and sent only when it changes.",
+      "skills": [
+        "React Native native modules",
+        "state design"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Fitting a desktop page to a phone",
+      "what": "Removes sideways scrolling on a page not designed for the screen.",
+      "howItWorks": "Two small layout corrections found by measuring which elements were wider than the window.",
+      "skills": [
+        "CSS debugging",
+        "responsive layout"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "Audio stopped the moment the screen turned off, and two reasonable explanations turned out to be wrong.",
+      "approach": "Compared log timestamps and saw the audio stop 13 ms before the page was told it was hidden, so the cause had to sit below the page.",
+      "result": "A native fix in the WebView layer; screen-off playback confirmed on a phone."
+    },
+    {
+      "problem": "Background playback and the floating window sometimes both failed at once, with nothing wrong in the native code.",
+      "approach": "Traced both to one wrong playing/paused signal, then calculated it from the page instead of from the last event.",
+      "result": "Both features now depend on one reliable signal; released as v1.1."
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "The 13-millisecond clue. Scroll idea: a phone screen dims as the visitor scrolls while a log timeline slides past; the audio wave stops just before the \"page hidden\" line, which reveals the real cause, and then the fix lets the wave carry on in the dark."
+}

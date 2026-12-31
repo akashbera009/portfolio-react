@@ -1,0 +1,116 @@
+{
+  "slug": "dwwp",
+  "name": "Domestic Water Wastage Prevention System",
+  "kind": "personal",
+  "tagline": "A water meter and valve controller that tracks household use and shuts the supply at a set limit, with web and mobile apps.",
+  "domain": "IoT / sustainability",
+  "status": "shipped",
+  "role": "One of two credited developers, across device code, web app and mobile app",
+  "period": {
+    "firstCommit": "2024-09-26",
+    "lastCommit": "2026-03-23"
+  },
+  "evidence": {
+    "commits": 48,
+    "byRepo": {
+      "web + firmware": 45,
+      "mobile": 3
+    },
+    "note": "Counted from the public GitHub API. All commits come from Akash's accounts, but the README credits a second developer. The mobile work was merged as one squashed commit, so 3 understates it."
+  },
+  "stack": [
+    "ESP32",
+    "Arduino C++",
+    "React",
+    "Firebase Firestore",
+    "Firebase Authentication",
+    "Razorpay",
+    "Chart.js",
+    "React Native",
+    "TypeScript",
+    "Redux Toolkit"
+  ],
+  "contributions": [
+    {
+      "title": "Device control",
+      "what": "Counts water flow and closes a valve when the limit is reached.",
+      "howItWorks": "An ESP32 reads pulses from a flow sensor, updates the total every second and drives a servo. The limit always wins over a manual \"on\".",
+      "skills": [
+        "embedded C++",
+        "sensors",
+        "interrupts"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Works without internet",
+      "what": "The device keeps measuring and enforcing the limit offline.",
+      "howItWorks": "Usage, limit and valve state are kept in the device's own storage and synced when the connection returns.",
+      "skills": [
+        "offline-first design",
+        "edge logic"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Web dashboards",
+      "what": "Residents see usage and top up; administrators set prices and limits and send notices.",
+      "howItWorks": "React pages reading from Firestore, with charts and Razorpay checkout.",
+      "skills": [
+        "React",
+        "Firestore",
+        "payments"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Mobile app",
+      "what": "A React Native version with usage, valve control, payments, notifications and receipts.",
+      "howItWorks": "Redux Toolkit for state, Firestore for live data, and receipts generated as PDF files.",
+      "skills": [
+        "React Native",
+        "Redux Toolkit",
+        "TypeScript"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Usage forecast",
+      "what": "Estimates end-of-month use and warns before the limit is reached.",
+      "howItWorks": "A rule-based calculation from past months, current pace and fixed seasonal and festival factors for India.",
+      "skills": [
+        "data modelling",
+        "TypeScript"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "SMS message queue",
+      "what": "Payment messages are queued for sending by text message.",
+      "howItWorks": "The app writes messages to a queue and a device with a SIM module picks them up.",
+      "skills": [
+        "queues",
+        "hardware integration"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "A water limit has to hold even when the home internet is down.",
+      "approach": "Put the decision on the device, stored its last known state locally and treated the cloud as something to sync with.",
+      "result": "The device logic enforces the limit with or without a connection."
+    },
+    {
+      "problem": "Keeping a physical valve, a cloud database and an app in agreement.",
+      "approach": "Made the device check the valve every second and refresh its limit from the cloud at intervals, with one rule above the rest: over the limit means off.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": "https://dwwp-20.vercel.app",
+    "repo": "https://github.com/akashbera009/DWWP_2.0",
+    "mobileRepo": "https://github.com/akashbera009/DWWP_mobile"
+  },
+  "portfolioAngle": "Software that moves a real valve. Scroll idea: scrolling runs water through a pipe and a litre counter climbs; at the limit the valve turns and the flow stops, then the connection icon goes grey and the valve still holds."
+}

@@ -1,0 +1,529 @@
+/* The machine itself: lid, base, the light on them, and the phone in front. */
+.laptop,
+.previews,
+.floor {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: var(--laptop);
+  aspect-ratio: 16 / 10.2;
+  transform-style: preserve-3d;
+  transform-origin: 50% 80%;
+  will-change: transform;
+}
+/* ---- lid ---- */
+.lid {
+  --depth: calc(var(--laptop) * 0.6375); /* its height, 10.2 / 16 */
+  --radius: calc(var(--laptop) * 0.022);
+  --thick: calc(var(--laptop) * 0.009);
+  position: relative;
+  aspect-ratio: 16 / 10.2;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.lid-front,
+.lid-back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  backface-visibility: hidden;
+}
+.lid-front {
+  padding: 1.7% 1.5% 2.8%;
+  /* black glass in a thin metal frame that catches the light from behind */
+  background: #080809;
+  box-shadow:
+    inset 1px 1px 0 var(--lid-edge),
+    inset -1px 1px 0 var(--lid-edge),
+    inset 2.5px 2.5px 0 #2b2b2e,
+    inset -2.5px 2.5px 0 #2b2b2e;
+  transition: box-shadow 0.7s;
+}
+.lid-back {
+  transform: rotateY(180deg) translateZ(var(--thick));
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(115deg, transparent 30%, #ffffff40 46%, transparent 64%),
+    linear-gradient(160deg, #b4b5b9, #77797e);
+  color: #5d5f64;
+  text-shadow: 0 1px 0 #ffffff50;
+  font-size: calc(var(--laptop) * 0.07);
+  font-weight: 800;
+}
+.camera {
+  position: absolute;
+  top: 0.62%;
+  left: 50%;
+  width: 0.62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #5a6c8c, #161a22 60%);
+  box-shadow: 0 0 0 1px #1c1c1f;
+}
+.display {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate; /* keeps the glare above every screen */
+  container-type: inline-size;
+  border-radius: 5px;
+  background: #111;
+}
+
+/* Reflection of a soft studio light. engine.js slides it as the laptop turns. */
+.glass {
+  position: absolute;
+  inset: 3px 3px 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
+  pointer-events: none;
+}
+.glare {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    #ffffff08 36%,
+    #ffffff24 51%,
+    #ffffff2e 55.6%,
+    #ffffff0a 56.2%,
+    #ffffff0a 58.5%,
+    #ffffff1c 59%,
+    #ffffff14 62%,
+    transparent 62.6%
+  );
+}
+
+/* ---- sides of the lid and the base, see Slab.jsx ---- */
+.slab {
+  --strip: calc(var(--radius) * 0.3168 + 0.6px); /* 2 * tan(9deg), and a hair to close the seams */
+  position: absolute;
+  top: calc(100% - 0.4px);
+  left: 0;
+  width: 100%;
+  height: var(--thick);
+  transform-style: preserve-3d;
+}
+.lid-slab { transform-origin: 50% 0; transform: translateZ(calc(var(--thick) * -1)) rotateX(90deg); }
+.slab-face {
+  --turned: 0;
+  position: absolute;
+  top: 0;
+  height: 100%;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(rgb(0 0 0 / calc(var(--turned) * 0.34)) 0 0),
+    var(--metal);
+}
+.slab-front {
+  left: var(--radius);
+  right: var(--radius);
+  transform: translateZ(var(--depth));
+}
+.slab-left,
+.slab-right {
+  --turned: 1;
+  width: calc(var(--depth) - var(--radius));
+  transform-origin: 0 0;
+}
+.slab-left { left: 0; transform: rotateY(-90deg); }
+.slab-right { left: 100%; transform: translateZ(calc(var(--depth) - var(--radius))) rotateY(90deg); }
+.slab-corner {
+  width: var(--strip);
+  transform: translateZ(calc(var(--depth) - var(--radius))) rotateY(var(--angle)) translateZ(var(--radius));
+}
+.slab-corner.at-left { left: calc(var(--radius) - var(--strip) / 2); }
+.slab-corner.at-right { right: calc(var(--radius) - var(--strip) / 2); }
+.lid-slab .slab-face {
+  --metal: linear-gradient(#ffffff30, #0003), var(--lid-edge);
+}
+.base-slab {
+  --depth: calc(var(--laptop) * 0.66);
+  --radius: calc(var(--laptop) * 0.035);
+  --thick: calc(var(--laptop) * 0.02);
+}
+.base-slab .slab-face {
+  /* polished edge on top, then the side curving under */
+  --metal: linear-gradient(#e9e9ec 0 7%, #a2a4a9 14%, #85878c 55%, #4b4c50 88%, #2a2a2d);
+}
+.base-slab .slab-front::after {
+  /* the notch for lifting the lid */
+  content: '';
+  position: absolute;
+  left: 42%;
+  right: 42%;
+  top: 0;
+  height: 34%;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#3d3e42, #6c6e73);
+}
+.base-slab i {
+  position: absolute;
+  top: 34%;
+  height: 32%;
+  border-radius: 9px;
+  background: #101012;
+  box-shadow: 0 0 0 0.5px #55565a;
+}
+.base-slab .port-power { left: 7%; width: 6.4%; }
+.base-slab .port-usb { left: 18%; width: 3.6%; }
+.base-slab .port-usb + .port-usb { left: 25%; }
+.base-slab .port-audio { left: 33%; width: auto; aspect-ratio: 1; }
+.base-slab .port-card { left: 56%; width: 9%; height: 16%; top: 42%; border-radius: 1px; }
+.base-slab .port-card + .port-usb { left: 72%; }
+.base-slab .port-hdmi { left: 82%; width: 6%; border-radius: 1px 1px 4px 4px; }
+
+/* ---- base ---- */
+.base {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(var(--laptop) * 0.66);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  overflow: hidden;
+  font-size: calc(var(--laptop) * 0.0125);
+  border-radius: 0 0 calc(var(--laptop) * 0.035) calc(var(--laptop) * 0.035);
+  /* fine grain of blasted aluminium over the metal */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .5 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+    linear-gradient(#6d6e73, #9b9ca1 40%, #b1b2b6 82%, #bcbdc1);
+}
+.hinge {
+  position: absolute;
+  inset: 0 11% auto;
+  height: 2.6%;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(#050506, #3a3b3f 45%, #141416 80%);
+  box-shadow: 0 1px 0 #ffffff40;
+}
+.keys {
+  position: absolute;
+  inset: 8% 8% 43%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2%;
+  padding: 0.7%;
+  border-radius: 0.7em;
+  background: #0b0b0c;
+  box-shadow: inset 0 2px 4px #000, 0 1px 0 #ffffff59, 0 -1px 0 #0005;
+}
+.key-row {
+  flex: 1;
+  display: flex;
+  gap: 0.8%;
+}
+.key-row:first-child { flex-grow: 0.72; }
+.keys i {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.32em;
+  font: 600 1em/1 Archivo, system-ui, sans-serif;
+  color: #dfe3e8;
+  text-shadow: 0 0 0.5em #ffffff80; /* lit from below */
+  background: linear-gradient(#2c2d31, #1c1d20 75%, #161719);
+  box-shadow: inset 0 1px 0 #ffffff24, inset 0 -1px 0 #000;
+}
+.keys .key-word { font-size: 0.62em; }
+.key-arrows {
+  flex: 3 1 0;
+  display: grid;
+  grid-template: 'none up none2' 1fr 'left down right' 1fr / 1fr 1fr 1fr;
+  gap: 4% 3%;
+}
+.key-up { grid-area: up; }
+.key-left { grid-area: left; }
+.key-down { grid-area: down; }
+.key-right { grid-area: right; }
+
+.speaker {
+  position: absolute;
+  inset: 8% 94.2% 43% 2%;
+  background: radial-gradient(circle, #1a1a1d 20%, transparent 58%) 0 0 / 0.62em 0.62em;
+  opacity: 0.5;
+}
+.keys + .speaker { inset: 8% 2% 43% 94.2%; }
+.trackpad {
+  position: absolute;
+  inset: 60.5% 29% 4.5%;
+  border-radius: 0.9em;
+  background: linear-gradient(#ffffff0d, #ffffff24);
+  box-shadow:
+    inset 0 0 0 1px #0000004d,
+    inset 0 2px 2px #0003,
+    0 1px 0 #ffffff66;
+}
+
+.keys::after {
+  /* the keys are dark, so only a bright screen shows on them */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#f3f6ff4d, #f3f6ff14);
+  opacity: 0.2;
+  transition: opacity 0.6s;
+}
+.is-bright .keys::after { opacity: 1; }
+
+/* light on the metal, under the keys */
+.base-tint,
+.screen-light,
+.sheen,
+.lid-shadow {
+  position: absolute;
+  inset: 0;
+}
+.base-tint .light {
+  /* The glow comes around the lid, so it is strongest at the back corners. */
+  background:
+    radial-gradient(42% 75% at 0 0, color-mix(in srgb, var(--b) 50%, transparent), transparent),
+    radial-gradient(42% 75% at 100% 0, color-mix(in srgb, var(--b) 50%, transparent), transparent),
+    linear-gradient(color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c) 9%, transparent));
+}
+.screen-light {
+  opacity: 0.3;
+  background: radial-gradient(62% 78% at 50% 0, #f3f6ffb8, #f3f6ff4d 48%, transparent);
+  transition: opacity 0.6s;
+}
+.is-bright .screen-light { opacity: 1; }
+.sheen {
+  will-change: transform;
+  background: linear-gradient(100deg, transparent 26%, #ffffff4d 48%, #ffffff1f 60%, transparent 76%);
+}
+.lid-shadow {
+  background: linear-gradient(#000 10%, #000000b3);
+  opacity: 0;
+}
+
+/* light and shadow on the desk */
+.desk {
+  position: absolute;
+  top: calc(100% + var(--laptop) * 0.02);
+  left: -60%;
+  width: 220%;
+  height: calc(var(--laptop) * 1.7);
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--laptop) * -0.62)) rotateX(90deg);
+}
+.desk .light {
+  background: radial-gradient(
+    46% 40% at 50% 34%,
+    color-mix(in srgb, var(--b) 40%, transparent),
+    color-mix(in srgb, var(--d) 20%, transparent) 55%,
+    transparent
+  );
+}
+.desk::before,
+.desk::after {
+  content: '';
+  position: absolute;
+}
+.desk::before {
+  /* dark where the base meets the desk */
+  z-index: 1;
+  inset: 37% 27.6% 25%;
+  border-radius: calc(var(--laptop) * 0.035);
+  background: #000;
+  box-shadow: 0 calc(var(--laptop) * 0.012) calc(var(--laptop) * 0.045) calc(var(--laptop) * 0.012) #000;
+}
+.desk::after {
+  inset: 0;
+  background: radial-gradient(30% 34% at 52% 60%, #000c 55%, transparent);
+}
+
+/* ---- phone ---- */
+.phone {
+  position: absolute;
+  right: 4%;
+  bottom: 3.5%;
+  width: 25.5%;
+  aspect-ratio: 9 / 18.6;
+  container-type: inline-size;
+  transform-origin: 50% 100%;
+  transform: translate3d(calc(var(--laptop) * 0.05), 0, 6px) scale(0.86);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.5s;
+}
+.phone.is-up {
+  transform: translate3d(0, 0, calc(var(--laptop) * 0.08));
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+}
+.phone-body {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 6.1cqw;
+  line-height: 1.3;
+  color: var(--ink);
+  background: #fff;
+  border: 2.6cqw solid #0b0b0c;
+  border-radius: 13cqw;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    0 0 0 1px #8a8b90,
+    0 0 0 2.5px #3a3b3f,
+    calc(var(--laptop) * -0.012) calc(var(--laptop) * 0.02) calc(var(--laptop) * 0.05) #000a;
+}
+.phone-body::after {
+  /* the same light on the phone's glass */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(118deg, #ffffff2b, #ffffff0d 27%, transparent 27.5%);
+}
+.app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.app-top {
+  padding: 1.5em 0.9em 0.7em;
+  font-size: 1.15em;
+  font-weight: 750;
+  color: #fff;
+  background: var(--app);
+}
+.app-top img {
+  display: block;
+  height: 1.7em;
+}
+.app-button {
+  margin: auto 0.8em 0.9em;
+  padding: 0.75em;
+  border-radius: 0.7em;
+  text-align: center;
+  font-weight: 700;
+  color: #fff;
+  background: var(--app);
+}
+.app-totalghar { --app: #e2271b; }
+.app-wanderobe { --app: #20302b; }
+.app-greens { --app: #17452f; }
+
+.wall {
+  display: grid;
+  grid-template: repeat(6, 1fr) / repeat(8, 1fr);
+  gap: 2px;
+  height: 11.6em;
+  padding: 0.7em 0.8em 0;
+  background: #f4efe9;
+}
+.wall i {
+  border-radius: 1px;
+  background: #c4452f;
+}
+.wall i:nth-child(3n) { background: #ad3a27; }
+.wall i:nth-child(5n) { background: #d2563c; }
+.buy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  padding: 0.8em 0.9em;
+}
+.buy > b { font-size: 1.12em; }
+.buy .app-button { margin: auto 0 0; }
+.buy-count {
+  font-size: 1.9em;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.buy-slider {
+  position: relative;
+  height: 0.5em;
+  margin: 0.55em 0;
+  border-radius: 9px;
+  background: #e7dfd4;
+}
+.buy-slider i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 9px;
+  background: var(--app);
+}
+.buy-slider i::after {
+  content: '';
+  position: absolute;
+  right: -0.7em;
+  top: -0.45em;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  border: 0.25em solid var(--app);
+  background: #fff;
+}
+.placed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.4em;
+  text-align: center;
+  font-weight: 700;
+  color: #fff;
+  background: #166534;
+}
+.placed svg {
+  width: 4.4em;
+  margin: auto;
+}
+
+.occasions {
+  display: flex;
+  gap: 0.45em;
+  padding: 0.8em 0.8em 0.3em;
+  font-size: 0.86em;
+}
+.occasions span {
+  padding: 0.3em 0.75em;
+  border-radius: 2em;
+  background: #ece9e2;
+}
+.occasions span:first-child {
+  color: #fff;
+  background: var(--app);
+}
+.clothes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  padding: 0.6em 0.8em;
+}
+.clothes div { font-size: 0.84em; }
+.clothes svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.3em;
+  border-radius: 0.6em;
+}
+.app-greens > svg {
+  display: block;
+  width: 100%;
+}
+.game {
+  display: grid;
+  gap: 0.4em;
+  padding: 0.8em 0.9em;
+}
+.game b { font-size: 1.15em; }
+
+@media (max-width: 820px) {
+  .laptop,
+  .previews,
+  .floor { top: 31%; }
+}

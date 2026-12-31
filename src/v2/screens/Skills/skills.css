@@ -1,0 +1,105 @@
+/* Skills — wrapper + section headings. The three subsections own their own
+   CSS files: Technical_Domain_Card → technicalDomainCard.css; ChipBoard →
+   chipBoard.css; SubjectMastery → subjectMastery.css. */
+
+.skills-page-wrapper {
+  position: relative;
+  padding: 6rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skills-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.skills-main-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--v2-text-primary);
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.skills-subtitle {
+  font-size: 1.1rem;
+  color: var(--v2-text-secondary);
+  margin-top: 10px;
+}
+
+.skills-layout {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.section-label {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--v2-text-primary);
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.section-label::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--v2-blue);
+  border-radius: 100px;
+}
+
+/* 4a — Technical Mastery grid */
+
+.mastery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* 4b — wrapper for the chip board (the SVG handles its own sizing) */
+
+.powered-by-section {
+  width: '100%';
+  background-color: var(--v2-blue-30);
+
+}
+
+.powered-by-section .section-label {
+  margin-bottom: 2.5rem;
+}
+
+/* 4c — Subject Mastery: the component itself owns the layout */
+
+@media (max-width: 768px) {
+  .skills-page-wrapper {
+    padding: 4rem 1rem;
+  }
+
+  .skills-main-title {
+    font-size: 2.2rem;
+  }
+
+  .skills-header {
+    margin-bottom: 3rem;
+  }
+
+  .skills-layout {
+    gap: 3.5rem;
+  }
+
+  .mastery-grid {
+    grid-template-columns: 1fr;
+  }
+}

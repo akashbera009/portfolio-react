@@ -1,0 +1,127 @@
+/* Hackathon card — v2 port of v1's dark-theme styling. v1 had separate
+   .light + .dark variants gated on a class; v2 is dark-only, so the dark
+   styling is the default here. Class names are namespaced with -v2 so they
+   don't collide with v1's CSS if the styles ever sit in the same page. */
+
+.hackathon-card-v2 {
+  position: relative;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--v2-bg-80);
+  color: var(--v2-text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 24px var(--v2-shadow-40),
+    -5px 10px 30px var(--v2-shadow-blue);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gradient border overlay — matches v1's look */
+.hackathon-card-v2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(45deg, var(--v2-blue), var(--v2-purple), var(--v2-green));
+  -webkit-mask:
+    linear-gradient(var(--v2-text-white) 0 0) content-box,
+    linear-gradient(var(--v2-text-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hackathon-card-v2:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 12px 32px var(--v2-shadow-50),
+    0 0 20px var(--v2-blue-50);
+}
+
+.hackathon-card-title {
+  margin: 0 0 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-shadow: 0 1px 3px var(--v2-shadow-20);
+}
+
+.hackathon-card-date {
+  margin: 0 0 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+  color: var(--v2-text-secondary);
+}
+
+.hackathon-card-role {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 2px 10px;
+  background: var(--v2-bg-hack-role);
+  border-radius: 0.5rem;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', Geneva, Verdana, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--v2-cyan);
+}
+
+.hackathon-card-description {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--v2-text-faint);
+}
+
+.hackathon-card-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.hackathon-card-tech-tag {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--v2-purple-75);
+  color: var(--v2-text-primary);
+  font-size: 0.9rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hackathon-card-tech-tag:hover {
+  background: var(--v2-purple);
+  color: var(--v2-text-white);
+}
+
+.hackathon-card-link {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--v2-green);
+  color: var(--v2-text-white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.hackathon-card-link:hover {
+  background: var(--v2-cyan);
+}
+
+@media (max-width: 600px) {
+  .hackathon-card-v2 {
+    padding: 18px;
+  }
+  .hackathon-card-tech-tag {
+    font-size: 12px;
+  }
+}

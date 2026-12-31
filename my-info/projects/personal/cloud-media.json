@@ -1,0 +1,68 @@
+{
+  "slug": "cloud-media",
+  "name": "Cloud Media",
+  "kind": "personal",
+  "tagline": "A web app for uploading and viewing personal images, videos and music.",
+  "domain": "File storage",
+  "status": "archived",
+  "role": "Sole developer",
+  "period": {
+    "firstCommit": "2024-11-04",
+    "lastCommit": "2025-08-11"
+  },
+  "evidence": {
+    "commits": 4,
+    "byRepo": {
+      "cloud-media": 4
+    },
+    "note": "Counted from the public GitHub API. An early full-stack project."
+  },
+  "stack": [
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "JWT",
+    "Multer",
+    "Cloudinary"
+  ],
+  "contributions": [
+    {
+      "title": "Media upload",
+      "what": "Uploads files to cloud storage and keeps their details in a database.",
+      "howItWorks": "Multer receives the file, Cloudinary stores it, and MongoDB keeps the link, size, dimensions and format.",
+      "skills": [
+        "Express",
+        "file uploads",
+        "MongoDB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Separate galleries",
+      "what": "Images, videos and music each have their own view.",
+      "howItWorks": "React pages that present the stored files by type.",
+      "skills": [
+        "React",
+        "CSS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Accounts",
+      "what": "Registration and login with token-based sessions.",
+      "howItWorks": "The server issues a signed token that later requests send back.",
+      "skills": [
+        "Express",
+        "JWT"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [],
+  "links": {
+    "live": "https://cloud-media-mu.vercel.app",
+    "repo": "https://github.com/akashbera009/cloud-media"
+  },
+  "portfolioAngle": "Best kept as a small early entry that shows the starting point. Interaction idea: files dropped on a pile sort themselves into image, video and music stacks."
+}

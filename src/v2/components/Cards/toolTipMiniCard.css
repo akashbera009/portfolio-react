@@ -1,0 +1,192 @@
+/* ToolTip_Mini_Card — v2 social-link hover card.
+   Ported from v1 with a couple of fixes: renamed inner image wrapper to
+   tooltip-img-wrap (v1 used the same class on parent + img, breaking sizing),
+   and the tooltip text label class is now .tooltip-label (v1 reused
+   .tooltip-text twice — once for the floating card, once for the under-icon
+   text — which collided). */
+
+.tooltip-container {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 17px;
+  border-radius: 10px;
+}
+
+/* Floating profile card — appears above the icon on hover */
+.tooltip-container .tooltip {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  width: 230px;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  border-radius: 14px;
+  text-decoration: none;
+  z-index: 10;
+}
+
+.tooltip-container:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+}
+
+.tooltip-profile {
+  width: 100%;
+  background: var(--v2-bg-tooltip);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid var(--v2-social);
+  box-shadow: 0 12px 28px var(--v2-shadow-45);
+}
+
+.tooltip-user {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tooltip-img-wrap {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border: 1px solid var(--v2-social);
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooltip-img-wrap img.tooltip-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tooltip-details {
+  display: flex;
+  flex-direction: column;
+  color: var(--v2-text-white);
+  min-width: 0;
+}
+
+.tooltip-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--v2-social);
+}
+
+.tooltip-username {
+  font-size: 12px;
+  color: var(--v2-text-gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tooltip-about {
+  color: var(--v2-text-dim);
+  padding-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  border-top: 1px solid var(--v2-border);
+  margin-top: 8px;
+}
+
+/* Icon button (the layered cube effect from v1) */
+.tooltip-icon {
+  text-decoration: none;
+  color: var(--v2-text-white);
+  display: inline-block;
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.layer {
+  position: relative;
+  width: 55px;
+  height: 55px;
+  transition: transform 0.3s;
+}
+
+.tooltip-icon:hover .layer {
+  transform: rotate(-35deg) skew(20deg);
+}
+
+.layer span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  border: 1px solid var(--v2-social);
+  border-radius: 5px;
+  transition: all 0.3s;
+  color: var(--v2-social);
+}
+
+.tooltip-icon:hover .layer span {
+  box-shadow: -1px 1px 3px var(--v2-social);
+}
+
+.tooltip-icon:hover .layer span:nth-child(1) { opacity: 0.2; }
+.tooltip-icon:hover .layer span:nth-child(2) { opacity: 0.4; transform: translate(5px, -5px); }
+.tooltip-icon:hover .layer span:nth-child(3) { opacity: 0.6; transform: translate(10px, -10px); }
+.tooltip-icon:hover .layer span:nth-child(4) { opacity: 0.8; transform: translate(15px, -15px); }
+.tooltip-icon:hover .layer span:nth-child(5) { opacity: 1; transform: translate(20px, -20px); }
+
+.layer span.fab {
+  font-size: 30px;
+  line-height: 53px;
+  text-align: center;
+  background: var(--v2-terminal-header);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: -10px 10px 30px var(--v2-shadow-blue-fab);
+}
+
+.layer span.fab svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Some socialLinks SVGs ship with bare `<rect>` elements (default black) or
+   explicit fill="black" on the logo path — both invisible against the dark
+   cube. Override to make them readable while leaving colored fills (e.g.
+   GitHub's purple) untouched. */
+.layer span.fab svg rect:not([fill]) {
+  fill: var(--v2-social);
+}
+.layer span.fab svg [fill="black"],
+.layer span.fab svg [fill=""] {
+  fill: var(--v2-text-primary);
+}
+
+.tooltip-label {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  opacity: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v2-social);
+  transform: translateX(-50%);
+  transition: bottom 0.3s ease, opacity 0.3s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip-icon:hover .tooltip-label {
+  bottom: -22px;
+  opacity: 1;
+}

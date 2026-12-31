@@ -1,0 +1,98 @@
+{
+  "slug": "meridian",
+  "name": "MERIDIAN",
+  "kind": "personal",
+  "tagline": "A self-hosted study tracker that turns a 17-week learning plan into a list for tonight.",
+  "domain": "Learning / productivity",
+  "status": "active",
+  "role": "Sole committer: product idea, design decisions and build, with AI assistance",
+  "period": {
+    "firstCommit": "2026-09-02",
+    "lastCommit": "2026-11-22"
+  },
+  "evidence": {
+    "commits": 22,
+    "byRepo": {
+      "meridian (main)": 22
+    },
+    "note": "Non-merge commits by Akash on the main branch, which holds the tracker. Two are automatic progress syncs. 9 of the 22 credit an AI assistant as co-author."
+  },
+  "stack": [
+    "JavaScript (no framework)",
+    "HTML",
+    "CSS",
+    "Firebase Authentication",
+    "Cloud Firestore",
+    "GitHub Pages"
+  ],
+  "contributions": [
+    {
+      "title": "Tonight view",
+      "what": "Opens on the current day's tasks, a timer, hours logged and the days studied this week.",
+      "howItWorks": "Week and task data are JSON files; the page works out the current block from the date.",
+      "skills": [
+        "product design",
+        "JavaScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Sync across devices",
+      "what": "Ticks, notes and time logs follow the user between laptop and phone.",
+      "howItWorks": "Writes go to local storage first, then to a private cloud document. Two copies merge key by key and the newer edit wins; time logs are combined.",
+      "skills": [
+        "offline-first design",
+        "Firestore",
+        "conflict handling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Pace indicator",
+      "what": "Shows whether the plan is on track, in days ahead or behind.",
+      "howItWorks": "Compares planned hours due by today with hours actually ticked.",
+      "skills": [
+        "data modelling",
+        "JavaScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Notebook and recall",
+      "what": "Gathers notes, answers and finished work in one searchable page, and brings back an old self-check question each day.",
+      "howItWorks": "Markdown notes with a full-screen editor and live preview.",
+      "skills": [
+        "UI design",
+        "spaced repetition"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Embedded code labs and results",
+      "what": "Shows finished exercises and real benchmark results beside the week they belong to.",
+      "howItWorks": "Read-only code tabs and tables rendered from the roadmap data.",
+      "skills": [
+        "content design",
+        "data presentation"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "The first sync wrote progress back into the code repository, needed a personal token in the browser and reported success even when a save had failed.",
+      "approach": "First made failures visible, then replaced the whole approach with sign-in and a private cloud document, keeping the same merge rules.",
+      "result": "No manual push or pull button is needed, and progress no longer appears in the repository."
+    },
+    {
+      "problem": "The study plan slipped, and 322 hours of remaining content no longer fitted the calendar.",
+      "approach": "Merged and cut topics in the data files while keeping task ids stable for finished weeks.",
+      "result": "The plan went from 31 weeks to 17 and saved progress on finished weeks stayed valid."
+    }
+  ],
+  "links": {
+    "live": "https://akashbera009.github.io/meridian/",
+    "repo": "https://github.com/akashbera009/meridian"
+  },
+  "portfolioAngle": "It shows the learning as it happened. Scroll idea: a 17-segment track fills as the visitor scrolls; finished weeks open to show the program written that week, and week 1 plays the 50-call benchmark as two racing rows that finish almost together."
+}

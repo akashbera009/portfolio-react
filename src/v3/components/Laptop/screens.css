@@ -1,0 +1,455 @@
+/* What the laptop shows. Sizes are in em, and 1em follows the display width,
+   so every screen scales with the laptop. */
+.screen {
+  position: absolute;
+  inset: 0;
+  font-size: 2cqw;
+  line-height: 1.45;
+}
+.screen.deck-item,
+.profile.deck-item,
+.app.deck-item {
+  opacity: 1;
+  transition: transform 0.65s cubic-bezier(0.3, 0.75, 0.2, 1), visibility 0s 0.65s;
+}
+.screen.is-on,
+.profile.is-on,
+.app.is-on {
+  z-index: 1;
+  transition: transform 0.65s cubic-bezier(0.3, 0.75, 0.2, 1), visibility 0s;
+}
+.screen > * { height: 100%; }
+.screen h4 {
+  margin-bottom: 0.7em;
+  font-size: 1.45em;
+  line-height: 1.2;
+}
+
+/* parts that arrive one after another once their screen is on */
+.reveal {
+  opacity: 0;
+  transform: translateY(0.7em);
+  transition: opacity 0s 0.65s, transform 0s 0.65s;
+}
+.is-on .reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s, transform 0.35s;
+  transition-delay: calc(var(--order) * 110ms + 380ms);
+}
+
+/* ---- windows ---- */
+.title-bar,
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0 0.9em;
+}
+.title-bar i,
+.browser-bar i {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.title-bar i:nth-of-type(2),
+.browser-bar i:nth-of-type(2) { background: #febc2e; }
+.title-bar i:nth-of-type(3),
+.browser-bar i:nth-of-type(3) { background: #28c840; }
+.title-bar {
+  font-size: 0.86em;
+  white-space: pre;
+  color: #a9a9a9;
+  background: #2c2c2d;
+}
+.title-bar span { margin-left: 1em; }
+.browser {
+  display: grid;
+  grid-template-rows: 2.4em minmax(0, 1fr);
+  color: var(--ink);
+  background: #f4efe9;
+}
+.browser-bar { background: #dcdcde; }
+.browser-bar span {
+  flex: 1;
+  margin-left: 1em;
+  padding: 0.15em 1em;
+  border-radius: 0.5em;
+  font-size: 0.86em;
+  color: #666;
+  background: #fff;
+}
+
+/* ---- code ---- */
+.code {
+  overflow: hidden;
+  padding: 0.8em 1em;
+  font: 0.9em/1.62 var(--mono);
+  white-space: pre;
+}
+.code-comment { color: #7f8790; }
+.code-string, .tone-string { color: #b7d98a; }
+.code-keyword { color: #c792ea; }
+.code-number, .tone-number { color: #f7a86c; }
+.code-name, .tone-name { color: #79b8ff; }
+.tone-ok { color: #8fe3b0; }
+.tone-comment { color: #7f8790; }
+.output {
+  color: #e4e4e4;
+  background: #131313;
+  border-top: 1px solid #3a3a3a;
+}
+.output-label {
+  display: inline-block;
+  width: 7.6em;
+}
+.output-label:empty { width: 0; }
+.diff-old { color: #ffc9c4; background: #5a1f22; }
+.diff-new { color: #c4f3d3; background: #1c4a30; }
+
+.editor {
+  display: grid;
+  grid-template: 2.4em minmax(0, 1fr) / 9em 1fr;
+  color: #d6d6d6;
+  background: #1f1f1f;
+}
+.editor .title-bar { grid-column: 1 / -1; }
+.editor-files {
+  padding: 0.8em 0.7em;
+  font-size: 0.86em;
+  line-height: 1.9;
+  color: #9c9c9c;
+  background: #181818;
+}
+.editor-files .nested { padding-left: 0.8em; }
+.editor-files .open { font-weight: 600; color: #fff; }
+.editor-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.editor-split { grid-template: 2.4em minmax(0, 1fr) minmax(0, 1fr) / 1fr; }
+.editor-split .code + .code { border-top: 1px solid #3a3a3a; }
+.shell {
+  display: grid;
+  grid-template-rows: 2.4em minmax(0, 1fr);
+  background: #131313;
+}
+.shell .output {
+  border: 0;
+  padding: 1.2em 1.4em;
+  font-size: 1em;
+  line-height: 2;
+}
+
+/* ---- admin panel ---- */
+.admin {
+  display: grid;
+  grid-template-columns: 10.5em 1fr;
+}
+.admin-menu {
+  padding: 1.1em;
+  line-height: 2.2;
+  color: #fff;
+  background: #e2271b;
+}
+.admin-menu img {
+  display: block;
+  width: 7.6em;
+  margin-bottom: 0.8em;
+}
+.admin-menu span { display: block; }
+.admin-menu b {
+  display: block;
+  margin: 0 -0.4em;
+  padding: 0 0.7em;
+  border-radius: 0.4em;
+  color: #e2271b;
+  background: #fff;
+}
+.admin-main {
+  position: relative;
+  padding: 1.2em 1.5em;
+}
+.admin-main h4 {
+  margin-bottom: 0.6em;
+  font-size: 1.7em;
+}
+.order-row {
+  display: grid;
+  grid-template-columns: 5em 1fr 5em 6.4em;
+  gap: 0.8em;
+  align-items: center;
+  height: 3em;
+  margin-bottom: 0.5em;
+  padding: 0 1em;
+  border-radius: 0.5em;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.order-row em {
+  padding: 0.15em 0;
+  border-radius: 1em;
+  text-align: center;
+  font-size: 0.88em;
+  font-style: normal;
+  background: #e9e2d8;
+}
+.order-row.is-new {
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px #ffb300;
+}
+.order-row.is-new em {
+  font-weight: 700;
+  background: #ffc400;
+}
+.toast {
+  position: absolute;
+  right: 1.4em;
+  top: 1em;
+  padding: 0.6em 1em;
+  border-radius: 0.6em;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+}
+
+/* ---- flights, story editor ---- */
+.flights {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.6em;
+  align-content: start;
+  padding: 1.2em 1.6em;
+}
+.flights p { margin-top: 0.8em; }
+.pills {
+  display: flex;
+  gap: 0.5em;
+  margin-bottom: 0.8em;
+}
+.pills span {
+  padding: 0.25em 0.9em;
+  border-radius: 2em;
+  background: #e9e2d8;
+}
+.flights .pills span:first-child,
+.story-tools span:last-child {
+  color: #fff;
+  background: var(--ink);
+}
+.flight {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1em;
+  margin-bottom: 0.5em;
+  padding: 0.65em 1.1em;
+  border-radius: 0.6em;
+  background: #eef0ff;
+  font-variant-numeric: tabular-nums;
+}
+.flights .flight {
+  padding: 0.8em 1em;
+  background: #fff;
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 0.6fr repeat(3, 1fr);
+  gap: 0.42em;
+  padding: 1em;
+  border-radius: 0.8em;
+  background: #fff;
+}
+.seats i {
+  aspect-ratio: 1;
+  border-radius: 0.35em;
+  background: #d9d3ca;
+}
+.seats .cheap { background: #f3a99c; }
+.seats .best {
+  background: #e2271b;
+  box-shadow: 0 0 0 0.22em #ffc400;
+}
+.seats .aisle { background: none; }
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 1.2em 3.4em;
+}
+.story h4 {
+  margin: 0;
+  font-size: 2em;
+}
+.story p { font-size: 1.1em; }
+.story-tools { margin: 0; }
+.story-tools span {
+  border-radius: 0.4em;
+  font-weight: 650;
+  background: #fff;
+}
+.story-video {
+  display: block;
+  width: 100%;
+  height: 12.5em;
+  border-radius: 0.7em;
+}
+
+/* ---- assistant, notes ---- */
+.browser:has(.chat, .notes) { background: #fff; }
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+  padding: 1.3em 3.2em;
+}
+.chat-ask {
+  align-self: flex-end;
+  min-height: 2.9em;
+  padding: 0.7em 1.1em;
+  border-radius: 1.2em 1.2em 0.3em 1.2em;
+  font-size: 1.1em;
+  color: #fff;
+  background: #1f3fff;
+}
+.chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.chat-chips span {
+  padding: 0.25em 0.9em;
+  border: 1.5px solid #1f3fff;
+  border-radius: 2em;
+  font-weight: 600;
+  color: #1f3fff;
+}
+.chat-summary {
+  font-size: 1.32em;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8em;
+  align-content: start;
+  padding: 1.3em 1.8em;
+}
+.notes p + p { margin-top: 0.7em; }
+.notes-ai {
+  display: grid;
+  gap: 0.9em;
+  align-content: start;
+  padding: 1.1em 1.3em;
+  border-radius: 0.8em;
+  background: #eef0ff;
+}
+.notes small {
+  display: block;
+  font-size: 0.86em;
+  font-weight: 650;
+  color: #4a5170;
+}
+.notes-final {
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---- the command that starts each topic ---- */
+.boot {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  visibility: hidden;
+  font: 2.9cqw/1.75 var(--mono);
+}
+.boot-topic {
+  position: absolute;
+  inset: 0;
+  display: none;
+  grid-template-rows: 1.5em 1fr;
+  color: #e9e6e3;
+  background: #131313;
+}
+.boot-topic.is-on { display: grid; }
+.boot .title-bar { font-size: 0.62em; }
+.boot-text { padding: 1.5em 1.7em; }
+.boot-text b {
+  font-weight: 600;
+  color: var(--topic);
+}
+.boot-line {
+  opacity: 0;
+  font-size: 0.8em;
+  white-space: pre;
+}
+.boot-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.12em;
+  vertical-align: -0.18em;
+  background: var(--topic);
+}
+.v3 .boot .icon {
+  position: absolute;
+  right: 7%;
+  bottom: 9%;
+  width: 21cqw;
+  height: 21cqw;
+  stroke-width: 1.5;
+  color: var(--topic);
+}
+
+/* ---- the own projects in Finder. The folders look like the ones in moreWork.css. ---- */
+.finder {
+  display: grid;
+  grid-template-rows: 2.8em minmax(0, 1fr);
+  color: #fff;
+  background: #232326;
+}
+.finder-items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: 1.6em;
+  padding: 0 2.4em 2em;
+}
+.finder-item {
+  font-size: 1.05em;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+.finder-folder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 0.8;
+  margin-bottom: 0.7em;
+  border-radius: 0.6em;
+  background: linear-gradient(#3d93cf 17%, #8ed3fb 17%, #62b9f0 48%, #469fdc);
+}
+.finder-folder::before {
+  /* the tab */
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 0.4em);
+  width: 40%;
+  height: 1em;
+  border-radius: 0.5em 0.5em 0 0;
+  background: #3d93cf;
+}
+.finder-folder svg {
+  width: 36%;
+  margin-top: 14%;
+  fill: none;
+  stroke: #2f82bd;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -35,4 +35,9 @@ export default [
       ],
     },
   },
+  {
+    // v3 has no prop-types package; its components are small and internal
+    files: ['src/v3/**/*.{js,jsx}'],
+    rules: { 'react/prop-types': 'off' },
+  },
 ]

@@ -1,0 +1,59 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ \"$(jq -r '.stop_hook_active // false')\" = true ] && exit 0; [ -n \"$(find src -type f -newer state.md -print -quit)\" ] || exit 0; jq -n '{hookSpecificOutput:{hookEventName:\"Stop\",additionalContext:\"Reminder: files in src/ changed since state.md was last updated. If you completed any tasks listed there, check them off, update the Last updated date, and note any open questions or blockers.\"}}'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard read",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; jq -r '.tool_input.command // \"\"' | grep -qE '(^|[^[:alnum:]_-])git( +-[^ ]+( +[^- ][^ ]*)?)* +commit([^[:alnum:]_-]|$)' || exit 0; npm run -s check:analytics >&2 || exit 2",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard compact",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "institution": "University of Engineering & Management, Jaipur",
+    "degree": "B.Tech in Computer Science",
+    "period": "2022-2026",
+    "about": "Focus on full-stack web development and software engineering",
+    "result": "GPA 8.9/10",
+    "sgpaBySemester": [
+      8.29,
+      7.95,
+      8.93,
+      9.29,
+      9.52,
+      9.37,
+      9.5,
+      9.36
+    ]
+  },
+  {
+    "institution": "Kharar Sri Aurobindo Vidyamandir",
+    "degree": "Class XII (PCM)",
+    "period": "2020-2022",
+    "about": "Science stream, first hands-on programming",
+    "result": "91%"
+  },
+  {
+    "institution": "Kismat Dirghagram High School",
+    "degree": "Secondary school",
+    "period": "2014-2020",
+    "about": "Foundation in maths, science and language",
+    "result": "93.2%"
+  }
+]

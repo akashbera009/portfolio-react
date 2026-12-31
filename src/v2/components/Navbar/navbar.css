@@ -1,0 +1,203 @@
+.navbar-wrapper {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.navbar-island {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.navbar-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.navbar-logo-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+}
+
+.navbar-logo-text {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.navbar-links-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 0.25rem;
+}
+
+.navbar-link {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    transition: color 0.3s ease;
+    z-index: 2;
+}
+
+.navbar-link.active {
+    color: var(--text-primary);
+}
+
+.nav-pill {
+    position: absolute;
+    height: 80%;
+    top: 10%;
+    background: var(--accent-glow);
+    border-radius: 100px;
+    z-index: 1;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-action-btn:hover {
+    color: var(--text-primary);
+    transform: scale(1.1);
+}
+
+.nav-action-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 0.5rem;
+    min-width: 180px;
+    z-index: 1001;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.text-download {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 980px) {
+    .navbar-island {
+        width: 90%;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+
+    .navbar-links-container {
+        display: none;
+    }
+
+    .navbar-links-container.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        margin-top: 10px;
+        padding: 1rem;
+        z-index: 1001;
+    }
+
+    .navbar-link {
+        padding: 0.75rem 1rem;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+}

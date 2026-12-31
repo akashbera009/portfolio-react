@@ -1,0 +1,222 @@
+/* The letter stands in its envelope: back and flap behind it, front over its lower end.
+   The letter sets the height, so the button is always above the pocket. The envelope is
+   drawn in Envelope.jsx; everything here is as it stands open, and envelopeMoves.js moves it. */
+.mail-place {
+  --pocket: calc(100cqw * 264 / 680); /* height of the envelope */
+  position: relative;
+  container-type: inline-size;
+}
+.mail {
+  position: relative;
+  padding-bottom: 48px; /* from the end of the letter to the end of the envelope */
+  perspective: 1400px;
+  transform-origin: 50% calc(100% - var(--pocket) / 2); /* the middle of the envelope */
+}
+.mail-shadow {
+  position: absolute;
+  inset: auto 4% -30px;
+  height: 80px;
+  background: radial-gradient(closest-side, #000b, #0006 55%, transparent);
+}
+.envelope-back,
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--pocket);
+}
+.envelope-front {
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 -2px 4px #0005);
+}
+.envelope-flap {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--pocket) - 1px);
+  left: 0;
+  width: 100%;
+  height: calc(100cqw * 112 / 680);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.envelope-flap > div {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.envelope-flap > .is-outside {
+  transform: rotateX(180deg);
+}
+.mail svg {
+  display: block;
+  overflow: visible;
+}
+
+/* On the table under the envelope while it leans on the stand. The --rest sizes come from
+   envelopeMoves.js. */
+.rest-shadow {
+  position: absolute;
+  bottom: calc(var(--pocket) / 2);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(var(--rest-x, 0), calc(var(--rest-y, 0px) + var(--rest-width, 0px) * 0.196))
+    perspective(1700px) rotateX(-26deg) rotateY(28deg);
+  transform-style: preserve-3d;
+}
+.rest-shadow > div {
+  position: absolute;
+  top: 0;
+  left: calc(var(--rest-width) * -0.45);
+  width: calc(var(--rest-width) * 0.9);
+  height: calc(var(--rest-width) * 0.2);
+  border-radius: 6px;
+  background: #000c;
+  box-shadow: 0 0 calc(var(--rest-width) * 0.06) calc(var(--rest-width) * 0.02) #000c;
+  transform-origin: 0 0;
+  transform: translateZ(calc(var(--rest-width) * -0.176)) rotateX(90deg);
+}
+
+/* ---- the letter ---- */
+.letter {
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  margin: 0 auto;
+  padding: 24px 5.5cqw calc(var(--pocket) - 46px);
+  border-radius: 4px;
+  background: #f7f7f8;
+  box-shadow: 0 10px 26px #0007;
+  color: var(--ink);
+  font-size: clamp(16px, 3.5cqw, 23px);
+  font-weight: 500;
+  line-height: 1.75;
+  rotate: -1.6deg;
+  transform-origin: 50% 100%;
+}
+.letter input,
+.letter textarea {
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  padding: 0;
+  background: none;
+  color: #1d4fb8; /* ink of a pen */
+  font: inherit;
+  font-weight: 650;
+}
+.letter ::placeholder {
+  color: #626268;
+  font-weight: 400;
+  opacity: 1;
+}
+.letter p > input {
+  width: 11em;
+  max-width: 100%;
+  border-bottom: 2px dotted #1c1a1990;
+}
+@supports (field-sizing: content) {
+  .letter p > input {
+    field-sizing: content;
+    width: auto;
+    min-width: 6.5em;
+  }
+}
+.letter p > input:focus {
+  border-bottom: 2px solid #1d4fb8;
+}
+.letter textarea {
+  --rule: #1c1a1945;
+  display: block;
+  width: 100%;
+  height: 5.25em;
+  resize: none;
+  line-height: 1.75;
+  /* ruled lines that scroll with the text. They end above the edge of their tile, or a
+     trace of one shows at the top. */
+  background: linear-gradient(transparent calc(100% - 4px), var(--rule) 0 calc(100% - 2px), transparent 0)
+    0 0 / 100% 1.75em local;
+}
+.letter textarea:focus {
+  --rule: #1d4fb8;
+}
+/* Also while it has the focus */
+.letter textarea[aria-invalid='true'] {
+  --rule: #b3261e;
+}
+.letter p > input[aria-invalid='true'] {
+  border-bottom-color: #b3261e;
+}
+.letter .letter-trap {
+  display: none;
+}
+.letter-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+.letter button {
+  flex: none;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.letter button[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.7;
+}
+.letter-note {
+  flex: 1 1 200px;
+  min-height: 3em; /* two lines, so the letter does not grow */
+  display: flow-root;
+  align-content: center;
+  color: #8f1d14;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---- after sending ---- */
+.mail-sent {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+.mail-sent strong {
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.1;
+}
+.mail-sent button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  pointer-events: auto;
+}
+.mail-place.is-sent > :not(.mail-sent) {
+  visibility: hidden;
+}
+
+@media (max-width: 820px) {
+  .rest-shadow,
+  .envelope-print {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rest-shadow {
+    display: none; /* the envelope is already open */
+  }
+}

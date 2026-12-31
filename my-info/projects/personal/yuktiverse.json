@@ -1,0 +1,102 @@
+{
+  "slug": "yuktiverse",
+  "name": "YuktiVerse",
+  "kind": "personal",
+  "tagline": "A study platform that combines AI notes, PDF summaries and quizzes, resume feedback and coding practice.",
+  "domain": "Education",
+  "status": "shipped",
+  "role": "One of two credited developers, working across frontend and backend",
+  "period": {
+    "firstCommit": "2025-07-15",
+    "lastCommit": "2026-05-21"
+  },
+  "evidence": {
+    "commits": 46,
+    "byRepo": {
+      "YuktiVerse": 46
+    },
+    "note": "Counted from the public GitHub API. All commits come from Akash's two accounts, but the README credits a second developer, so the split of work is not visible."
+  },
+  "stack": [
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Gemini API",
+    "Cloudinary",
+    "JWT",
+    "Vercel"
+  ],
+  "contributions": [
+    {
+      "title": "AI notebook",
+      "what": "Freeform notes where each text box can ask for a short or detailed explanation.",
+      "howItWorks": "Short explanations are saved with the text box and reused, unless the user asks for a new one.",
+      "skills": [
+        "LLM integration",
+        "caching",
+        "MongoDB"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "PDF summaries and quizzes",
+      "what": "Turns a PDF into topic summaries and multiple-choice questions, with a test mode.",
+      "howItWorks": "Text is extracted on the server and sent to the model; results are stored for later.",
+      "skills": [
+        "PDF parsing",
+        "prompt design",
+        "React"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Resume feedback",
+      "what": "Reads a PDF or Word resume and returns strengths, issues, suggested roles and scores.",
+      "howItWorks": "The model is asked for a fixed JSON shape, which the server parses before showing it as charts and lists.",
+      "skills": [
+        "structured model output",
+        "file handling",
+        "Express"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Code practice",
+      "what": "An editor with AI help and generated coding challenges.",
+      "howItWorks": "The model generates questions with test cases and assesses the answer; code is judged by the model rather than executed.",
+      "skills": [
+        "prompt design",
+        "React"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "title": "Organiser and sharing",
+      "what": "Files arranged by year, subject and chapter, with share links that can be switched off.",
+      "howItWorks": "Linked records in MongoDB; shared notes count views.",
+      "skills": [
+        "data modelling",
+        "API design"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "Asking the model the same thing again costs time and quota.",
+      "approach": "Saved each short explanation inside its notebook text box and checked there first, with an option to refresh.",
+      "result": null
+    },
+    {
+      "problem": "Model replies sometimes wrap JSON in extra formatting.",
+      "approach": "Asked for JSON only, removed code fences and returned a clear error when parsing still failed.",
+      "result": null
+    }
+  ],
+  "links": {
+    "live": "https://yukti-verse.vercel.app/",
+    "repo": "https://github.com/akashbera009/YuktiVerse"
+  },
+  "portfolioAngle": "Four tools on one set of notes. Scroll idea: a single PDF page unfolds as the visitor scrolls, first into topic cards, then into a quiz question they can answer."
+}

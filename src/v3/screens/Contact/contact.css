@@ -1,0 +1,129 @@
+.contact {
+  position: relative;
+  z-index: 1; /* below the laptop */
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 24px 5vw;
+  min-height: min(100vh, 1000px);
+  overflow: clip; /* the envelope flies out of the page */
+  background: var(--ground); /* the same as Achievements: no border between them */
+  padding: clamp(48px, 5vw, 100px) var(--gutter);
+}
+/* ---- the table, and the laptop's place on it ---- */
+.contact-table {
+  position: absolute;
+  inset: 58% 0 0;
+  background: linear-gradient(#30353c, #22262b 45%, #1c1f23);
+  box-shadow: 0 -1px 0 #4c5662;
+}
+.contact-laptop {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 490px);
+  aspect-ratio: 16 / 7.6;
+  left: 18px; /* its front corner reaches out to the left */
+  container-type: inline-size; /* the stand and the envelope follow its size */
+}
+/* Behind the back right corner of the laptop, which is drawn above this section */
+.contact-laptop .stand {
+  left: 111.7%;
+  top: 32.7%;
+}
+/* The middle of the envelope while it leans on the stand, see envelopeMoves.js */
+.envelope-spot {
+  position: absolute;
+  left: 106%;
+  top: 37.5%;
+  width: 54.6%;
+  height: 0;
+}
+
+.contact-text {
+  position: relative;
+  opacity: var(--clear, 1); /* the laptop passes here first, see travel.js */
+}
+.contact-text:focus-within {
+  opacity: 1;
+}
+.contact h2 {
+  font-size: clamp(34px, 4.6vw, 66px);
+}
+.contact h2 + p {
+  margin-top: 18px;
+  color: var(--soft);
+}
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 22px;
+  color: var(--accent-text);
+  font-size: clamp(17px, 1.45vw, 21px);
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 6px;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 5px;
+  text-decoration-color: #ffffff70;
+}
+/* the envelope and the line under it */
+.contact-letter {
+  position: relative;
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  width: min(100%, 41.5vw, 680px); /* leaves room for the stand */
+  justify-self: end;
+}
+.contact-powered {
+  margin-top: 18px;
+  color: #a8a4a0;
+  font-size: 14px;
+  text-align: center;
+}
+.contact-powered a {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 40px;
+    min-height: 0;
+  }
+  .contact-letter {
+    grid-area: auto;
+    justify-self: center;
+    width: min(100%, 680px);
+  }
+  .envelope-spot {
+    display: none; /* the letter is above the table: it lies in its own place */
+  }
+  .contact-laptop {
+    order: 1; /* in front of the envelope */
+    justify-self: start;
+    width: min(40%, 190px);
+    aspect-ratio: 1 / 1.15;
+    margin-top: max(84px, 14vw); /* the phone is taller than the laptop there */
+  }
+  .contact-laptop .stand {
+    --u: 0.76cqw;
+    left: 146%;
+    top: 42%;
+  }
+  .contact-table {
+    inset: auto 0 0;
+    height: max(500px, 70vw);
+  }
+}

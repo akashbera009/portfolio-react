@@ -1,0 +1,79 @@
+/* The profiles waiting beside the laptop. They are a layer behind it, so the lid
+   covers their inner edge. engine.js leans them with the lid, so all three screens
+   are parallel. Sizes follow the laptop. */
+.previews {
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.preview {
+  --shift: 0; /* -1 left of the laptop, 1 right */
+  position: absolute;
+  top: calc(var(--laptop) * 0.1);
+  left: calc(var(--laptop) * 0.29);
+  width: calc(var(--laptop) * 0.42);
+  height: calc(var(--laptop) * 0.4);
+  padding: 0;
+  font-size: calc(var(--laptop) * 0.03);
+  line-height: 1.2;
+  /* waiting behind the lid */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateZ(calc(var(--laptop) * -0.1)) scale(0.8);
+  transition: transform 0.7s cubic-bezier(0.3, 0.75, 0.2, 1), opacity 0.35s 0.1s, visibility 0s 0.7s;
+}
+.is-out .is-left,
+.is-out .is-right {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(calc(var(--shift) * var(--out) * var(--laptop))) translateZ(calc(var(--laptop) * -0.1));
+  transition: transform 0.7s cubic-bezier(0.3, 0.75, 0.2, 1), opacity 0.25s, visibility 0s;
+}
+.preview.is-left { --shift: -1; --out: 0.64; --nudge: calc(var(--laptop) * -0.034); }
+.preview.is-right { --shift: 1; --out: 0.6; --nudge: calc(var(--laptop) * 0.012); }
+
+.preview-body {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  align-items: center;
+  height: 100%;
+  padding: 1.1em 0 1.2em;
+  border-radius: 0.8em;
+  color: #e6edf3;
+  background: var(--back);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+  filter: brightness(0.88);
+  /* The outer quarter fades out. Both sides do: the inner one is behind the lid,
+     and a profile can go to either side. */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 26% 74%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 26% 74%, transparent);
+  transition: filter 0.25s;
+  animation: drift 7s ease-in-out infinite;
+}
+.preview.is-right .preview-body { animation-delay: -3.5s; }
+.preview:hover .preview-body { filter: none; }
+@keyframes drift {
+  50% { translate: 0 calc(var(--laptop) * -0.012); }
+}
+/* centred in the part that is neither faded nor behind the lid */
+.preview-body > * { transform: translateX(var(--nudge, 0)); }
+.preview strong {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.preview b {
+  font-size: 1.85em;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+}
+.preview-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.4em;
+  height: 4.4em;
+}
+.preview-picture > * { width: 100%; }
+.preview-picture img { border-radius: 50%; }

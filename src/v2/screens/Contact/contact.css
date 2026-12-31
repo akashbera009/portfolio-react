@@ -1,0 +1,274 @@
+/* Contact — v2 terminal port. Class names are `-v2` suffixed to avoid any
+   collision with v1's terminal CSS if both stylesheets ever loaded together.
+   The 3D social card / glass form layout from the previous v2 Contact is
+   gone — only the v1-style terminal lives here. */
+
+.contact-v2 {
+  width: 100%;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  box-sizing: border-box;
+}
+
+.contact-v2-title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--v2-text-primary);
+  text-align: center;
+}
+
+/* Grid wrapper. Terminal sits on the left; the right column is a reserved
+   placeholder (content TBD per PLAN_V2.md decision 8). */
+.contact-v2-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* === Reserved right column placeholder === */
+
+.contact-v2-left {
+  position: relative;
+  min-height: 320px;
+  border-radius: 14px;
+  border: 1px dashed var(--v2-border);
+  background: var(--v2-bg-45);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-v2-left-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center,
+    var(--v2-blue-40),
+    var(--v2-purple-12) 50%,
+    transparent 75%);
+  filter: blur(20px);
+}
+
+.contact-v2-left-placeholder {
+  position: relative;
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  color: var(--v2-text-placeholder);
+  letter-spacing: 0.06em;
+}
+
+/* === Terminal === */
+
+.terminal-v2-container {
+  width: 100%;
+  min-height: 50vh;
+  color: var(--v2-text-white);
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.terminal-v2 {
+  width: 100%;
+  max-width: 600px;
+  min-height: 50vh;
+  background-color: var(--v2-terminal-bg);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px var(--v2-shadow-50);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--v2-border-medium);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-v2-header {
+  background-color: var(--v2-terminal-header);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.red    { background-color: var(--v2-terminal-dot-red); }
+.dot.yellow { background-color: var(--v2-terminal-dot-yellow); }
+.dot.green  { background-color: var(--v2-terminal-dot-green); }
+
+.terminal-v2-title-bar {
+  margin: 0;
+  font-size: 0.95rem;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--v2-text-gray);
+}
+
+.terminal-v2-body {
+  padding: 16px 20px;
+  font-weight: 500;
+  word-spacing: 4px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.terminal-v2-greeting {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  color: var(--v2-text-primary);
+}
+
+.terminal-v2-question {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--v2-text-muted);
+  line-height: 1.5;
+}
+
+.terminal-v2-highlight {
+  color: var(--v2-terminal-highlight);
+  font-weight: 700;
+}
+
+.terminal-v2-prompt {
+  margin-right: 6px;
+  color: var(--v2-text-terminal-prompt);
+}
+
+.next-input-v2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--v2-text-terminal-prompt);
+}
+
+.terminal-v2-input {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  padding: 4px;
+  font-size: 1rem;
+  color: var(--v2-terminal-input);
+  font-family: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+/* checkmark + value for a completed step */
+.terminal-success {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--v2-terminal-success);
+  font-weight: 600;
+}
+
+.terminal-success svg {
+  width: 1rem;
+  height: 1rem;
+  fill: var(--v2-terminal-success);
+}
+
+/* summary block after all 3 steps */
+.terminal-v2-summary {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  line-height: 1.5;
+  color: var(--v2-text-primary);
+}
+
+.terminal-v2-summary p {
+  margin: 0;
+}
+
+.terminal-v2-summary-label {
+  color: var(--v2-blue);
+  margin-right: 4px;
+}
+
+.terminal-v2-button-duo {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.terminal-v2-button-duo button {
+  border: none;
+  background-color: var(--v2-bg-btn-terminal);
+  color: var(--v2-text-white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.terminal-v2-button-duo button:hover {
+  transform: translateY(-1px);
+}
+
+.terminal-v2-button-duo button:nth-child(1):hover {
+  background-color: var(--v2-bg-btn-terminal-hover);
+}
+
+.terminal-v2-button-duo button:nth-child(2) {
+  background-color: var(--v2-violet);
+  text-shadow: 0 0 2px black;
+}
+
+.terminal-v2-button-duo button:nth-child(2):hover {
+  background-color: var(--v2-violet-hover);
+}
+
+/* === Responsive === */
+
+@media (max-width: 900px) {
+  .contact-v2-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-v2-left {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-v2 {
+    padding: 3.5rem 1rem;
+  }
+  .contact-v2-title {
+    font-size: 2.2rem;
+  }
+  .terminal-v2-body {
+    padding: 14px 16px;
+  }
+}

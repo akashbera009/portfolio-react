@@ -1,0 +1,45 @@
+{
+  "hackathons": [
+    {
+      "name": "AceHack 4.0",
+      "result": "15th of 300+ teams",
+      "project": "dwwp"
+    },
+    {
+      "name": "DUHacks 2.0",
+      "result": "Full-stack app built in 12 hours"
+    },
+    {
+      "name": "AceHack 3.0",
+      "result": "Organizing member; designed and maintained the event website"
+    }
+  ],
+  "collegeEvents": [
+    {
+      "name": "TechUtopia",
+      "result": "Led the work on the college fest's website, built with WordPress (Akash, 2026-12-26)"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Research paper on an IoT-based water wastage prevention system",
+      "status": "Under review, not published (Akash, 2026-12-26)",
+      "project": "dwwp",
+      "link": null
+    }
+  ],
+  "certifications": [
+    "Claude Code (Anthropic)",
+    "AWS SysOps course certificate (not the official AWS exam)",
+    "NPTEL Programming in C, Elite + Gold (IIT Kharagpur)",
+    "NPTEL Joy of Computing Using Python (IIT Madras)",
+    "Cambridge English Linguaskill"
+  ],
+  "scores": [
+    {
+      "test": "eLitmus pH Test",
+      "score": 89.08,
+      "note": "99.63 percentile in Verbal"
+    }
+  ]
+}

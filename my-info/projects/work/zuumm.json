@@ -1,0 +1,154 @@
+{
+  "slug": "zuumm",
+  "name": "Zuumm",
+  "kind": "work",
+  "tagline": "A travel platform where people plan and book flights, stays and custom trips through an AI chat assistant or regular search.",
+  "domain": "Travel booking",
+  "status": "active",
+  "role": "Full-stack developer on an existing team codebase. Works across the Django backend, the Python AI agent service, and the two Next.js web apps (customer and partner). Joined after the platform and its agent architecture were already in place.",
+  "period": {
+    "firstCommit": "2026-11-04",
+    "lastCommit": "2026-12-24"
+  },
+  "evidence": {
+    "commits": 127,
+    "byRepo": {
+      "backend": 48,
+      "aiAgents": 27,
+      "customerWeb": 20,
+      "partnerWeb": 32
+    },
+    "note": "Distinct commit titles by Akash on local and remote branches, without merges or stashes. The same change is often cherry-picked to a release branch, so the raw non-merge total (186) counts work twice. About half of the distinct changes (62) are on the release branches; contributions below are limited to those."
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Celery",
+    "FastAPI",
+    "Pydantic",
+    "LangGraph",
+    "Gemini API",
+    "AWS S3",
+    "Razorpay",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Material UI",
+    "Redux Toolkit"
+  ],
+  "contributions": [
+    {
+      "title": "Fact-based flight summaries in the AI assistant",
+      "what": "After a flight search, the assistant shows one short line: how many flights were found, on which airlines, the cheapest fare and the fastest option.",
+      "howItWorks": "The line used to be a paragraph written by a language model. Akash replaced that step with code that builds the sentence from the search results, so each search makes one fewer model call and the text cannot mention details that are not in the data. It handles one-way and round trips, direct-only and budget filters, empty results and missing fields, with automated tests.",
+      "skills": [
+        "Python",
+        "LangGraph",
+        "LLM output reliability",
+        "Automated testing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Multi-choice preferences in chat, from prompt to results",
+      "what": "Travellers can ask for several departure windows or hotel star ratings at once, such as morning or afternoon, or 3 and 4 star, and can choose preferred airlines or clear that filter.",
+      "howItWorks": "Changed the prompts, the structured-output schemas the model must fill, the shared conversation state, the search filters and the web preference panels together. Validators convert the older single-value format, so saved conversations still open.",
+      "skills": [
+        "Prompt design",
+        "Structured LLM output",
+        "Pydantic",
+        "Conversation state",
+        "React",
+        "TypeScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Group Tours backend",
+      "what": "The backend for browsing fixed group departures, asking for a custom group trip, saving a request as a draft and following it alongside other bookings.",
+      "howItWorks": "Built as a new Django app with its own data models, REST APIs, request lifecycle, email notification to the operations team, tests and API documentation. The admin screens let staff manage dates, image galleries and brochures without editing raw data. The web pages were mainly built by teammates.",
+      "skills": [
+        "Django",
+        "Django REST Framework",
+        "Data modelling",
+        "Django admin",
+        "AWS S3",
+        "API documentation"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Hotel quote expiry checks before payment",
+      "what": "Stops travellers from paying for a hotel quote that has already expired and asks them to search again.",
+      "howItWorks": "Records when the supplier priced the room and checks it at each step that leads to payment, including just before the background payment job runs.",
+      "skills": [
+        "Django",
+        "Celery",
+        "Payment flows",
+        "Third-party API integration",
+        "Automated testing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Consistent prices and fees",
+      "what": "The amount a customer sees, is charged and finds on the invoice follows the same whole-rupee rounding and the same fee settings.",
+      "howItWorks": "Applied one rounding rule across the backend, agent service, both web apps and document templates, and moved partner fee lookup into one shared helper used by booking and payment code.",
+      "skills": [
+        "Django",
+        "Razorpay",
+        "Next.js",
+        "Cross-service changes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Corporate booking controls",
+      "what": "Company bookings check the wallet balance before they are requested or approved, balance details are shown by role, and company admins can add an employee while booking.",
+      "howItWorks": "Added checks to the request, approval and automatic-payment paths in the backend, with matching messages and payment options in the partner web app.",
+      "skills": [
+        "Django REST Framework",
+        "Role-based access",
+        "React",
+        "TypeScript"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Flight results and seat selection tools",
+      "what": "Sorting by price, departure or arrival, fare rules visible on the results screen, and a seat map that can be filtered by maximum fare with a one-click cheapest seat.",
+      "howItWorks": "Built in both the customer and partner web apps. Each direction of a round trip keeps its own sort, and each flight segment keeps its own seat-price limit.",
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Material UI"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "A language model was writing a long paragraph above flight results that were already on screen.",
+      "approach": "Worked out that the useful facts could all be calculated from the results, then replaced the model call with a tested sentence builder.",
+      "result": "One fewer model call per flight search, and a summary that only states facts from the results."
+    },
+    {
+      "problem": "Hotel suppliers hold a quoted room for a limited time, but a traveller can take longer than that to reach payment.",
+      "approach": "Stored the time of the quote and checked it at every step before money moves, including just before the background payment job runs.",
+      "result": null
+    },
+    {
+      "problem": "Turning a single preference into a list would have broken conversations saved in the old format.",
+      "approach": "Added validators that accept both formats and convert old values on load, then updated the prompts, filters and web apps to use lists.",
+      "result": "Older saved values and older clients are still accepted."
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "Show how a plain sentence becomes a bookable result. As the visitor scrolls, a typed travel request breaks apart into preference chips (cities, dates, morning or afternoon, airline), the chips filter a stack of flight cards, and the cards settle into the one-line summary: count, cheapest, fastest. Visitors can toggle a chip and watch the summary recalculate, which demonstrates the real idea behind the work: the model interprets the request, and code states the facts. Use made-up sample flights."
+}

@@ -1,0 +1,105 @@
+/* ChipBoard — microchip viz for the Tools/Languages section.
+   The SVG scales to its container width; everything inside is positioned in
+   viewBox units (760x560). Skill chips inside foreignObjects use regular
+   HTML/CSS so icons + names are easy to style. */
+
+.chip-board {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  aspect-ratio: 760 / 560;
+  position: relative;
+}
+
+.chip-board-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* === Skill chip (HTML inside foreignObject) === */
+
+.skill-chip {
+  --skill-chip-accent: var(--v2-blue);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: var(--v2-bg-85);
+  border: 1px solid var(--skill-chip-accent);
+  color: var(--v2-text-primary);
+  box-shadow: 0 0 18px -6px var(--skill-chip-accent),
+    inset 0 0 0 1px var(--v2-bg-icon-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: default;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px -4px var(--skill-chip-accent),
+    inset 0 0 0 1px var(--v2-border);
+}
+
+.skill-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--skill-chip-accent);
+  flex-shrink: 0;
+}
+
+.skill-chip-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.skill-chip-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* === Animated current pulse on connector paths === */
+
+.chip-pulse {
+  stroke-dasharray: 60 480;
+  stroke-dashoffset: 540;
+  animation: chip-pulse-flow linear infinite;
+}
+
+@keyframes chip-pulse-flow {
+  0%   { stroke-dashoffset: 540; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;   opacity: 0; }
+}
+
+/* === Responsive === */
+
+@media (max-width: 768px) {
+  .chip-board {
+    max-width: 100%;
+  }
+  .skill-chip-name {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-pulse {
+    animation: none;
+    opacity: 0.5;
+  }
+}

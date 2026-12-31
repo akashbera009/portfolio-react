@@ -1,0 +1,201 @@
+/* v2 About — hero + "How I Build" traits.
+   Two-column hero on desktop (text left, Frame3D photo right), stacks on
+   mobile. Tooltip card CSS lives in src/v2/components/Cards/toolTipMiniCard.css. */
+
+.about-main {
+  position: relative;
+  width: 100%;
+  padding: 4rem 2rem 6rem;
+  overflow: visible;
+}
+
+.about-layout {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+/* ===== HERO ===== */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-text-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.greeting {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.25rem;
+  color: var(--v2-text-greeting);
+  letter-spacing: 0.05em;
+}
+
+.hero-name-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.name-label {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--v2-text-primary);
+}
+
+.hero-name-img {
+  height: 3.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.hero-sub-header {
+  margin: 0.5rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  background: linear-gradient(90deg, var(--v2-blue), var(--v2-purple), var(--v2-blue));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift-about 3s linear infinite;
+}
+
+@keyframes gradient-shift-about {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.hero-description {
+  margin: 0;
+  color: var(--v2-text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 36rem;
+}
+
+/* Actions row: social tooltip cards + Gmail button */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-social-cards {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-gmail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--v2-text-white);
+  background: linear-gradient(135deg, var(--v2-bg-btn-dark-1), var(--v2-bg-btn-dark-2));
+  border: 1px solid var(--v2-blue-40);
+  box-shadow: 0 6px 18px -8px var(--v2-blue-35);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.hero-gmail-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px var(--v2-blue-50);
+  background: linear-gradient(135deg, var(--v2-bg-btn-dark-2), var(--v2-bg-btn-dark-1));
+}
+
+/* ===== HERO · image side ===== */
+
+.hero-image-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== TRAITS · "How I Build" ===== */
+
+.traits-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--v2-text-primary);
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--v2-blue), var(--v2-purple));
+  border-radius: 3px;
+}
+
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-image-section {
+    order: -1;
+  }
+  .hero-name-img {
+    height: 3rem;
+  }
+  .hero-sub-header {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-main {
+    padding: 2.5rem 1.25rem 4rem;
+  }
+  .about-layout {
+    gap: 3.5rem;
+  }
+  .hero-social-cards {
+    gap: 1rem;
+  }
+  .hero-actions {
+    gap: 1.25rem;
+  }
+}

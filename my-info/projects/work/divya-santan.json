@@ -1,0 +1,92 @@
+{
+  "slug": "divya-santan",
+  "name": "Divya Santan",
+  "kind": "work",
+  "tagline": "A healthcare application focused on pregnancy care, currently in pre-release development.",
+  "domain": "Healthcare",
+  "status": "pre-release",
+  "role": "Backend developer. Joined an existing Django codebase and has been its main committer since late November 2026, adding features and fixes on a foundation set up by teammates.",
+  "period": {
+    "firstCommit": "2026-11-24",
+    "lastCommit": "2026-12-22"
+  },
+  "evidence": {
+    "commits": 62,
+    "byRepo": {
+      "backend": 62
+    },
+    "note": "Distinct commit titles by Akash on local and remote branches, without merges; the raw non-merge total is 72. The count includes design notes, tests and some work that is not on the main branch (35 are)."
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Celery",
+    "pytest"
+  ],
+  "contributions": [
+    {
+      "title": "REST APIs for app and admin users",
+      "what": "New backend features covering both the app side and the staff side of the product.",
+      "howItWorks": "Each feature includes data models, additive database migrations, business logic kept in a service layer, role-based access and automated tests.",
+      "skills": [
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "API design"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Review-before-publish workflow",
+      "what": "Certain edits wait for staff approval before they become visible to other users.",
+      "howItWorks": "An edit is stored as a separate change request, so the live record stays untouched until it is approved. Requests and decisions are written to an activity history.",
+      "skills": [
+        "Workflow design",
+        "Data modelling",
+        "Audit logging"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Booking lifecycle rules",
+      "what": "Backend rules for how a booking moves between states, and who can change it at each point.",
+      "howItWorks": "Extended existing booking logic and kept the related screens, notifications and admin views consistent with the new states.",
+      "skills": [
+        "Business logic",
+        "State management",
+        "Django"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Scheduled background jobs",
+      "what": "Recurring jobs that move time-based work forward without a person starting them.",
+      "howItWorks": "Jobs are designed so that running twice on the same day has the same effect as running once.",
+      "skills": [
+        "Celery",
+        "Idempotency",
+        "Scheduling"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "engineeringStories": [
+    {
+      "problem": "Edits needed staff review, but the app still had to show correct information while a review was pending.",
+      "approach": "Kept proposed changes separate from live data and applied them only on approval, with a history of each decision.",
+      "result": "Unapproved details are not shown to other users."
+    },
+    {
+      "problem": "A scheduled job can be triggered more than once, and repeating the work would be harmful.",
+      "approach": "Gave each scheduled run an identity derived from its date, so a second trigger finds the first run instead of starting another.",
+      "result": "Covered by automated tests."
+    }
+  ],
+  "links": {
+    "live": null,
+    "repo": null
+  },
+  "portfolioAngle": "Keep this small until the product launches: a short card on careful backend work in healthcare. Interaction idea: a proposed edit sits beside a live record as the visitor scrolls, and only crosses over when they press Approve, leaving a line in a history list. Use neutral sample data with no health details or product screens."
+}

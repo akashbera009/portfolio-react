@@ -1,0 +1,4 @@
+# Private notes and generated files stay out of the code graph
+my-info/
+.playwright-mcp/
+dist/
