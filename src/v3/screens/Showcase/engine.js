@@ -6,6 +6,7 @@
 //
 // It writes styles directly instead of going through React state, because it
 // runs on every frame. React is only told when the step changes (onStep).
+import { neverRestBetween } from '../../lib/glide';
 import { clamp, mix, smooth } from '../../lib/math';
 import { FULL, OWN, OWN_TOPIC, PER_TOPIC, QUICK, buildMap, stepAt, topicOf } from '../../lib/timeline';
 import { createDeck } from './deck';
@@ -14,7 +15,7 @@ import { createOpening } from './opening';
 import { createStories, flareAt } from './stories';
 
 const PHONE_WIDTH = 820;
-const LID_EDGE = ['#ffcf9a', '#a5eaff', '#fff0a0', '#b3ecca', '#c6dcff'];
+const LID_EDGE = ['#8fb2ff', '#a5eaff', '#fff0a0', '#b3ecca', '#c6dcff'];
 const SIDE = [1, -1, 1, -1, 0]; // which way the laptop sits per topic: 1 right, -1 left
 const OPEN_SECONDS = 2.2;
 const BOOT_SECONDS = 1.95;
@@ -30,7 +31,8 @@ const DIMMED = 0.5; // the laptop behind the folders
 const BASE_SEEN = 0.3; // of the base below the hinge at that angle, in laptop widths
 const HINT_AFTER = 10_000; // ms on the first project before we show how to move on
 
-const centring = (s) => smooth(0.06, 0.9, s); // 0 on the right, 1 in the centre
+const CENTRED_AT = 0.9; // screen heights: the opening is over and the first project stands
+const centring = (s) => smooth(0.06, CENTRED_AT, s); // 0 on the right, 1 in the centre
 const isCentred = (s) => centring(s) > 0.8;
 // `step` is null until the first frame
 const isFirst = (step) => step !== null && step >= 0 && step < OWN && step % PER_TOPIC === 0;
@@ -493,6 +495,23 @@ export function createShowcase(track, { onStep }) {
     wake();
   };
 
+  // From the opening to the first project
+  const stopOpening = neverRestBetween(
+    () => {
+      const start = track.getBoundingClientRect().top + window.scrollY;
+      return { start, end: start + CENTRED_AT * window.innerHeight };
+    },
+    () => target === null
+  );
+  // From the folders to Education
+  const stopFinishing = neverRestBetween(
+    () => {
+      const end = track.getBoundingClientRect().bottom + window.scrollY;
+      return { start: end - stage.offsetHeight, end };
+    },
+    () => target === null
+  );
+
   const opening = createOpening(track, { still, signal: abort.signal, onChange: wake });
 
   wake();
@@ -528,6 +547,8 @@ export function createShowcase(track, { onStep }) {
     },
     destroy() {
       abort.abort();
+      stopOpening();
+      stopFinishing();
       opening.setActive(false);
       cancelAnimationFrame(frame);
       clearTimeout(idleTimer);
@@ -536,3 +557,6 @@ export function createShowcase(track, { onStep }) {
     },
   };
 }
+
+// While developing: a new engine cannot go on from the state the old one left on the page
+if (import.meta.hot) import.meta.hot.accept(() => window.location.reload());

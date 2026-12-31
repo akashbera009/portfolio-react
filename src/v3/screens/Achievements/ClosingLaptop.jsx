@@ -1,19 +1,21 @@
 // The laptop with the stickers. It takes over from the one of the projects behind the
 // folders, with an empty Finder window on its screen, stands half closed in Education, and
 // turns its back and closes in Achievements. stations.js says where it is, closingLaptop.css
-// how it stands there. `children` are on the back of the lid.
+// how it stands there. `screen` is what it shows in Education, `children` are on the back of
+// the lid.
 import { forwardRef, useEffect, useRef } from 'react';
 import Base from '../../components/Laptop/Base';
 import Slab from '../../components/Laptop/Slab';
 import { screens } from '../../components/Laptop/screens';
 import '../../components/Laptop/laptop.css';
 import '../../components/Laptop/screens.css';
+import Screen from '../Education/Screen';
 import { leanToPointer } from './lean';
 import './closingLaptop.css';
 
 const LastScreen = screens[screens.length - 1];
 
-const ClosingLaptop = forwardRef(function ClosingLaptop({ closed, children }, place) {
+const ClosingLaptop = forwardRef(function ClosingLaptop({ closed, screen, children }, place) {
   const shadow = useRef(null);
   const machine = useRef(null);
 
@@ -35,6 +37,7 @@ const ClosingLaptop = forwardRef(function ClosingLaptop({ closed, children }, pl
             <div className="display">
               <div className="screen is-on">
                 <LastScreen />
+                <Screen ref={screen} />
               </div>
             </div>
             <div className="glass">

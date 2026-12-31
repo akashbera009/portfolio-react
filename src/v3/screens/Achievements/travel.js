@@ -4,9 +4,10 @@
 // shakes. On phones there is text between the two places: there it leaves with the page
 // and slides onto the table from the left. With reduced motion it is in one or the other.
 import { clamp, mix, smooth } from '../../lib/math';
-import { finishScroll } from './glide';
+import { finishScroll } from '../../lib/glide';
 
 const SPEED = 11; // how quickly it follows the scroll
+const WAIT = 480; // milliseconds before going back up, so the letter is seen closing
 const BACK = 100; // pixels back up from the end of the page before it is lifted again
 
 // stage: its place in Achievements. mover: what is moved in it. spot: its place on the table.
@@ -140,6 +141,7 @@ export function travel({ stage, mover, spot, onAway, onPlaced }) {
   const stopGlide = finishScroll({
     range: () => path,
     isActive: () => path.holds,
+    wait: WAIT,
     onWait(waits) {
       waiting = waits && placed;
       if (placed) onPlaced(!waits);

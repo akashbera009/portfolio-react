@@ -13,7 +13,8 @@ import './achievements.css';
 const REST = 90; // milliseconds the pointer rests on a sticker before it is chosen
 
 // showcase, educationSpot: where the laptop comes from, see stations.js
-function Achievements({ spot, onPlaced, showcase, educationSpot }) {
+// screen: what it shows in Education
+function Achievements({ spot, onPlaced, showcase, educationSpot, screen }) {
   const place = useRef(null);
   const mover = useRef(null);
   const laptop = useRef(null);
@@ -75,7 +76,7 @@ function Achievements({ spot, onPlaced, showcase, educationSpot }) {
       <h2 id="achievements-title">What I picked up along the way</h2>
       <div ref={place} className="achievements-laptop">
         <div ref={mover} className="laptop-mover" onFocus={comeBack}>
-          <ClosingLaptop ref={laptop} closed={closed}>
+          <ClosingLaptop ref={laptop} closed={closed} screen={screen}>
             <div className={`stickers ${closed ? 'is-ready' : ''}`}>
               <span className="lid-initials" aria-hidden="true">
                 AB

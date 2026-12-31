@@ -11,6 +11,7 @@ function V3Root() {
   const contact = useRef(null);
   const showcase = useRef(null); // the laptop of the projects
   const spot = useRef(null); // where the laptop is in Education
+  const screen = useRef(null); // what it shows there
   useEffect(loadSplitforms, []);
   const goToContact = () => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,8 +21,8 @@ function V3Root() {
   return (
     <main className="v3">
       <Showcase ref={showcase} onContact={goToContact} />
-      <Education laptopSpot={spot} />
-      <Finale ref={contact} showcase={showcase} educationSpot={spot} />
+      <Education laptopSpot={spot} screen={screen} />
+      <Finale ref={contact} showcase={showcase} educationSpot={spot} screen={screen} />
     </main>
   );
 }

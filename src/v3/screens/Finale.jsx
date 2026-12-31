@@ -4,7 +4,7 @@ import { forwardRef, useRef, useState } from 'react';
 import Achievements from './Achievements/Achievements';
 import Contact from './Contact/Contact';
 
-const Finale = forwardRef(function Finale({ showcase, educationSpot }, contact) {
+const Finale = forwardRef(function Finale({ showcase, educationSpot, screen }, contact) {
   const spot = useRef(null); // the laptop's place on the table
   const [placed, setPlaced] = useState(null); // null when the letter does not wait for it
   return (
@@ -14,6 +14,7 @@ const Finale = forwardRef(function Finale({ showcase, educationSpot }, contact) 
         onPlaced={setPlaced}
         showcase={showcase}
         educationSpot={educationSpot}
+        screen={screen}
       />
       <Contact ref={contact} laptopSpot={spot} laptopPlaced={placed} />
     </>

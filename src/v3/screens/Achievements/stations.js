@@ -89,6 +89,8 @@ export function followStations({ place, mover, laptop, spot, showcase, onArrived
     laptop.style.translate = 'none';
     laptop.style.setProperty('--held', '0px'); // decide() sets it again
     parts.forEach((part) => part.style.setProperty('--away', 0));
+    const lidNow = laptop.dataset.lid;
+    laptop.dataset.lid = 'open'; // it needs the most room like that
     stopMoving();
     const box = place.getBoundingClientRect();
     middle = box.top + box.height / 2 - achievements.getBoundingClientRect().top;
@@ -107,11 +109,14 @@ export function followStations({ place, mover, laptop, spot, showcase, onArrived
     [place.style.position, mover.style.transform] = kept;
     laptop.style.translate = '';
     parts.forEach((part, i) => part.style.setProperty('--away', away[i]));
+    laptop.dataset.lid = lidNow;
     measured = layout();
   }
 
   function arrive() {
     arrived = true;
+    // From now on its lid moves alone, see Education/Screen.jsx
+    if (station === 'education') laptop.style.setProperty('--lid-time', '0.8s');
     place.classList.toggle('is-visiting', station !== 'achievements');
     if (station === 'folders') giveBack();
     onArrived(station);
@@ -124,6 +129,7 @@ export function followStations({ place, mover, laptop, spot, showcase, onArrived
 
   function go(next, instant) {
     const turn = ++trip;
+    laptop.style.removeProperty('--lid-time');
     if (arrived) onLeave();
     arrived = false;
     station = next;

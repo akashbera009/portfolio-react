@@ -1,0 +1,71 @@
+/* Letters large enough to read while the lid is half closed */
+.education-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 2.6em minmax(0, 1fr);
+  background: #131313;
+  color: #f1efed;
+}
+.education-commands {
+  padding: 2.6cqw 4cqw;
+  font: 600 6.4cqw/1.5 var(--mono);
+}
+.education-commands p {
+  white-space: pre;
+}
+.education-commands p:not(.is-active) {
+  opacity: 0.55;
+}
+/* The first line opens no card */
+.education-commands p:not(:first-child) {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .education-commands p:not(:first-child):hover {
+    opacity: 1;
+  }
+  .education-commands p:not(:first-child, .is-active):hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+}
+.education-commands b {
+  color: var(--a);
+}
+.education-commands i {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: -0.2em;
+  background: currentColor;
+}
+
+/* Behind the folders the empty Finder window shows, as on the laptop of the projects that
+   it is swapped with there. This slides over it on the way to Education. */
+.closing[data-station='folders'] .education-screen {
+  translate: -101% 0;
+}
+.closing:not([data-station='folders']) .glare {
+  opacity: 0.35; /* less on the letters */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .closing:not([data-instant]) :is(.education-screen, .glare) {
+    transition: 0.65s cubic-bezier(0.3, 0.75, 0.2, 1);
+    transition-property: translate, opacity;
+  }
+  /* Gone before the swap, also when the laptop hurries back, see stations.js */
+  .closing[data-station='folders']:not([data-instant]) :is(.education-screen, .glare) {
+    transition-duration: 0.35s;
+  }
+  .education-commands i {
+    animation: command-blink 1.1s steps(1) infinite;
+  }
+  @keyframes command-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}

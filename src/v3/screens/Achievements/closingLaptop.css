@@ -10,6 +10,10 @@
   --facing: 22deg;
   --lid: 0.55;
 }
+/* Set in Education/Screen.jsx */
+.closing[data-station='education'][data-lid='open'] {
+  --lid: 0;
+}
 .closing[data-station='achievements'] {
   --facing: var(--last-turn);
   --shut: 1;
@@ -133,6 +137,11 @@
     rotateY(calc(var(--facing) + var(--table-turn)))
     translateZ(calc(var(--laptop) * -0.32));
   pointer-events: none; /* only the stickers take the pointer */
+}
+/* In Education the laptop opens for it, see Education/Screen.jsx */
+.closing[data-station='education'] :is(.lid, .base) {
+  pointer-events: auto;
+  cursor: pointer;
 }
 .closing .lid {
   /* 1px up, so the lid and the base never cross */
@@ -268,7 +277,7 @@
       --deep var(--slide),
       --facing var(--station-time) cubic-bezier(0.5, 0.05, 0.35, 1),
       --shut var(--shutting),
-      --lid var(--shutting),
+      --lid var(--lid-time, var(--station-time)) cubic-bezier(0.6, 0.05, 0.4, 1),
       translate var(--lift, 0.35s ease-out);
   }
 }

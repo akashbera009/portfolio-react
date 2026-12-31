@@ -12,7 +12,7 @@ Last updated: 2027-01-01
 | 1. Opening | Name, buttons, laptop showing GitHub, LinkedIn and LeetCode | Text leaves, laptop moves to the centre |
 | 2. Projects | One laptop, 4 topics, 3 projects each | Laptop stays on screen, its content changes |
 | 3. Own projects | Four blue Mac folders that come out of the laptop; each opens into a window | Laptop stays on screen, then steps back behind the folders |
-| 4. Education | Three stacked cards: College, Class 12, Class 10, and the half-closed laptop | Scrolls normally. The laptop comes over from the folders. The cards come in from the right once |
+| 4. Education | Three stacked cards: College, Class 12, Class 10, and the half-closed laptop | The page goes on to it by itself from the folders, and never rests in between. The laptop comes over from the folders and types a command for each card, which comes in from the right with it, once. Then its lid closes halfway |
 | 5. Achievements | The laptop, now with ten stickers on its lid | The laptop comes over from Education, turns around and closes. Then it leaves for the table in Contact |
 | 6. Contact | The closed laptop on a table, a phone with Akash's hobbies, a letter to fill in, email and profile links | Past a set point the page finishes by itself: the laptop is put down, then the envelope opens. Back up, the same in reverse |
 
@@ -22,7 +22,7 @@ Sections 1 to 3 share one long scroll while the laptop stays on screen. Distance
 
 | From | Topic (colour) | Project | On the laptop |
 |---|---|---|---|
-| 0 | Opening (amber) | | GitHub, LinkedIn, LeetCode |
+| 0 | Opening (royal blue) | | GitHub, LinkedIn, LeetCode. Goes on to 0.9 by itself once started |
 | 0.36 | Mobile (cyan) | TotalGhar | Code, with the app on a phone |
 | 1.36 | | Wanderobe | React Native upgrade, with the app on a phone |
 | 1.81 | | Thousand Greens | Swift and Kotlin code, with the app on a phone |
@@ -36,13 +36,13 @@ Sections 1 to 3 share one long scroll while the laptop stays on screen. Distance
 | 5.41 | | Noto | Note summary |
 | 5.86 | | Learning now | Tool-calling program |
 | 6.31 | Own projects (blue) | | Terminal, then Finder with four folders, which fly out |
-| 7.21 | | | The folders scroll away, Education follows |
+| 7.21 | | | The folders scroll away and Education comes in, by itself once started |
 
 There is always exactly one topic showing, and exactly one laptop from the opening to the end of the page. A change of project plays to the end by itself, so stopping anywhere looks finished.
 
 ## 1. Opening
 
-**When the page loads:** the laptop starts almost closed on the right (below the text on phones). The lid opens in about 2 seconds and the amber light behind it grows.
+**When the page loads:** the laptop starts almost closed on the right (below the text on phones). The lid opens in about 2 seconds and the royal blue light behind it grows.
 
 **Profiles**
 - One profile is on the laptop, the other two float small beside it. LinkedIn starts on the laptop, with GitHub on the left and LeetCode on the right.
@@ -62,6 +62,8 @@ There is always exactly one topic showing, and exactly one laptop from the openi
 3. At 0.36 the text and product names fade out, the profiles slide off the screen to the left, the light turns cyan and the Mobile text comes in.
 
 Scrolling back to the top reverses this, and the profiles start moving again.
+
+**It never rests in between:** after 30% of the way to the first project the page goes on by itself, in under a second, until the laptop is in the centre (0.9). The same on the way up. It works like the way from the folders to Education, see section 3.
 
 ## 2. Projects
 
@@ -98,6 +100,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 - **Coming in:** after the last AI project a terminal slides in on the laptop and types `cd ..`, then `open own-projects`. A Finder window with four small folders opens. After about half a second the folders fly out of the screen one after another and land in a row, while the laptop moves back behind them and gets darker, and its light gets weaker. About 3.5 seconds in all. It plays by itself.
 - **The laptop behind them:** its Finder window is empty now, because the folders have left it.
+- **On to Education:** the page never rests between the folders and Education. After 30% of the way it goes on by itself, in under a second. Stopped earlier, it also finishes in the direction of the last scroll after a quarter of a second; a tiny move goes back, but one press of an arrow key is enough. The same on the way up. Scrolling the other way turns it around at any moment. On touch screens it waits until the finger is off and the page has come to rest. Not with reduced motion.
 - **Scrolling on quickly:** the terminal is skipped and the folders come out faster.
 - **Going back up:** the folders fly back into Finder first (0.7 seconds), then the last AI project returns. No terminal.
 - **Things I built on my own time:** four blue folders like the ones on a Mac, straight in a row: Water saver, YuktiVerse, Meridian and Inventory management. Each has its own icon pressed into the front. Under it are its name, one line and a tag with a coloured dot (Live, In use, Code only). On phones they stand two by two, without the line. On low windows they are smaller, so all four always fit.
@@ -110,23 +113,26 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 ## 4. Education
 
 - **Where I studied:** three cards on top of each other: College in front, then Class 12, then Class 10. The cards behind still show their name, result and years.
-- **The laptop:** when the section is a little less than half on screen, the laptop leaves its place behind the folders, brightens, passes behind the text and stands below it, turned towards the cards, with its lid half closed. About 1.4 seconds. On phones it is small, between the text and the cards. It has no light of its own here. Scrolling back up takes it behind the folders again, faster if the visitor is already back at them.
+- **The laptop:** when the section is a little less than half on screen, the laptop leaves its place behind the folders, brightens, passes behind the text and stands below it, turned towards the cards, with its lid open. About 1.4 seconds. On phones it is small, between the text and the cards. It has no light of its own here. A terminal slides over the empty Finder window on its screen on the way, and off it again on the way back. Scrolling back up takes it behind the folders again, faster if the visitor is already back at them.
 - **Shape:** the right edges line up, so the cards behind step in from the left only. Every card is tilted, with its top-left corner leaning away.
-- **Coming in:** when about a third of the stack is on screen, the cards slide in from the right and land on top of each other: Class 10, Class 12, then College, about 1.5 seconds in all. Then the grade bars rise. Scrolling only starts this; it does not control it. It plays once per page load.
+- **Coming in:** when about a third of the stack is on screen, the laptop types `cd education`, then `open class-10`, `open class-12` and `open college`. Each command is typed as fast as its card moves: the card slides in from the right and lands on the others, about 3.5 seconds in all. Then the grade bars rise, and 0.8 seconds later the lid closes halfway. Scrolling only starts this; it does not control it. It plays once per page load.
 - **Clicking a card behind:** it lifts out and lands in front, the others move back.
 - **Clicking the front card:** nothing happens, so nobody changes cards by mistake.
-- **Light:** one slanted beam crossing behind the stack, from the upper right to the lower left, in the colour of the front card: College cyan, Class 12 yellow, Class 10 green (the colours of Mobile, Web and Backend).
+- **Light:** one slanted beam crossing behind the stack, from the upper right to the lower left, in the colour of the front card. College is royal blue like the opening, Class 12 cyan, Class 10 green. The edges, names, % signs and lit bars of the cards have the same colours. It fades out before the top and bottom of the section, so there is no line between the sections.
 - **College:** the grade of each of the 8 semesters as bars. Semesters 7 and 8 are lit, with "Also working at DianApps" under them.
 - **Class 12 and Class 10:** the percentage in very large type on the left, the school in the bottom right corner.
-- **Pointing at the degree or the school under it** (the school is in the colour of the light behind the cards, underlined with dots): the wind blows the letters of the school away in small fragments, and those build a small card with a photo, the name, a line about it and the years. About 1.5 seconds. Only a faint trace of the name stays. On Class 12 and Class 10 the percentage gets smaller to make room.
+- **Pointing at the degree or the school under it** (the school is in the card's colour, underlined with dots): the wind blows the letters of the school away in small fragments, and those build a small card with a photo, the name, a line about it and the years. About 1.5 seconds. Only a faint trace of the name stays. On Class 12 and Class 10 the percentage gets smaller to make room.
 - **Moving away:** the card falls into fragments that drift off and vanish into thin air, while the name comes back in its place. About 0.9 seconds. This also works halfway. The card stays while the pointer is on it. Esc closes it too.
 - **Phones:** heading above, the same stack below. Tapping the name builds the small card; tapping the name again or anywhere else takes it apart.
 - **Keyboard:** Tab goes to each card, Enter or Space brings it to the front. On the front card, Tab then goes to the name of the place, and Enter or Space builds its small card.
 
+- **Pointing at the laptop** (tapping it on phones) opens the lid again; that first tap changes nothing else. Clicking `open class-12` or another command brings that card to the front, like clicking the card. The line of the front card is bright and has the cursor. After 4 seconds without moving the pointer on the laptop, the lid closes halfway again.
+- **On to Achievements:** the page does not rest between Education and Achievements either. It works like the way from the folders, see section 3. If the section is taller than the window, as on phones, it can be scrolled to its end first.
+
 ## 5. Achievements
 
 - **What I picked up along the way:** the laptop turns around and closes. On its lid is one sticker per achievement: hackathons, a college fest, certificates, a test score and a paper.
-- **Coming in:** when half of the laptop's place is on screen, it leaves its spot in Education. In one movement it goes to the right, turns its back, which shows the stickers, and closes its lid, while the view moves above it. All of it starts and stops together, in about 2.4 seconds. The amber light of the opening comes up behind it. Scrolling only starts this. Then the corner of the first sticker, AceHack 4.0, peels up.
+- **Coming in:** when half of the laptop's place is on screen, it leaves its spot in Education. In one movement it goes to the right, turns its back, which shows the stickers, and closes its lid, while the view moves above it. All of it starts and stops together, in about 2.4 seconds. The royal blue light of the opening comes up behind it. Scrolling only starts this. Then the corner of the first sticker, AceHack 4.0, peels up.
 - **Going back up:** the same in reverse: it opens halfway, turns to the front and returns to its spot in Education. Turning around works at any moment.
 - **Resting the pointer on a sticker** (tapping it on phones): its corner peels up, and the text on the left shows the name, the result, a line about it and a link to the code if there is one. It stays until another sticker is chosen. Passing over a sticker on the way to another one changes nothing.
 - **Moving the mouse:** the laptop leans softly towards the pointer, up to 8 degrees sideways and 6 up or down. It starts as the lid closes. Not on touch screens or with reduced motion.
@@ -137,8 +143,9 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 ## 6. Contact
 
-- **Have something to build?:** a table fills the lower part of the section. On the left the closed laptop with its stickers lies flat on it, seen from low above the table with one front corner towards the visitor, below the title, the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab. On the right a letter stands in an open envelope. The envelope is black, with thin amber lines inside, and Akash's name, role and email address are printed on it. The blanks of the letter are the form: name, what it is about, email address.
-- **The laptop arrives:** it follows the scroll position at first. After 30% of the way the page goes on to the end by itself, in about 1 second: the laptop sinks, gets smaller and goes to the left, and the table comes up under it. The amber light goes out on the way. The title and links become visible at the end, once the laptop has passed. Then the laptop is put down on the table.
+- **Have something to build?:** a table fills the lower part of the section. On the left the closed laptop with its stickers lies flat on it, seen from low above the table with one front corner towards the visitor, below the title, the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab. On the right a letter stands in an open envelope. The envelope is black, with thin royal blue lines inside, and Akash's name, role and email address are printed on it. The blanks of the letter are the form: name, what it is about, email address.
+- **No border above it:** Contact has the same background as Achievements, so on the way the two look like one page. The first thing that sets it apart is the edge of the table.
+- **The laptop arrives:** it follows the scroll position at first. After 30% of the way the page goes on to the end by itself, in about 1 second: the laptop sinks, gets smaller and goes to the left, and the table comes up under it. The royal blue light goes out on the way. The title and links become visible at the end, once the laptop has passed. Then the laptop is put down on the table.
 - **The phone on the stand:** it stands behind the back right corner of the laptop, which covers part of its foot. It is dark at first and lights up when the envelope is picked up. Its screen is then at full brightness: soft light in the colour of the hobby falls on its frame, the stand and the air around it, and changes with the hobby. It shows Akash's hobbies one at a time, 3.2 seconds each: origami, photography, chess, badminton. Clicking origami or photography opens Instagram in a new tab; chess and badminton have no link. Pointing at the phone holds the one showing.
 - **The envelope opens:** until then it stands closed on the table, leaning against the phone stand with its top-right corner furthest in. The laptop being put down starts it: a short rest, then it is lifted, comes over to the right, turns to the visitor and opens, and the letter rises out of it, in under 3 seconds. Clicking it or reaching it with Tab opens it too.
 - **Scrolling back up** plays the same backwards. After about 100 pixels (more on low windows, where the title has to stay in reach) the letter goes back in, the envelope closes and leans on the stand again, the phone goes dark, and the page returns to Achievements by itself with the laptop. What was written in the letter is kept.
@@ -158,7 +165,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.
-- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the card of a school appears without fragments, the folders are out as soon as own projects is reached, the laptop is at once in its place in each section, half closed in Education and closed from Achievements on, the page never scrolls by itself, the hobbies on the phone do not change by themselves, and the letter is already out and changes to "On its way." without flying.
+- **Reduced motion:** the lid is already open, profiles do not move by themselves (clicking still swaps them), there are no terminals or slides, stories are shown finished, the project folders open and close without the flying window, the education cards are already stacked and swap without moving, the commands are already typed on a half-closed laptop, whose lid opens and closes without moving, the card of a school appears without fragments, the folders are out as soon as own projects is reached, the laptop is at once in its place in each section, half closed in Education and closed from Achievements on, the page never scrolls by itself, the hobbies on the phone do not change by themselves, and the letter is already out and changes to "On its way." without flying.
 - **Screen readers:** the laptop is skipped. They get the full project list and the profile numbers as text.
 
 ## Where to change things
@@ -179,7 +186,10 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Own projects: the Finder window | `components/Laptop/screens/Finder.jsx` |
 | Own projects: look of the folders and the window | `screens/MoreWork/moreWork.css` |
 | Education cards: text, grades, order, colour | `data/education.js` |
-| Education cards: tilt, coming in, size | `--tilt`, `--between`, `--card-height`, `card-in` in `screens/Education/education.css` |
+| Education cards: tilt, coming in, size | `--tilt`, `--card-height`, `card-in` in `screens/Education/education.css` |
+| Education: when each card comes in with its command, and how fast | `screens/Education/opening.js` |
+| Education: when the lid closes halfway | `REST` and `IDLE` in `screens/Education/Screen.jsx` |
+| Education: what the laptop types | `educationCommand` and `folder` in `data/education.js` |
 | Education: photo and text of a school's small card | `photo` and `about` in `data/education.js` |
 | Education: speed, size and path of the fragments | Top of `screens/Education/fragments.js` |
 | Education: look of the small card | `screens/Education/place.css` |
@@ -207,11 +217,12 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Contact: light of the phone's screen | `.phone-light` in `screens/Contact/phoneStand.css`; its colour is the hobby's in `data/hobbies.js` |
 | Contact: look of the envelope | `screens/Contact/Envelope.jsx` |
 | Contact: moves and speed of the envelope | `screens/Contact/envelopeMoves.js` |
-| Contact: where the page starts to finish by itself, and how fast | Top of `screens/Achievements/glide.js`, `BACK` in `travel.js` next to it |
+| Contact: where the page starts to finish by itself, and how fast | Top of `lib/glide.js`, `BACK` and `WAIT` in `screens/Achievements/travel.js` |
+| From the folders to Education and on to Achievements: when and how fast the page goes on by itself | Top of `lib/glide.js` |
 | Contact: path and speed of the laptop | `place` and `SPEED` in `screens/Achievements/travel.js` |
 | Contact: the laptop's place and size on the table, the table | `.contact-laptop`, `.contact-table` in `screens/Contact/contact.css` |
 | Contact: angle of the laptop on the table | `--table-tilt` (how flat) and `--table-yaw` (how far turned) in `screens/Achievements/closingLaptop.css` |
 | Contact: text of the letter and its messages | `screens/Contact/Letter.jsx` |
 | Contact: how a letter is sent | `screens/Contact/sendLetter.js` |
 | Contact: look of the letter | `screens/Contact/letter.css` |
-| Colours of text and light | `v3Root.css` |
+| Colours of text and light | `v3Root.css`: `--accent` is the default colour, royal blue. The edge of the lid is `LID_EDGE` in `screens/Showcase/engine.js` |

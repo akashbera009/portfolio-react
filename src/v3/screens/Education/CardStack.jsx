@@ -1,14 +1,17 @@
 // Cards on top of each other. They come in from the right once, when the stack is
-// first seen. Clicking one behind brings it to the front; clicking the front one
-// does nothing.
+// first seen: the laptop types a command for each one (opening.js). Clicking one behind
+// brings it to the front, and so does clicking its command on the laptop; clicking the front
+// one does nothing.
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Grades from './Grades';
 import Place from './Place';
+import { BETWEEN, CARD, FIRST } from './opening';
 
 const SWAP = 820; // milliseconds
 
-function CardStack({ cards }) {
+// screen: what the laptop shows, see Screen.jsx
+function CardStack({ cards, screen }) {
   const stack = useRef(null);
   const items = useRef([]);
   const swapping = useRef(false);
@@ -21,16 +24,18 @@ function CardStack({ cards }) {
         if (!entry.isIntersecting) return;
         setSeen(true);
         observer.disconnect();
+        screen.current.start();
       },
       { threshold: 0.35 }
     );
     observer.observe(stack.current);
     return () => observer.disconnect();
-  }, []);
+  }, [screen]);
 
   function pick(picked) {
     if (swapping.current || order[0] === picked) return;
     const next = [picked, ...order.filter((card) => card !== picked)];
+    screen.current.setFront(picked);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setOrder(next);
       return;
@@ -74,25 +79,28 @@ function CardStack({ cards }) {
     };
   }
 
+  // The commands on the laptop bring a card to the front too
+  useEffect(() => screen.current.listen(pick));
+
   return (
     <div
       ref={stack}
       className={`education-stack ${seen ? 'is-seen' : ''}`}
-      style={{ '--count': cards.length }}
+      style={{ '--count': cards.length, '--first': `${FIRST}ms`, '--between': `${BETWEEN}ms`, '--card-in': `${CARD}ms` }}
     >
       <div className="education-glow" aria-hidden="true">
-        {cards.map(({ label, light }, i) => (
-          <i key={label} className={`light light-${light} ${i === order[0] ? 'is-on' : ''}`} />
+        {cards.map(({ label, tone }, i) => (
+          <i key={label} className={`light tone-${tone} ${i === order[0] ? 'is-on' : ''}`} />
         ))}
       </div>
       <ul>
-        {cards.map(({ label, years, result, name, place, photo, about, light, grades, job }, i) => (
+        {cards.map(({ label, years, result, name, place, photo, about, tone, grades, job }, i) => (
           <li
             key={label}
             ref={(item) => {
               items.current[i] = item;
             }}
-            className={`card light-${light} ${i === order[0] ? 'is-front' : ''}`}
+            className={`card tone-${tone} ${i === order[0] ? 'is-front' : ''}`}
             style={{ '--place': order.indexOf(i), '--from-back': cards.length - 1 - i }}
           >
             <div className="card-top">

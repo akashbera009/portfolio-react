@@ -23,7 +23,7 @@ const Sheet = ({ d, fill = 'url(#envelope-paper)' }) => (
 const Lining = ({ id, angle }) => (
   <pattern id={id} width="15" height="20" patternUnits="userSpaceOnUse" patternTransform={`rotate(${angle})`}>
     <rect width="15" height="20" fill="#111112" />
-    <rect x="5" width="1.7" height="20" fill="#ffb35c" />
+    <rect x="5" width="1.7" height="20" fill="var(--accent)" />
   </pattern>
 );
 
@@ -57,7 +57,7 @@ export const EnvelopeFlap = forwardRef(function EnvelopeFlap(_props, ref) {
       <div className="is-outside">
         <svg viewBox={`0 0 ${WIDTH} ${FLAP}`} textAnchor="end">
           <Sheet d={FLAP_SHAPE} />
-          <text x={right(92)} y="48" fontSize="30" fontWeight="700" fill="#ffb35c">
+          <text x={right(92)} y="48" fontSize="30" fontWeight="700" fill="var(--accent-text)">
             {profile.name}
           </text>
           <text x={right(92)} y="76" fontSize="18" fill="#c9c8ce">

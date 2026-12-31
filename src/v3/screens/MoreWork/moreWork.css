@@ -176,7 +176,7 @@
   background: #32d15b;
 }
 .folder-tag.is-in-use::before {
-  background: var(--amber);
+  background: var(--accent);
 }
 @media (hover: hover) {
   .folder:hover .folder-name {

@@ -13,12 +13,13 @@
 
 .v3 {
   --ground: #1b1b1d;
-  --ground-warm: #1f1d1c;
   --ground-deep: #141211;
   --ink: #1c1a19;
   --line: #ffffff40;
-  --amber: #ffb35c;
-  --amber-text: #ffc58a;
+  /* Royal blue, the default colour of the page. As text on the dark ground it is lighter. */
+  --accent: #2b66f6;
+  --accent-hover: #1d53d8;
+  --accent-text: #8fb2ff;
   --soft: #d8d5d2;
   --gutter: max(5vw, 16px);
   --edge: max(3vw, 16px);
@@ -33,7 +34,7 @@
 }
 
 /* One colour per topic, taken from its own tools: React, JavaScript, a server
-   terminal, and a cool blue. Amber belongs to the opening. */
+   terminal, and a cool blue. Royal blue belongs to the opening. */
 .topic-0 { --topic: #61dafb; }
 .topic-1 { --topic: #ffe95c; }
 .topic-2 { --topic: #a5e8c0; }
@@ -47,7 +48,7 @@
   opacity: 0;
   transition: opacity 0.7s;
 }
-.light-0 { --a: #ffb35c; --b: #ff9a3c; --c: #f07a1f; --d: #b95013; }
+.light-0 { --a: #4f82ff; --b: #1a56f5; --c: #0a3cc8; --d: #082470; }
 .light-1 { --a: #b8f1ff; --b: #61dafb; --c: #1fa6cc; --d: #0f5a73; }
 .light-2 { --a: #fff09a; --b: #f7df1e; --c: #d0a80f; --d: #6f5608; }
 .light-3 { --a: #8fe3b0; --b: #4fc98a; --c: #22a06b; --d: #12603f; }

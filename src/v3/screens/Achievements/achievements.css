@@ -23,7 +23,7 @@
   min-height: 230px; /* the longest one, so the section keeps its height */
 }
 .achievement h3 {
-  color: var(--amber-text);
+  color: var(--accent-text);
   font-size: clamp(20px, 1.7vw, 25px);
   font-weight: 800;
   font-stretch: 112%;
