@@ -132,6 +132,7 @@ export function followStations({ place, mover, laptop, spot, showcase, onArrived
     laptop.style.removeProperty('--lid-time');
     if (arrived) onLeave();
     arrived = false;
+    laptop.dataset.from = station;
     station = next;
     place.classList.add('is-visiting');
     if (instant) stopMoving();

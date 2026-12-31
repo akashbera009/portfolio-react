@@ -2,11 +2,11 @@
 // card moves. All in milliseconds after the stack is first seen.
 import { education, educationCommand } from '../../data/education';
 
-const START = 590; // the first command, once the laptop is past the title
-export const FIRST = 1150; // the first card, and its command
-export const BETWEEN = 650; // from one card to the next
-export const CARD = 900; // one card on its way in
-const GRADES = 1700; // from the last card setting off until its grades have risen
+const START = 150; // the first command
+export const FIRST = 350; // the first card, and its command
+export const BETWEEN = 250; // from one card to the next
+export const CARD = 650; // one card on its way in
+const GRADES = 1200; // from the last card setting off until its grades have risen
 export const FINISHED = FIRST + (education.length - 1) * BETWEEN + GRADES;
 
 const commands = [
