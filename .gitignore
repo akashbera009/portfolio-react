@@ -25,3 +25,6 @@ dist-ssr
 
 
 .playwright-mcp
+
+# graphify: generated code graph, rebuilt locally
+graphify-out/
