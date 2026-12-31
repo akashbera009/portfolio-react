@@ -32,6 +32,7 @@ Even when it is on, nothing is loaded or sent:
 | `project_time` | The visitor leaves that project or the tab | `section`, `item`, `seconds` | the same |
 | `contact_from_header` | Contact in the header | | `screens/Showcase/Showcase.jsx` |
 | `nav_click` | Any other button that moves the page: header, "See my work", project names, scroll hint, Top | `item` | the same |
+| `project_tag` | A project that is far away on the rope is clicked | `item` (topic: project) | the same |
 | `resume_open` | The Resume button on the opening. Visits straight to `/resume` are in Google's `page_view` | `place` | the same |
 | `resume_mode` | On a phone, the other way of showing the resume is chosen | `item` (page for "Original layout", read for "Larger text") | `screens/Resume/Resume.jsx` |
 | `resume_download` | "Download PDF" on `/resume` | | `screens/Resume/Resume.jsx` |

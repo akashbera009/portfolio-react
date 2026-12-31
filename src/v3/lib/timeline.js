@@ -9,6 +9,9 @@ export const PER_TOPIC = 3;
 export const STEPS = 13;
 export const OWN = 12; // the step of the own projects
 export const OWN_TOPIC = 4;
+// Which side of the screen the projects of a topic are on: 1 right, -1 left. The laptop
+// turns its screen that way, and the text about the topic is on the other side.
+export const SIDE = [1, -1, 1, -1, 0];
 const OPENING = 0.36;
 
 // Going down: the first step is longer because the laptop is still moving.

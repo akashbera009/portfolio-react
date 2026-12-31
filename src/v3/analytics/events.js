@@ -7,6 +7,7 @@ export const EVENTS = {
   project_time: 'The visitor leaves that project or the tab',
   contact_from_header: 'Contact in the header is clicked',
   nav_click: 'Any other button that moves the page is clicked',
+  project_tag: 'A project further along the rope is clicked',
   education_card: 'An education card, or its command on the laptop, is clicked',
   education_details: 'The details of a school were open for 1 second, once each',
   folder_open: 'An own project is opened',

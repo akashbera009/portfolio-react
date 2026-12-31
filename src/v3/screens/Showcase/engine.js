@@ -8,15 +8,15 @@
 // runs on every frame. React is only told when the step changes (onStep).
 import { neverRestBetween } from '../../lib/glide';
 import { clamp, mix, smooth } from '../../lib/math';
-import { FULL, OWN, OWN_TOPIC, PER_TOPIC, QUICK, buildMap, stepAt, topicOf } from '../../lib/timeline';
+import { FULL, OWN, OWN_TOPIC, PER_TOPIC, QUICK, SIDE, buildMap, stepAt, topicOf } from '../../lib/timeline';
 import { createDeck } from './deck';
 import { LEAVE, createFolders } from './folders';
 import { createOpening } from './opening';
 import { createStories, flareAt } from './stories';
+import { createTags } from './tags';
 
 const PHONE_WIDTH = 820;
 const LID_EDGE = ['#8fb2ff', '#a5eaff', '#fff0a0', '#b3ecca', '#c6dcff'];
-const SIDE = [1, -1, 1, -1, 0]; // which way the laptop sits per topic: 1 right, -1 left
 const OPEN_SECONDS = 2.2;
 const BOOT_SECONDS = 1.95;
 const BOOT_LEAVES = 0.82; // point in the boot where it slides off and the project behind it appears
@@ -72,7 +72,9 @@ export function createShowcase(track, { onStep }) {
   const showScreen = createDeck(all('.screen'), slide, { slideIn: false });
   const showApp = createDeck(all('.app'), (d) => `translateY(${d * 102}%)`, { slideIn: false });
   const showTopic = createDeck(all('.topic-text'), (d) => `translateX(${d * 80}px)`);
-  const showProject = createDeck(all('.project-text'), (d) => `translateY(${d * 34}px)`);
+
+  const isSmall = () => stage.clientWidth <= PHONE_WIDTH;
+  const tags = createTags(stage, { still, isSmall });
 
   let map = buildMap(FULL);
   let quick = false; // the end has been seen, so the track is short
@@ -204,7 +206,7 @@ export function createShowcase(track, { onStep }) {
   }
 
   function draw(s) {
-    const small = stage.clientWidth <= PHONE_WIDTH;
+    const small = isSmall();
 
     let next = stepAt(map, s);
     if (target !== null) {
@@ -224,8 +226,8 @@ export function createShowcase(track, { onStep }) {
     const lift = smooth(0, 0.62, opened);
     const centred = centring(s);
     const arrived = isCentred(s);
-    // On wide screens the right text waits until the laptop has moved off it.
-    showProject(step === OWN || (step === 0 && !arrived && !small) ? -1 : step);
+    // On wide screens the first project waits until the laptop has moved off its place.
+    tags.show(step === OWN || (step === 0 && !arrived && !small) ? -1 : step);
     if (booting.waiting && (topic > 0 || centred > 0.55)) startBoot();
     drawBoot();
 
@@ -250,20 +252,20 @@ export function createShowcase(track, { onStep }) {
     note.style.opacity = smooth(0.9, 1.2, s) * 0.8 * (1 - smooth(0, LEAVE, out));
   }
 
-  const backSize = () => (stage.clientWidth <= PHONE_WIDTH ? 0.8 : 0.54); // behind the folders
+  const backSize = () => (isSmall() ? 0.8 : 0.54); // behind the folders
 
   // The laptop and its light. Behind the folders it is further away and dimmed.
   function placeLaptop(s) {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
-    const small = width <= PHONE_WIDTH;
+    const small = isSmall();
     const lift = smooth(0, 0.62, opened);
     const centred = centring(s);
     const back = smooth(0.35, 1, out);
     const tiltX = tilt.x * (1 - back);
     const tiltY = tilt.y * (1 - back);
 
-    const sway = side();
+    const sway = -side(); // it makes room for the project and turns its screen to it
     const dip = Math.sin(cross.t * Math.PI); // the lid dips while the laptop crosses
     const beside = mix(small ? width * 0.015 : width * 0.198, sway * width * (small ? 0.012 : 0.03), centred);
     const x = beside * (1 - back);
@@ -547,6 +549,7 @@ export function createShowcase(track, { onStep }) {
     },
     destroy() {
       abort.abort();
+      tags.destroy();
       stopOpening();
       stopFinishing();
       opening.setActive(false);
