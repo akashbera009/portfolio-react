@@ -1,6 +1,8 @@
 // The opening, the four topics and the own projects, told on one laptop that stays on
 // screen while the page scrolls. engine.js does the moving.
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { stepChanged } from '../../analytics/followSections';
+import { track } from '../../analytics/track';
 import Icon from '../../components/Icon/Icon';
 import Laptop from '../../components/Laptop/Laptop';
 import Lights from '../../components/Laptop/Lights';
@@ -15,12 +17,17 @@ import './showcase.css';
 const TRACK_STYLE = { height: buildMap(FULL).height };
 
 const Showcase = forwardRef(function Showcase({ onContact }, ref) {
-  const track = useRef(null);
+  const trackElement = useRef(null);
   const engine = useRef(null);
   const [step, setStep] = useState(-1);
 
   useEffect(() => {
-    engine.current = createShowcase(track.current, { onStep: setStep });
+    engine.current = createShowcase(trackElement.current, {
+      onStep(next) {
+        setStep(next);
+        stepChanged(next);
+      },
+    });
     return () => engine.current.destroy();
   }, []);
 
@@ -29,21 +36,42 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
 
   const goTo = (next) => engine.current.goTo(next);
   const goToTop = () => engine.current.goToTop();
+  // For the buttons: `item` is the name under which the click is counted
+  const clickTo = (next, item) => {
+    track('nav_click', { item });
+    goTo(next);
+  };
+  const clickToTop = (item) => {
+    track('nav_click', { item });
+    goToTop();
+  };
+  const clickContact = () => {
+    track('contact_from_header');
+    onContact();
+  };
 
   return (
-    <div className="track" ref={track} style={TRACK_STYLE}>
+    <div className="track" ref={trackElement} style={TRACK_STYLE}>
       <div className="stage" data-el="stage">
         <nav className="topics-nav" aria-label="Topics">
-          <button className="nav-name" onClick={goToTop} aria-label={`${profile.name}, back to top`}>
+          <button
+            className="nav-name"
+            onClick={() => clickToTop('name')}
+            aria-label={`${profile.name}, back to top`}
+          >
             {profile.name}
           </button>
           {topics.map(({ id, nav }, i) => (
-            <button key={id} onClick={() => goTo(i * PER_TOPIC)} aria-current={topicOf(step) === i}>
+            <button
+              key={id}
+              onClick={() => clickTo(i * PER_TOPIC, id)}
+              aria-current={topicOf(step) === i}
+            >
               <Icon name={id} />
               {nav}
             </button>
           ))}
-          <button onClick={onContact}>
+          <button onClick={clickContact}>
             <Icon name="contact" />
             Contact
           </button>
@@ -54,16 +82,29 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
           <p className="hello-role">{profile.role}</p>
           <p>{profile.intro}</p>
           <div className="hello-actions">
-            <button className="button-main" onClick={() => goTo(0)}>
+            <button className="button-main" onClick={() => clickTo(0, 'see my work')}>
               See my work
             </button>
-            <a className="button-line" href={profile.resume} target="_blank" rel="noreferrer">
+            <a
+              className="button-line"
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => track('resume_open', { place: 'opening' })}
+            >
               Resume
             </a>
           </div>
           <div className="hello-links">
-            {profiles.map(({ label, href, proof }) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" data-profile>
+            {profiles.map(({ id, label, href, proof }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                data-profile
+                onClick={() => track('profile_open', { item: id, place: 'opening' })}
+              >
                 {label}
                 <span className="visually-hidden">: {proof}</span>
               </a>
@@ -89,7 +130,7 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
               {projects.map(({ name }, j) => (
                 <button
                   key={name}
-                  onClick={() => goTo(i * PER_TOPIC + j)}
+                  onClick={() => clickTo(i * PER_TOPIC + j, `${id}: ${name}`)}
                   aria-current={step === i * PER_TOPIC + j}
                 >
                   {name}
@@ -121,7 +162,7 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
           Screens redrawn for this page, with sample data.
         </p>
         {/* Shown by engine.js when someone stays on the first project. */}
-        <button className="scroll-hint" onClick={() => goTo(1)}>
+        <button className="scroll-hint" onClick={() => clickTo(1, 'scroll hint')}>
           <span className="hint-mouse">
             <Icon name="mouse" />
             Scroll to see the next project
@@ -151,7 +192,7 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
         {/* A folder that gets the focus before it is out: go there */}
         <MoreWork onReach={() => step !== OWN && goTo(OWN)} />
       </div>
-      <button className="top-button" data-el="top" onClick={goToTop}>
+      <button className="top-button" data-el="top" onClick={() => clickToTop('top button')}>
         <Icon name="up" />
         Top
       </button>

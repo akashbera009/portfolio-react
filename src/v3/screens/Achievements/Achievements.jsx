@@ -3,6 +3,7 @@
 // is chosen. On further scrolling the laptop goes to `spot`, its place on the table in
 // Contact (travel.js).
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../../analytics/track';
 import { achievements } from '../../data/achievements';
 import ClosingLaptop from './ClosingLaptop';
 import Sticker from './Sticker';
@@ -11,6 +12,7 @@ import { travel } from './travel';
 import './achievements.css';
 
 const REST = 90; // milliseconds the pointer rests on a sticker before it is chosen
+const LOOKING = 1000; // and before it counts as looked at
 
 // showcase, educationSpot: where the laptop comes from, see stations.js
 // screen: what it shows in Education
@@ -21,18 +23,31 @@ function Achievements({ spot, onPlaced, showcase, educationSpot, screen }) {
   const trip = useRef(null);
   const stations = useRef(null);
   const resting = useRef(0);
+  const looking = useRef(0);
+  const looked = useRef(new Set());
   const [closed, setClosed] = useState(false);
   const [picked, setPicked] = useState(null); // nothing is peeled until the lid is closed
   const { name, result, about, link } = achievements[picked ?? 0];
 
-  function pick(i) {
+  function leave() {
     clearTimeout(resting.current);
+    clearTimeout(looking.current);
+  }
+  function count(i) {
+    if (looked.current.has(i)) return;
+    looked.current.add(i);
+    track('sticker_view', { item: achievements[i].name });
+  }
+  function pick(i) {
+    leave();
     setPicked(i);
+    count(i);
   }
   // Passing over a sticker on the way to another one changes nothing
   function point(i) {
-    clearTimeout(resting.current);
+    leave();
     resting.current = setTimeout(setPicked, REST, i);
+    looking.current = setTimeout(count, LOOKING, i);
   }
 
   // A sticker that gets the focus while the laptop is somewhere else: to where its details are
@@ -69,7 +84,7 @@ function Achievements({ spot, onPlaced, showcase, educationSpot, screen }) {
     };
   }, [spot, onPlaced, showcase, educationSpot]);
 
-  useEffect(() => () => clearTimeout(resting.current), []);
+  useEffect(() => leave, []);
 
   return (
     <section className="achievements" aria-labelledby="achievements-title">
@@ -88,7 +103,7 @@ function Achievements({ spot, onPlaced, showcase, educationSpot, screen }) {
                   picked={picked === i}
                   onPick={() => pick(i)}
                   onPoint={() => point(i)}
-                  onLeave={() => clearTimeout(resting.current)}
+                  onLeave={leave}
                 />
               ))}
             </div>

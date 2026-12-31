@@ -2,6 +2,7 @@
 // and is dark until the envelope leaning on the stand is picked up. Then it is at full
 // brightness: its light has the colour of the hobby (the `color` of the stand).
 import { useEffect, useState } from 'react';
+import { track } from '../../analytics/track';
 import { hobbies } from '../../data/hobbies';
 import HobbyDrawing from './HobbyDrawing';
 import './phoneStand.css';
@@ -38,7 +39,10 @@ function PhoneStand({ lit }) {
         {sheets(8).map((i) => (
           <div key={i} className="hobby-phone" style={{ '--out': i + 1 }} />
         ))}
-        <div className="hobby-phone is-front">
+        <div
+          className="hobby-phone is-front"
+          onClick={() => track('hobby_click', { item: hobbies[shown].name })}
+        >
           <div className="phone-light is-around" />
           <ul
             className="hobbies"

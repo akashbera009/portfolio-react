@@ -1,4 +1,5 @@
 // Shared by every profile screen: the link around it and the usual top row.
+import { track } from '../../../../analytics/track';
 import Icon from '../../../Icon/Icon';
 import './profile.css';
 
@@ -14,6 +15,7 @@ export const Profile = ({ id, href, bright, children }) => (
     tabIndex={-1}
     draggable="false"
     data-bright={bright}
+    onClick={() => track('profile_open', { item: id, place: 'laptop' })}
   >
     {children}
   </a>

@@ -15,11 +15,16 @@ The repo has a `state.md` at the root that tracks the current multi-turn initiat
 
 Describes what a visitor sees on `/v3` and what happens to each section on scroll. Read it before changing v3. **When a change alters what a visitor sees or can do, update it in the same change**, including the scroll map and its "Last updated" date.
 
+## v3 analytics: `src/v3/ANALYTICS.md`
+
+Version 3 counts visits with Firebase Analytics. **Each time a section of v3 changes, check before committing that its events still work**: follow `.claude/rules/analytics.md` and run `npm run check:analytics`. `VITE_ANALYTICS` in `.env` is `off` for local work and stays off; `.env.production` turns it on for the live site.
+
 ## Common Commands
 
 - Develop: `npm run dev` (Vite serves on `0.0.0.0:3000` — see `vite.config.js`)
 - Build: `npm run build`
 - Preview build: `npm run preview`
+- Check the analytics events of v3: `npm run check:analytics`
 - Lint: `npm run lint` (flat ESLint config in `eslint.config.js`)
 - Deploy: `npm run deploy` (runs `vite build` then publishes `dist/` to GitHub Pages via `gh-pages`)
 
@@ -38,6 +43,7 @@ There is no test runner configured.
     - `screens/Showcase/engine.js` — drives everything from the scroll position. It writes styles directly (it runs every frame) and only tells React when the step changes. `lib/timeline.js` holds the scroll distances, `deck.js` the one-at-a-time switching, `stories.js` the small animations.
     - The opening shows GitHub, LinkedIn and LeetCode: one on the laptop, the others small beside it, swapping by themselves or on click (`screens/Showcase/opening.js`). Refresh the GitHub and LeetCode numbers with `npm run refresh:profiles`; LinkedIn is set by hand. All their text, links and order are in `data/profiles.js`; each has its own folder (screen and styles) in `components/Laptop/screens/profiles/`.
     - One laptop for the whole page, in two parts: `Showcase` draws it from the opening to the own projects (`MoreWork` is rendered inside its stage, and `folders.js` flies the folders out of Finder). Behind the folders the laptop of `screens/Achievements/` takes over, and `stations.js` takes it to Education and Achievements, `travel.js` to Contact. The two must look the same at that moment. CSS properties registered with `@property` are global: check that nobody else uses the name.
+    - `analytics/` — `events.js` lists the events, `track.js` sends them (Google's tag loads after the page; the `firebase` package is left out on purpose, see the file), `followSections.js` measures sections and time.
     - The global `section` style in `src/App.css` is undone in `v3Root.css`.
   - **`src/shared/`** — truly cross-version infrastructure imported by both v1 and v2:
     - `components/LoadingScreen/` (Suspense fallback)

@@ -1,10 +1,12 @@
 // What was studied and where. Pointing at it, or tapping it, blows the name of the
 // place into fragments that build a small card with a photo and a few details.
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
+import { track } from '../../analytics/track';
 import { createFragments } from './fragments';
 import './place.css';
 
 const STAY = 250; // milliseconds the card waits after the pointer has left
+const READING = 1000; // and it has to be open that long to count as looked at
 
 // One element per word, so that fragments.js can find where each one is
 const words = (text) =>
@@ -15,11 +17,12 @@ const words = (text) =>
     </Fragment>
   ));
 
-// `wind` is the way the fragments are blown: 1 to the right, -1 to the left
-function Place({ degree, name, years, photo, about, wind, isFront }) {
+// `card` is the name of the card it is on. `wind` is the way the fragments are blown: 1 to the right, -1 to the left
+function Place({ card, degree, name, years, photo, about, wind, isFront }) {
   const root = useRef(null);
   const fragments = useRef(null);
   const leaving = useRef(0);
+  const counted = useRef(false);
   const [open, setOpen] = useState(false);
   const id = useId();
   const isOpen = open && isFront;
@@ -45,6 +48,15 @@ function Place({ degree, name, years, photo, about, wind, isFront }) {
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, wind]);
+
+  useEffect(() => {
+    if (!isOpen || counted.current) return undefined;
+    const reading = setTimeout(() => {
+      counted.current = true;
+      track('education_details', { item: card });
+    }, READING);
+    return () => clearTimeout(reading);
+  }, [isOpen, card]);
 
   // It does not open again by itself when its card comes back to the front
   useEffect(() => {

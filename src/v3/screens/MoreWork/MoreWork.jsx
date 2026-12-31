@@ -2,6 +2,7 @@
 // grows into a window with the details. Closing sends it back into the folder.
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { track } from '../../analytics/track';
 import { moreWork } from '../../data/moreWork';
 import Folder from './Folder';
 import Page from './Page';
@@ -33,6 +34,7 @@ function MoreWork({ onReach }) {
 
   async function open(index, button) {
     if (moving.current || page.current.open) return;
+    track('folder_open', { item: moreWork[index].name });
     folder.current = button;
     if (isStill()) {
       flushSync(() => setShown(index));

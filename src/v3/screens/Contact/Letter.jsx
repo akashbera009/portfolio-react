@@ -3,6 +3,7 @@
 // letter goes back in and flies off only after it was really sent. The moves are in
 // envelopeMoves.js.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { track } from '../../analytics/track';
 import { formKey } from '../../data/contact';
 import { profile } from '../../data/profile';
 import { EnvelopeBack, EnvelopeFlap, EnvelopeFront } from './Envelope';
@@ -43,6 +44,7 @@ function Letter({ placed, open, setOpen, spot }) {
   const flap = useRef(null);
   const paper = useRef(null);
   const again = useRef(null);
+  const typedIn = useRef(new Set()); // the blanks, for the analytics. Never what was typed
   const moves = useRef(null); // see envelopeMoves.js. None with reduced motion
   const [step, setStep] = useState('writing'); // then 'sending', 'leaving' and 'sent'
   const [wrong, setWrong] = useState(null); // the blank that needs attention
@@ -111,6 +113,7 @@ function Letter({ placed, open, setOpen, spot }) {
   async function send(event) {
     event.preventDefault();
     if (step !== 'writing') return;
+    track('letter_send_click');
     const form = paper.current;
     const letter = {};
     BLANKS.forEach(({ name }) => (letter[name] = form.elements[name].value.trim()));
@@ -119,6 +122,7 @@ function Letter({ placed, open, setOpen, spot }) {
     setWrong(missing ?? null);
     setUnsent(null);
     if (missing) {
+      track('letter_incomplete', { item: missing.name });
       form.elements[missing.name].focus();
       return;
     }
@@ -127,10 +131,12 @@ function Letter({ placed, open, setOpen, spot }) {
     try {
       await sendLetter(form);
     } catch (error) {
+      track('letter_failed');
       setUnsent({ reason: error.message, email: mailTo(letter) });
       setStep('writing');
       return;
     }
+    track('letter_sent');
     if (moves.current) {
       setStep('leaving');
       // On phones the envelope can be below the screen. If it is in view nothing scrolls.
@@ -146,13 +152,20 @@ function Letter({ placed, open, setOpen, spot }) {
     requestAnimationFrame(() => paper.current?.elements.name.focus({ preventScroll: true }));
   }
 
+  function typed(name) {
+    if (wrong?.name === name) setWrong(null);
+    if (typedIn.current.has(name)) return;
+    typedIn.current.add(name);
+    track('letter_typed', { item: name });
+  }
+
   const blank = (name) => ({
     name,
     required: true,
     readOnly: step !== 'writing',
     'aria-invalid': wrong?.name === name,
     'aria-describedby': wrong?.name === name ? 'letter-note' : undefined,
-    onChange: () => wrong?.name === name && setWrong(null),
+    onChange: () => typed(name),
   });
 
   return (
@@ -218,7 +231,14 @@ function Letter({ placed, open, setOpen, spot }) {
               {wrong?.problem}
               {unsent && (
                 <>
-                  {unsent.reason} Or <a href={unsent.email}>email it to me</a>.
+                  {unsent.reason} Or{' '}
+                  <a
+                    href={unsent.email}
+                    onClick={() => track('email_click', { place: 'letter' })}
+                  >
+                    email it to me
+                  </a>
+                  .
                 </>
               )}
             </p>

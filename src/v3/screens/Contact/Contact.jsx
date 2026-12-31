@@ -1,6 +1,7 @@
 // A table: the closed laptop comes to rest on it (screens/Achievements/travel.js), a phone
 // stands behind its corner, and an envelope leaning on the stand is picked up and opened.
 import { forwardRef, useRef, useState } from 'react';
+import { track } from '../../analytics/track';
 import { contact } from '../../data/contact';
 import { profile } from '../../data/profile';
 import { profiles } from '../../data/profiles';
@@ -17,12 +18,22 @@ const Contact = forwardRef(function Contact({ laptopSpot, laptopPlaced }, ref) {
       <div className="contact-text">
         <h2>{contact.title}</h2>
         <p>{contact.text}</p>
-        <a className="contact-email" href={`mailto:${profile.email}`}>
+        <a
+          className="contact-email"
+          href={`mailto:${profile.email}`}
+          onClick={() => track('email_click', { place: 'contact' })}
+        >
           {profile.email}
         </a>
         <div className="contact-links">
-          {profiles.map(({ label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noreferrer">
+          {profiles.map(({ id, label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => track('profile_open', { item: id, place: 'contact' })}
+            >
               {label}
             </a>
           ))}

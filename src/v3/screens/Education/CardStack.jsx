@@ -4,6 +4,7 @@
 // one does nothing.
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { track } from '../../analytics/track';
 import Grades from './Grades';
 import Place from './Place';
 import { BETWEEN, CARD, FIRST } from './opening';
@@ -80,7 +81,12 @@ function CardStack({ cards, screen }) {
   }
 
   // The commands on the laptop bring a card to the front too
-  useEffect(() => screen.current.listen(pick));
+  useEffect(() =>
+    screen.current.listen((card) => {
+      track('education_card', { item: cards[card].label, place: 'laptop' });
+      pick(card);
+    })
+  );
 
   return (
     <div
@@ -102,6 +108,8 @@ function CardStack({ cards, screen }) {
             }}
             className={`card tone-${tone} ${i === order[0] ? 'is-front' : ''}`}
             style={{ '--place': order.indexOf(i), '--from-back': cards.length - 1 - i }}
+            // Here and not on the button, which does nothing on the front card
+            onClick={() => track('education_card', { item: label, place: 'card' })}
           >
             <div className="card-top">
               <h3>
@@ -123,6 +131,7 @@ function CardStack({ cards, screen }) {
                 </p>
               )}
               <Place
+                card={label}
                 degree={name}
                 name={place}
                 years={years}

@@ -5,6 +5,8 @@ import Showcase from './screens/Showcase/Showcase';
 import Education from './screens/Education/Education';
 import Finale from './screens/Finale';
 import { loadSplitforms } from './screens/Contact/sendLetter';
+import { followSections } from './analytics/followSections';
+import { startAnalytics } from './analytics/track';
 import './v3Root.css';
 
 function V3Root() {
@@ -13,6 +15,10 @@ function V3Root() {
   const spot = useRef(null); // where the laptop is in Education
   const screen = useRef(null); // what it shows there
   useEffect(loadSplitforms, []);
+  useEffect(() => {
+    startAnalytics();
+    return followSections();
+  }, []);
   const goToContact = () => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     contact.current.scrollIntoView({ behavior: still ? 'instant' : 'smooth' });

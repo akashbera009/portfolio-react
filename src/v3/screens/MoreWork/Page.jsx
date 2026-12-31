@@ -1,5 +1,6 @@
 // The Mac window that grows out of a folder. MoreWork.jsx opens, moves and closes it.
 import { forwardRef } from 'react';
+import { track } from '../../analytics/track';
 import Picture from './Picture';
 
 const Page = forwardRef(function Page({ project, onClose, onClosed }, ref) {
@@ -54,7 +55,13 @@ const Page = forwardRef(function Page({ project, onClose, onClosed }, ref) {
             </div>
             <div className="page-links">
               {project.links.map(({ label, href }) => (
-                <a key={href} href={href} target="_blank" rel="noreferrer">
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => track('project_link', { item: project.name, place: label })}
+                >
                   {label}
                 </a>
               ))}

@@ -226,3 +226,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Contact: how a letter is sent | `screens/Contact/sendLetter.js` |
 | Contact: look of the letter | `screens/Contact/letter.css` |
 | Colours of text and light | `v3Root.css`: `--accent` is the default colour, royal blue. The edge of the lid is `LID_EDGE` in `screens/Showcase/engine.js` |
+
+## Analytics
+
+Visits are counted without anything showing on the page: sections, time and clicks, never what someone typed. Opening the page once with `?me` leaves that browser out. Not counted in Europe, on test deployments or locally. Everything else is in `ANALYTICS.md`.
