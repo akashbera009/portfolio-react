@@ -1,6 +1,6 @@
 // The opening, the four topics and the own projects, told on one laptop that stays on
 // screen while the page scrolls. engine.js does the moving.
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { stepChanged } from '../../analytics/followSections';
 import { track } from '../../analytics/track';
 import Icon from '../../components/Icon/Icon';
@@ -9,8 +9,9 @@ import Lights from '../../components/Laptop/Lights';
 import { profile } from '../../data/profile';
 import { profiles } from '../../data/profiles';
 import { topics } from '../../data/topics';
-import { FULL, OWN, PER_TOPIC, buildMap, topicOf } from '../../lib/timeline';
+import { FULL, OWN, PER_TOPIC, SIDE, buildMap, topicOf } from '../../lib/timeline';
 import MoreWork from '../MoreWork/MoreWork';
+import ProjectTags from './ProjectTags';
 import { createShowcase } from './engine';
 import './showcase.css';
 
@@ -21,7 +22,8 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
   const engine = useRef(null);
   const [step, setStep] = useState(-1);
 
-  useEffect(() => {
+  // Before the page is drawn for the first time, or the laptop would jump to its place
+  useLayoutEffect(() => {
     engine.current = createShowcase(trackElement.current, {
       onStep(next) {
         setStep(next);
@@ -39,6 +41,10 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
   // For the buttons: `item` is the name under which the click is counted
   const clickTo = (next, item) => {
     track('nav_click', { item });
+    goTo(next);
+  };
+  const pickTag = (next, item) => {
+    track('project_tag', { item });
     goTo(next);
   };
   const clickToTop = (item) => {
@@ -120,7 +126,7 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
         <Laptop />
 
         {topics.map(({ id, title, text, projects }, i) => (
-          <div key={id} className={`topic-text topic-${i}`}>
+          <div key={id} className={`topic-text deck-item topic-${i} ${SIDE[i] < 0 ? 'is-right' : ''}`}>
             <div className="topic-title">
               <Icon name={id} />
               <h2>{title}</h2>
@@ -140,15 +146,7 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
           </div>
         ))}
 
-        {topics.flatMap(({ id, projects }, i) =>
-          projects.map(({ name, text, stack }) => (
-            <div key={`${id}-${name}`} className={`project-text topic-${i}`} aria-hidden="true">
-              <h3>{name}</h3>
-              <p>{text}</p>
-              <p className="project-stack">{stack}</p>
-            </div>
-          ))
-        )}
+        <ProjectTags step={step} onPick={pickTag} />
 
         <div className="products">
           <p>Products I have worked on</p>

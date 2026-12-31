@@ -228,16 +228,23 @@
   );
 }
 
-/* ---- topic on the left, project on the right ---- */
-.topic-text,
-.project-text {
+/* ---- the topic. The project is on the other side, see tags.css ---- */
+.topic-text {
   position: absolute;
   top: 22%;
   z-index: 4;
+  left: var(--edge);
   width: min(17.6vw, 300px);
 }
-.topic-text { left: var(--edge); }
-.project-text { right: var(--edge); }
+.topic-text.is-right {
+  left: auto;
+  right: var(--edge);
+}
+
+/* The project that was on this side leaves first */
+@media (min-width: 821px) {
+  .topic-text.is-on { transition-delay: 0.2s; }
+}
 
 .topic-title {
   display: grid;
@@ -284,22 +291,6 @@
 .topic-projects button[aria-current='true']::before {
   width: 22px;
   margin-right: 10px;
-}
-.project-text h3 {
-  font-size: clamp(24px, 2.1vw, 34px);
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--topic);
-}
-.project-text p {
-  margin-top: 14px;
-  font-size: clamp(15px, 1.2vw, 18px);
-}
-.project-text .project-stack {
-  font-size: 15px;
-  color: #e4e0dd;
 }
 .stage-note {
   position: absolute;
@@ -424,13 +415,12 @@
   .products li { font-size: 15px; }
 
   .topic-text,
-  .project-text {
+  .topic-text.is-right {
+    top: 53%;
     left: 16px;
     right: 16px;
     width: auto;
   }
-  .topic-text { top: 53%; }
-  .project-text { top: calc(53% + 162px); }
   .topic-title {
     display: flex;
     align-items: center;
@@ -439,25 +429,10 @@
   .topic-title .icon { width: 36px; }
   .topic-title h2 { font-size: 32px; }
   .topic-text p { margin-top: 8px; }
-  .topic-text p,
-  .project-text p {
+  .topic-text p {
     font-size: 16px;
     line-height: 1.42;
   }
-  .topic-projects {
-    flex-flow: row wrap;
-    gap: 0 clamp(12px, 4vw, 18px);
-    margin-top: 4px;
-  }
-  .topic-projects button {
-    min-height: 44px;
-    font-size: clamp(14px, 4vw, 16px);
-  }
-  .topic-projects button[aria-current='true']::before {
-    width: 14px;
-    margin-right: 7px;
-  }
-  .project-text p { margin-top: 6px; }
   .stage-note { display: none; }
   /* On the laptop's keyboard: the text below can reach the bottom edge. */
   .scroll-hint {

@@ -293,11 +293,11 @@
       cubic-bezier(0.16, 0.9, 0.3, 1) backwards;
   }
   .is-seen .grades i {
-    animation: grade-up 0.7s calc(var(--first) + (var(--count) - 1) * var(--between) + 0.5s + var(--at) * 0.07s)
+    animation: grade-up 0.5s calc(var(--first) + (var(--count) - 1) * var(--between) + 0.35s + var(--at) * 0.045s)
       cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
   .education-glow {
-    transition: opacity 1.2s 0.3s;
+    transition: opacity 0.8s 0.1s;
   }
   .education-stack:not(.is-seen) .education-glow {
     opacity: 0;

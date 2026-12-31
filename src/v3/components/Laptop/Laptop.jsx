@@ -19,7 +19,7 @@ const Machine = () => (
         <i className="camera" />
         <div className="display">
           {screens.map((Screen, i) => (
-            <div key={i} className="screen">
+            <div key={i} className="screen deck-item">
               <Screen />
             </div>
           ))}

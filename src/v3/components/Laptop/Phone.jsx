@@ -11,7 +11,7 @@ const CLOTHES = [
 ];
 
 const TotalGhar = () => (
-  <div className="app app-totalghar">
+  <div className="app deck-item app-totalghar">
     <div className="app-top">
       <img src={logo} alt="" />
     </div>
@@ -45,7 +45,7 @@ const TotalGhar = () => (
 );
 
 const Wanderobe = () => (
-  <div className="app app-wanderobe">
+  <div className="app deck-item app-wanderobe">
     <div className="app-top">Wanderobe</div>
     <div className="occasions">
       <span>Beach</span>
@@ -68,7 +68,7 @@ const Wanderobe = () => (
 );
 
 const ThousandGreens = () => (
-  <div className="app app-greens">
+  <div className="app deck-item app-greens">
     <div className="app-top">Thousand Greens</div>
     <svg viewBox="0 0 100 92">
       <path fill="#2f7d4f" d="M0 0h100v92H0z" />

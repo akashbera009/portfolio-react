@@ -10,7 +10,7 @@ Last updated: 2027-01-01
 | Section | What it is | On scroll |
 |---|---|---|
 | 1. Opening | Name, buttons, laptop showing GitHub, LinkedIn and LeetCode | Text leaves, laptop moves to the centre |
-| 2. Projects | One laptop, 4 topics, 3 projects each | Laptop stays on screen, its content changes |
+| 2. Projects | One laptop, 4 topics, 3 projects each. The projects are tags on a rope | Laptop stays on screen, its content changes, and the next tag is pulled to the front |
 | 3. Own projects | Four blue Mac folders that come out of the laptop; each opens into a window | Laptop stays on screen, then steps back behind the folders |
 | 4. Education | Three stacked cards: College, Class 12, Class 10, and the half-closed laptop | The page goes on to it by itself from the folders, and never rests in between. The laptop comes over from the folders and types a command for each card, which comes in from the right with it, once. Then its lid closes halfway |
 | 5. Achievements | The laptop, now with ten stickers on its lid | The laptop comes over from Education, turns around and closes. Then it leaves for the table in Contact |
@@ -69,7 +69,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 **New topic**
 - The light, the laptop's metal and the text take the topic's colour.
-- The laptop crosses to the other side of the centre, and its lid dips on the way. Mobile and Backend sit slightly right, Web and AI slightly left.
+- The laptop crosses to the other side of the centre, and its lid dips on the way. It turns its screen to the project and makes room for it: in Mobile and Backend it faces right and stands slightly left, in Web and AI the other way round.
 - A terminal slides in, types the topic's own command, then slides away to show the project:
 
 | Topic | Command |
@@ -79,7 +79,19 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Backend | `python manage.py runserver` |
 | AI | `uv run main.py` |
 
-**New project in the same topic:** the laptop screen slides up to the next one, the project text on the right changes, the project's name is marked in the list on the left, and the light pulses.
+**New project in the same topic:** the laptop screen slides up to the next one, the next tag on the rope comes to the front (see below), the project's name is marked in the list under the topic, and the light pulses.
+
+**The rope with the projects**
+- Every project is a tag on one long rope, in the order of the page. The current one is large and has the project's text. On a computer it stands right next to the laptop's screen, at any window size. Only the one before and the one after it are seen as well: small, dark and far away, with topic and name.
+- Mobile and Backend have their projects on the right and the text about the topic on the left. Web and AI have them the other way round.
+- On a computer the previous one is always above and the next one always below, also when the topic changes. Within a topic they hang below each other.
+- Between two topics the rope goes behind the laptop. The first project of the next topic waits at the bottom of the other side and is pulled up from there. The last project of the topic before goes up on its own side and looks out above the lid.
+- Clicking a tag that is far away goes to that project. Pointing at it, or reaching it with Tab, makes it brighter and a little larger.
+- The rope is slightly loose. It is pulled along, swings, and the mouse brushes it aside. After about 5 seconds everything is still.
+- The rope starts with a frayed end at the first project. After the last one it just hangs down and swings, with a frayed end too. On phones it falls over the side of the last card.
+- Phones: the two others are side by side above the current one, on every topic, and the list of names is left out. On phones 720 px high or less they are partly behind it, and the sentence about the topic is left out.
+- Low windows: the list of names is left out when the tag at the bottom needs its place.
+- Reduced motion: tags and rope are at their places at once.
 
 **Phone:** stands in front of the laptop during Mobile only.
 
@@ -113,9 +125,9 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 ## 4. Education
 
 - **Where I studied:** three cards on top of each other: College in front, then Class 12, then Class 10. The cards behind still show their name, result and years.
-- **The laptop:** when the section is a little less than half on screen, the laptop leaves its place behind the folders, brightens, passes behind the text and stands below it, turned towards the cards, with its lid open. About 1.4 seconds. On phones it is small, between the text and the cards. It has no light of its own here. A terminal slides over the empty Finder window on its screen on the way, and off it again on the way back. Scrolling back up takes it behind the folders again, faster if the visitor is already back at them.
+- **The laptop:** when the section is a little less than half on screen, the laptop leaves its place behind the folders, brightens, passes behind the text and stands below it, turned towards the cards, with its lid open. About 0.85 seconds (1.4 when it comes back up from Achievements). On phones it is small, between the text and the cards. It has no light of its own here. A terminal slides over the empty Finder window on its screen on the way, and off it again on the way back. Scrolling back up takes it behind the folders again, faster if the visitor is already back at them.
 - **Shape:** the right edges line up, so the cards behind step in from the left only. Every card is tilted, with its top-left corner leaning away.
-- **Coming in:** when about a third of the stack is on screen, the laptop types `cd education`, then `open class-10`, `open class-12` and `open college`. Each command is typed as fast as its card moves: the card slides in from the right and lands on the others, about 3.5 seconds in all. Then the grade bars rise, and 0.8 seconds later the lid closes halfway. Scrolling only starts this; it does not control it. It plays once per page load.
+- **Coming in:** when about a third of the stack is on screen, the laptop types `cd education`, then `open class-10`, `open class-12` and `open college`. Each command is typed as fast as its card moves: the card slides in from the right and lands on the others, about 1.5 seconds in all. The grade bars rise as the last one lands, and 0.8 seconds later the lid closes halfway. Scrolling only starts this; it does not control it. It plays once per page load.
 - **Clicking a card behind:** it lifts out and lands in front, the others move back.
 - **Clicking the front card:** nothing happens, so nobody changes cards by mistake.
 - **Light:** one slanted beam crossing behind the stack, from the upper right to the lower left, in the colour of the front card. College is royal blue like the opening, Class 12 cyan, Class 10 green. The edges, names, % signs and lit bars of the cards have the same colours. It fades out before the top and bottom of the section, so there is no line between the sections.
@@ -169,7 +181,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 ## Everywhere
 
 - **Menu:** Mobile, Web, Backend and AI jump to the topic without flicking through the projects between. Contact goes to the bottom. The current topic is marked. After the opening, the name appears on the left and goes back to the top.
-- **Project names** in the list on the left jump to that project.
+- **Project names** in the list under the topic, and the tags on the rope, jump to that project.
 - **Pointer:** with a mouse, the laptop turns slightly towards it, most on the opening and in Achievements.
 - **Light on the laptop:** a glare on the screen and a highlight on the metal slide as it turns. White screens light up the keys, and the keyboard is darker while the lid is low.
 - **Phones (820 px wide or less):** laptop above, text below, menu with icons across the top. Product names are left out on phones 720 px high or less.

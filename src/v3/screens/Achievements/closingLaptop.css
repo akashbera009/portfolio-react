@@ -10,6 +10,10 @@
   --facing: 22deg;
   --lid: 0.55;
 }
+/* As fast as the cards come in, see Education/opening.js */
+.closing[data-station='education'][data-from='folders'] {
+  --station-time: 0.85s;
+}
 /* Set in Education/Screen.jsx */
 .closing[data-station='education'][data-lid='open'] {
   --lid: 0;
