@@ -3,7 +3,7 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Vision
-Version 3 (`/v3`) is the current work: a dark charcoal page where one laptop shows Akash's work on scroll, in the order mobile, web, backend, AI. It should not look like a typical AI-made site: no glassmorphism, no purple gradients, no card grids. The only glow is one light behind the laptop, one colour per topic, and one slanted beam behind the education cards in the same colours. Objects belong to the Mac: own projects are Mac folders, and the closed laptop ends on the table in Contact, next to a phone on a stand and a black envelope.
+Version 3 (`/v3`) is the current work: a dark charcoal page where one laptop shows Akash's work on scroll, in the order mobile, web, backend, AI. It should not look like a typical AI-made site: no glassmorphism, no purple gradients, no card grids. The only glows are one light behind the laptop, one colour per topic, one slanted beam behind the education cards in the same colours, and the light of the phone's screen in Contact in the colour of the hobby. Objects belong to the Mac: own projects are Mac folders, and the closed laptop ends on the table in Contact, next to a phone on a stand and a black envelope.
 
 v2 (`/v2`) is frozen: leave it exactly as it is. Its glassmorphism direction does not apply to v3.
 

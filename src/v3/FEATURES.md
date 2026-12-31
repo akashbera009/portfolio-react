@@ -3,7 +3,7 @@
 What a visitor sees and what happens on scroll, section by section, for the page at `/v3`.
 
 **Keep this file current:** when a change alters what a visitor sees or can do, update it in the same change.
-Last updated: 2026-12-26
+Last updated: 2027-01-01
 
 ## The page from top to bottom
 
@@ -139,7 +139,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 - **Have something to build?:** a table fills the lower part of the section. On the left the closed laptop with its stickers lies flat on it, seen from low above the table with one front corner towards the visitor, below the title, the email address, which opens a mail app, and GitHub, LinkedIn and LeetCode, which open in a new tab. On the right a letter stands in an open envelope. The envelope is black, with thin amber lines inside, and Akash's name, role and email address are printed on it. The blanks of the letter are the form: name, what it is about, email address.
 - **The laptop arrives:** it follows the scroll position at first. After 30% of the way the page goes on to the end by itself, in about 1 second: the laptop sinks, gets smaller and goes to the left, and the table comes up under it. The amber light goes out on the way. The title and links become visible at the end, once the laptop has passed. Then the laptop is put down on the table.
-- **The phone on the stand:** it stands behind the back right corner of the laptop, which covers part of its foot. It is dark at first and lights up when the envelope is picked up. It shows Akash's hobbies one at a time, 3.2 seconds each: origami, photography, competitive coding. Clicking one opens Instagram or LeetCode in a new tab. Pointing at the phone holds the one showing.
+- **The phone on the stand:** it stands behind the back right corner of the laptop, which covers part of its foot. It is dark at first and lights up when the envelope is picked up. Its screen is then at full brightness: soft light in the colour of the hobby falls on its frame, the stand and the air around it, and changes with the hobby. It shows Akash's hobbies one at a time, 3.2 seconds each: origami, photography, chess, badminton. Clicking origami or photography opens Instagram in a new tab; chess and badminton have no link. Pointing at the phone holds the one showing.
 - **The envelope opens:** until then it stands closed on the table, leaning against the phone stand with its top-right corner furthest in. The laptop being put down starts it: a short rest, then it is lifted, comes over to the right, turns to the visitor and opens, and the letter rises out of it, in under 3 seconds. Clicking it or reaching it with Tab opens it too.
 - **Scrolling back up** plays the same backwards. After about 100 pixels (more on low windows, where the title has to stay in reach) the letter goes back in, the envelope closes and leans on the stand again, the phone goes dark, and the page returns to Achievements by itself with the laptop. What was written in the letter is kept.
 - **The visitor stays in charge:** scrolling the other way turns it around at any moment. Left in the middle, it finishes in the last direction after 0.7 seconds. The menu and links are not affected.
@@ -149,7 +149,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Something missing:** the first blank that is empty or wrong gets the focus and a red line, and a short text says what is needed.
 - **Where letters go:** splitforms keeps them in Akash's dashboard and emails them to him. Replying to that email answers the visitor. A small "Powered by splitforms" line is under the envelope.
 - **Phones:** title and links, the letter, then the laptop with the phone stand behind its corner. The envelope lies closed in its own place first, not on the stand. There is text between its two places, so the laptop leaves with the page and slides onto the table from the left. The envelope opens when it comes into view, and is closed again once it is below the screen. The page never scrolls by itself there, except to show a letter that is being sent.
-- **Keyboard:** Tab goes to each hobby, which then shows on the phone, and on through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
+- **Keyboard:** Tab goes to each hobby that has a link, which then shows on the phone, and on through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
 
 ## Everywhere
 
@@ -204,6 +204,7 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 | Contact: splitforms key, title and line, print on the envelope | `data/contact.js` |
 | Contact: hobbies, their links and colours | `data/hobbies.js`, drawings in `screens/Contact/HobbyDrawing.jsx` |
 | Contact: the stand and the phone | `screens/Contact/phoneStand.css`. Their place, and where the envelope leans: `.stand` and `.envelope-spot` in `contact.css` |
+| Contact: light of the phone's screen | `.phone-light` in `screens/Contact/phoneStand.css`; its colour is the hobby's in `data/hobbies.js` |
 | Contact: look of the envelope | `screens/Contact/Envelope.jsx` |
 | Contact: moves and speed of the envelope | `screens/Contact/envelopeMoves.js` |
 | Contact: where the page starts to finish by itself, and how fast | Top of `screens/Achievements/glide.js`, `BACK` in `travel.js` next to it |

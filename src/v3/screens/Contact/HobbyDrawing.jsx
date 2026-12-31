@@ -21,17 +21,36 @@ const DRAWINGS = {
       <circle cx="83" cy="34" r="3.4" fill="#ffb35c" />
     </>
   ),
-  code: (
+  knight: (
     <>
-      <rect x="4" y="14" width="92" height="70" rx="9" fill="#1c1a19" />
       <path
-        fill="none"
-        stroke="#a5e8c0"
-        strokeWidth="6.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M32 36L18 49l14 13M68 36l14 13-14 13M56 30L44 68"
+        fill="#1c1a19"
+        d="M33 70C32 56 48 51 47 39 42 44 36 45 32 47L25 54Q20 55 15 48 13 44 16 40L31 21 33 7 43 14C64 13 77 34 71 70Z"
       />
+      <path fill="#4a4540" d="M43 14C64 13 77 34 71 70H62C68 42 60 24 43 14Z" />
+      <circle cx="37" cy="27" r="2.8" fill="#fff" />
+      <path fill="#1c1a19" d="M30 73H74L79 82H25Z" />
+      <rect x="19" y="84" width="66" height="9" rx="3" fill="#1c1a19" />
+    </>
+  ),
+  badminton: (
+    <>
+      <g transform="rotate(-38 38 38)">
+        <path stroke="#1c1a19" strokeWidth="4" d="M38 62V84" />
+        <path stroke="#c4452f" strokeWidth="7.5" strokeLinecap="round" d="M38 84V104" />
+        <ellipse cx="38" cy="34" rx="21" ry="27" fill="#ffffff59" />
+        <path
+          stroke="#fff"
+          strokeWidth="1.5"
+          d="M24 15V53M31 9V59M38 7V61M45 9V59M52 15V53M20 20H56M17 27H59M17 34H59M17 41H59M20 48H56"
+        />
+        <ellipse cx="38" cy="34" rx="21" ry="27" fill="none" stroke="#1c1a19" strokeWidth="4.5" />
+      </g>
+      <g transform="translate(77 27) rotate(28)">
+        <path fill="#fff" d="M-6 9L-15-16-8-13-4-19 0-14 4-19 8-13 15-16 6 9Z" />
+        <path fill="none" stroke="#8d9a93" strokeWidth="1.6" d="M-3 8L-7-12M3 8L7-12M0 8V-13M-11-5H11" />
+        <path fill="#c4452f" d="M-7 8H7V12A7 7 0 0 1-7 12Z" />
+      </g>
     </>
   ),
 };

@@ -36,7 +36,7 @@
   background: #55555b;
   transform: translate3d(0, calc(var(--u) * var(--up) * -1), calc(var(--u) * -54)) rotateX(90deg);
 }
-.stand-base:has(+ .stand-riser) {
+.stand-base:has(+ .phone-light) {
   background: linear-gradient(115deg, #29292c, #3b3b40 55%, #303034); /* the upper side */
 }
 .stand-riser {
@@ -124,7 +124,7 @@
   opacity: 1;
   pointer-events: auto;
 }
-.hobbies a {
+.hobby {
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100%;
@@ -132,8 +132,9 @@
   color: var(--ink);
   text-align: center;
   text-decoration: none;
+  background-image: radial-gradient(75% 48% at 50% 44%, #ffffff4d, transparent); /* bright */
 }
-.hobbies a:focus-visible {
+.hobby:focus-visible {
   outline-offset: -5px;
   border-radius: calc(var(--u) * 8.5);
 }
@@ -156,10 +157,10 @@
   line-height: 1.12;
 }
 .hobby-dots {
-  inset: auto 0 calc(var(--u) * 7.5);
+  inset: auto calc(var(--u) * 5) calc(var(--u) * 7.5) 0; /* clear of the right hook */
   display: flex;
   justify-content: center;
-  gap: calc(var(--u) * 3);
+  gap: calc(var(--u) * 2.2);
   pointer-events: none;
 }
 .hobby-dots i {
@@ -179,6 +180,49 @@
   border-radius: 0 0 calc(var(--u) * 3) calc(var(--u) * 3);
   background: #050506;
 }
+/* ---- the light of the screen, in the colour of the hobby ---- */
+.phone-light {
+  opacity: 0;
+  pointer-events: none;
+}
+/* in the air and on the stand behind */
+.phone-light.is-around {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 0 calc(var(--u) * 12) color-mix(in srgb, currentColor 16%, transparent),
+    0 0 calc(var(--u) * 45) color-mix(in srgb, currentColor 13%, transparent);
+}
+/* over the black frame, from the edge of the screen outwards */
+.phone-light.is-on-frame {
+  inset: calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 8.5);
+  box-shadow: 0 0 calc(var(--u) * 3) color-mix(in srgb, currentColor 50%, transparent);
+}
+.phone-light.is-on-hook {
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(color-mix(in srgb, currentColor 18%, transparent), transparent 55%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 45%, transparent);
+}
+.phone-light.is-on-foot {
+  top: 0;
+  left: calc(var(--u) * -42);
+  width: calc(var(--u) * 84);
+  height: calc(var(--u) * 114);
+  border-radius: 0 0 calc(var(--u) * 9) calc(var(--u) * 9);
+  background: radial-gradient(
+    60% 45% at 50% 74%,
+    color-mix(in srgb, currentColor 20%, transparent),
+    transparent
+  );
+  transform-origin: 0 0;
+  transform: translate3d(0, calc(var(--u) * -2.4), calc(var(--u) * -54)) rotateX(90deg);
+}
+.stand.is-lit .phone-light,
+.stand:focus-within .phone-light {
+  opacity: 1;
+}
 .hobby-dark {
   background: #000;
   opacity: 0.82;
@@ -189,10 +233,14 @@
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hobby-dark {
+  .stand {
+    transition: color 0.45s; /* with the hobbies */
+  }
+  .hobby-dark,
+  .phone-light {
     transition: opacity 0.3s;
   }
-  .stand.is-lit .hobby-dark {
+  .stand.is-lit :is(.hobby-dark, .phone-light) {
     transition: opacity 0.45s 0.65s; /* as the envelope leaves */
   }
 }
