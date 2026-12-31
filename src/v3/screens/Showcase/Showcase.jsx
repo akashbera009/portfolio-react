@@ -1,6 +1,6 @@
 // The opening, the four topics and the own projects, told on one laptop that stays on
 // screen while the page scrolls. engine.js does the moving.
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { stepChanged } from '../../analytics/followSections';
 import { track } from '../../analytics/track';
 import Icon from '../../components/Icon/Icon';
@@ -22,7 +22,8 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
   const engine = useRef(null);
   const [step, setStep] = useState(-1);
 
-  useEffect(() => {
+  // Before the page is drawn for the first time, or the laptop would jump to its place
+  useLayoutEffect(() => {
     engine.current = createShowcase(trackElement.current, {
       onStep(next) {
         setStep(next);
@@ -125,7 +126,7 @@ const Showcase = forwardRef(function Showcase({ onContact }, ref) {
         <Laptop />
 
         {topics.map(({ id, title, text, projects }, i) => (
-          <div key={id} className={`topic-text topic-${i} ${SIDE[i] < 0 ? 'is-right' : ''}`}>
+          <div key={id} className={`topic-text deck-item topic-${i} ${SIDE[i] < 0 ? 'is-right' : ''}`}>
             <div className="topic-title">
               <Icon name={id} />
               <h2>{title}</h2>

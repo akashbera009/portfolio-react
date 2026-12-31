@@ -1,11 +1,11 @@
 // A deck shows one item at a time. Changing it starts a short CSS transition
-// that always finishes, so scrolling can never leave it halfway.
+// that always finishes, so scrolling can never leave it halfway. The items have the class
+// `deck-item` in the markup already, or all of them would show for a moment on loading.
 //
 // `offset(direction, from, to)` returns the transform of an item waiting to
 // come in (direction 1 = from below or the right) or going out.
 export function createDeck(items, offset, { slideIn = true } = {}) {
   let current = -1;
-  items.forEach((el) => el.classList.add('deck-item'));
 
   return function show(next) {
     if (next === current) return;

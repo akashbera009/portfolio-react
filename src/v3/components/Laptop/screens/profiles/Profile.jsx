@@ -8,7 +8,7 @@ import './profile.css';
 // `bright` is for white pages: they light up the laptop's keys.
 export const Profile = ({ id, href, bright, children }) => (
   <a
-    className={`profile profile-${id}`}
+    className={`profile deck-item profile-${id}`}
     href={href}
     target="_blank"
     rel="noreferrer"
