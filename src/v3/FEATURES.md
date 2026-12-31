@@ -54,7 +54,7 @@ There is always exactly one topic showing, and exactly one laptop from the openi
 - Clicking the laptop screen, or a link in the text, opens the real profile in a new tab.
 - The link of the profile on the laptop is highlighted.
 
-**Buttons:** "See my work" goes to the first project. "Resume" opens the PDF.
+**Buttons:** "See my work" goes to the first project. "Resume" opens the page `/resume` in a new tab.
 
 **When scrolling starts**
 1. The two small profiles go back behind the lid almost at once.
@@ -158,6 +158,14 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 - **Phones:** title and links, the letter, then the laptop with the phone stand behind its corner. The envelope lies closed in its own place first, not on the stand. There is text between its two places, so the laptop leaves with the page and slides onto the table from the left. The envelope opens when it comes into view, and is closed again once it is below the screen. The page never scrolls by itself there, except to show a letter that is being sent.
 - **Keyboard:** Tab goes to each hobby that has a link, which then shows on the phone, and on through the blanks to the button. Enter in the name or email sends. After sending, "Write another" has the focus.
 
+## Resume, at `/resume`
+
+- **A page of its own:** the resume on a white sheet, on the dark background, with the same wording as the PDF. It is real text, so it can be selected and searched.
+- **Bar at the top**, always in reach: the name on the left goes to version 3, "Download PDF" on the right saves the PDF, which is on the site itself and not on Google Drive.
+- **Links:** email and phone number open the mail and phone app, LinkedIn and GitHub open in a new tab.
+- **Phones (600 px wide or less):** a dark pill that floats at the bottom of the screen switches between two modes; the chosen side is white. Switching keeps the part being read in view. "Original layout", which is on first, shows the whole page with the same layout as on a computer, scaled to the width of the screen; pinching zooms in. "Larger text" shows large text that wraps, with dates and results under the names.
+- **Printing** leaves out the bar and the dark background.
+
 ## Everywhere
 
 - **Menu:** Mobile, Web, Backend and AI jump to the topic without flicking through the projects between. Contact goes to the bottom. The current topic is marked. After the opening, the name appears on the left and goes back to the top.
@@ -172,7 +180,9 @@ Scrolling back to the top reverses this, and the profiles start moving again.
 
 | To change | Edit |
 |---|---|
-| Name, role, intro, resume, email, product names | `data/profile.js` |
+| Name, role, intro, email, product names | `data/profile.js` |
+| Resume | Both: replace `public/Akash-Bera-Resume.pdf`, and edit the text in `data/resume.js` |
+| Resume: look of the page | `screens/Resume/resume.css` |
 | Profiles: links, order, which one starts on the laptop, repositories, LinkedIn connections, the number on the small versions | `data/profiles.js` |
 | GitHub and LeetCode numbers | Run `npm run refresh:profiles` |
 | Topics, projects, terminal commands | `data/topics.js` |

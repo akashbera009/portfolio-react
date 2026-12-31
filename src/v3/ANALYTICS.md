@@ -32,8 +32,10 @@ Even when it is on, nothing is loaded or sent:
 | `project_time` | The visitor leaves that project or the tab | `section`, `item`, `seconds` | the same |
 | `contact_from_header` | Contact in the header | | `screens/Showcase/Showcase.jsx` |
 | `nav_click` | Any other button that moves the page: header, "See my work", project names, scroll hint, Top | `item` | the same |
-| `resume_open` | The resume | `place` | the same |
-| `profile_open` | GitHub, LinkedIn or LeetCode | `item`, `place` (opening, laptop, contact) | `screens/Showcase/Showcase.jsx`, `components/Laptop/screens/profiles/Profile.jsx`, `screens/Contact/Contact.jsx` |
+| `resume_open` | The Resume button on the opening. Visits straight to `/resume` are in Google's `page_view` | `place` | the same |
+| `resume_mode` | On a phone, the other way of showing the resume is chosen | `item` (page for "Original layout", read for "Larger text") | `screens/Resume/Resume.jsx` |
+| `resume_download` | "Download PDF" on `/resume` | | `screens/Resume/Resume.jsx` |
+| `profile_open` | GitHub, LinkedIn or LeetCode | `item`, `place` (opening, laptop, contact, resume) | `screens/Showcase/Showcase.jsx`, `components/Laptop/screens/profiles/Profile.jsx`, `screens/Contact/Contact.jsx`, `screens/Resume/Resume.jsx` |
 | `education_card` | Every click on a card, also on the front one, or on its command on the laptop | `item`, `place` (card, laptop) | `screens/Education/CardStack.jsx` |
 | `education_details` | The details of a school were open for 1 second, once each | `item` | `screens/Education/Place.jsx` |
 | `folder_open` | An own project is opened | `item` | `screens/MoreWork/MoreWork.jsx` |
@@ -45,7 +47,7 @@ Even when it is on, nothing is loaded or sent:
 | `letter_incomplete` | It was pressed, but a blank was missing or wrong | `item` | the same |
 | `letter_sent` | splitforms accepted the letter | | the same |
 | `letter_failed` | It did not | | the same |
-| `email_click` | An email link | `place` (contact, letter) | `screens/Contact/Contact.jsx`, `screens/Contact/Letter.jsx` |
+| `email_click` | An email link | `place` (contact, letter, resume) | `screens/Contact/Contact.jsx`, `screens/Contact/Letter.jsx`, `screens/Resume/Resume.jsx` |
 
 Sections: opening, projects, own projects, education, achievements, contact.
 
@@ -74,7 +76,7 @@ Open the project in Firebase, then Analytics > "View in Google Analytics".
 
 1. Admin > Custom definitions: create the event-scoped dimensions `section`, `item` and `place`, and the metric `seconds` (unit: seconds). Without them the events are counted but their details do not show in reports. They only work from then on.
 2. Admin > Data retention: 14 months instead of 2.
-3. Admin > Events: mark `resume_open`, `letter_sent` and `contact_from_header` as key events, once they appear there.
+3. Admin > Events: mark `resume_open`, `resume_download`, `letter_sent` and `contact_from_header` as key events, once they appear there.
 
 ## Reading it
 

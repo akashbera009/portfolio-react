@@ -1,0 +1,203 @@
+.resume-page {
+  min-height: 100vh;
+  padding-bottom: 64px;
+}
+
+/* Stays in reach while the sheet scrolls */
+.resume-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px var(--edge);
+  background: var(--ground);
+}
+.resume-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.resume-bar .resume-download {
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+.resume-bar .resume-download:hover {
+  background: var(--accent-hover);
+}
+
+/* Only phones have the choice */
+.resume-modes {
+  display: none;
+}
+
+/* Sizes on the sheet are in --px, so that phones can show all of it smaller */
+.resume-sheet {
+  --px: 1px;
+  width: min(100% - 2 * var(--edge), 860px);
+  margin: 20px auto 0;
+  padding: clamp(28px, 6vw, 64px) clamp(20px, 6vw, 68px);
+  background: #fff;
+  color: var(--ink);
+  color-scheme: light;
+  font: calc(16 * var(--px))/1.5 Charter, 'Bitstream Charter', Georgia, 'Noto Serif', serif;
+  overflow-wrap: break-word;
+}
+.resume-sheet :is(h1, h2, h3) {
+  font-stretch: normal;
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+.resume-sheet a {
+  color: #1746b8;
+  text-underline-offset: calc(3 * var(--px));
+}
+
+.resume-head {
+  text-align: center;
+}
+.resume-head h1 {
+  margin-bottom: calc(8 * var(--px));
+  font-size: clamp(32px, 5vw, 40px);
+  font-weight: 700;
+}
+.resume-head ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: calc(20 * var(--px));
+  list-style: none;
+}
+
+.resume-part {
+  margin-top: calc(28 * var(--px));
+}
+.resume-part h2 {
+  margin-bottom: calc(10 * var(--px));
+  padding-bottom: calc(5 * var(--px));
+  border-bottom: 1px solid currentColor;
+  font-size: calc(20 * var(--px));
+  font-weight: 700;
+}
+.resume-part h3 {
+  font-size: calc(17 * var(--px));
+  font-weight: 700;
+}
+.resume-part h3 em {
+  font-weight: 400;
+}
+.resume-part > * + *:not(h2 + *) {
+  margin-top: calc(10 * var(--px));
+}
+.resume-part > article + article {
+  margin-top: calc(18 * var(--px));
+}
+
+/* Name on the left, dates or result on the right */
+.resume-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: calc(24 * var(--px));
+}
+.resume-row > span {
+  flex: none;
+}
+.resume-years {
+  white-space: nowrap;
+}
+.resume-list {
+  margin-top: calc(4 * var(--px));
+  padding-left: calc(20 * var(--px));
+}
+
+@media screen and (max-width: 600px) {
+  .resume-page {
+    padding-bottom: 0;
+  }
+  .resume-modes {
+    position: sticky; /* floats at the bottom of the screen, in reach of the thumb */
+    bottom: 14px;
+    display: flex;
+    gap: 2px;
+    width: fit-content;
+    margin: 14px auto;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--ground-deep);
+    box-shadow: 0 0 0 1px #ffffff30, 0 6px 20px #0005;
+  }
+  .resume-modes button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s, color 0.2s;
+  }
+  .resume-modes button[aria-pressed='true'] {
+    background: #fff;
+    color: var(--ink);
+  }
+  .resume-sheet {
+    width: 100%;
+    margin-top: 0;
+    -webkit-text-size-adjust: 100%; /* phones would enlarge some of the small text */
+    text-size-adjust: 100%;
+  }
+
+  /* Original layout: the page as on a computer, 800 wide, with the same lines */
+  [data-mode='page'] .resume-sheet {
+    --px: calc(100vw / 800);
+    padding: calc(44 * var(--px)) calc(38 * var(--px));
+  }
+  [data-mode='page'] .resume-head h1 {
+    font-size: calc(40 * var(--px));
+  }
+
+  /* Browsers do not bring the bullets closer when the text is this small */
+  [data-mode='page'] .resume-list {
+    padding-left: calc(32 * var(--px));
+  }
+
+  /* Larger text: one thing under the other */
+  [data-mode='read'] .resume-head ul {
+    flex-direction: column;
+  }
+  [data-mode='read'] .resume-head li {
+    padding: 3px 0;
+  }
+  [data-mode='read'] .resume-row {
+    display: block;
+  }
+  [data-mode='read'] .resume-row > span {
+    color: #57524f;
+  }
+}
+
+@media print {
+  .resume-bar,
+  .resume-modes {
+    display: none;
+  }
+  .resume-page {
+    padding: 0;
+    background: none;
+  }
+  .resume-sheet {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    font-size: 10pt;
+  }
+}

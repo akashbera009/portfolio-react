@@ -60,6 +60,13 @@ const PATHS = {
   chat: <path d="M12 5h8a9 9 0 0 1 0 18h-1l-7 5v-5a9 9 0 0 1 0-18zM11 14h.01M16 14h.01M21 14h.01" />,
   bell: <path d="M8 22V14a8 8 0 0 1 16 0v8l3 3H5zM13 28h6" />,
   folder: <path d="M3 25V7h9l3 4h14v14zM3 15h26" />,
+  page: (
+    <>
+      <rect x="6" y="3" width="20" height="26" rx="3" />
+      <path d="M11 10h10M11 16h10M11 22h6" />
+    </>
+  ),
+  text: <path d="M2 26l8-20 8 20M5 19h10M20 26l5-12 5 12M22 22h6" />,
   up: <path d="M16 27V5M7 14l9-9 9 9" />,
 };
 

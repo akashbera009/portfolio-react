@@ -18,7 +18,9 @@ export const EVENTS = {
   letter_incomplete: 'It was pressed, but a blank was missing or wrong',
   letter_sent: 'The letter was accepted',
   letter_failed: 'The letter could not be sent',
-  resume_open: 'The resume is opened',
+  resume_open: 'The resume is opened from the page',
+  resume_mode: 'Original layout or Larger text is chosen for the resume on a phone',
+  resume_download: 'The PDF of the resume is downloaded',
   profile_open: 'GitHub, LinkedIn or LeetCode is opened',
   email_click: 'An email link is clicked',
 };
